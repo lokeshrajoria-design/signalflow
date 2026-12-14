@@ -105,6 +105,13 @@ input[type=range] { flex: 1; min-width: 0; accent-color: var(--teal); }
 </style>
 </head>
 <body>
+<script>if(/[?&]embed/.test(location.search))document.documentElement.className+=" embed"</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..800&family=Source+Serif+4:wght@400;600&family=Noto+Sans+Devanagari:wght@500;700&display=swap">
+<style>.embed .mast,.embed .watch{display:none}.embed body{padding-top:0}
+.embed{--bg:#F3F5F8;--surface:#FFFFFF;--fg:#0E1A2F;--muted:#4F5C73;--line:#D3DAE6;--teal:#00794F;--amber:#C2610A;--violet:#6D3FBF;--on-accent:#fff;--font-display:"Archivo","Noto Sans Devanagari",Arial,sans-serif;--font-body:"Source Serif 4",Georgia,serif}
+@media(prefers-color-scheme:dark){.embed:not([data-theme=light]){--bg:#0F1726;--surface:#16213A;--fg:#EAF0FA;--muted:#9AA9C4;--line:#2A3857;--teal:#2FD39A;--amber:#FFA63D;--violet:#B79CFF;--on-accent:#0F1726}}
+.embed .eyebrow,.embed .lab,.embed th{text-transform:none!important;letter-spacing:0!important;font-family:var(--font-display)!important}
+.embed .player,.embed .player *{border-radius:0}.embed h1,.embed h2,.embed h3,.embed h4{font-stretch:85%}</style>
 <div class="wrap">
   <header class="mast">
     <div>
