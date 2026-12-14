@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How does your phone pack data before sending it? | Telecom Stories</title>
+<meta name="description" content="How a phone packs data into one parcel before it goes over the air.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* SignalFlow player. Layout: masthead, then one wide player (diagram left, plain-English caption right). */
+:root {
+  --bg: #f2f4f3;
+  --surface: #ffffff;
+  --fg: #11201e;
+  --muted: #5b6b68;
+  --line: #d3dcd9;
+  --teal: #0b8a79;
+  --amber: #c9650a;
+  --violet: #6a4fc4;
+  --on-accent: #ffffff;
+  --active-bg: rgba(11, 138, 121, .10);
+  --font-display: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d1716; --surface: #142321; --fg: #e5efed; --muted: #92a6a2; --line: #26403c;
+    --teal: #3cc7b1; --amber: #f0a04b; --violet: #a493f0; --on-accent: #06201b; --active-bg: rgba(60, 199, 177, .13);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0d1716; --surface: #142321; --fg: #e5efed; --muted: #92a6a2; --line: #26403c;
+  --teal: #3cc7b1; --amber: #f0a04b; --violet: #a493f0; --on-accent: #06201b; --active-bg: rgba(60, 199, 177, .13);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 15px; line-height: 1.55;
+  padding-block: 28px 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 1080px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; }
+.mast { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 8px 24px; border-bottom: 1px solid var(--line); padding-bottom: 16px; }
+.mast h1 { font-size: clamp(24px, 3.4vw, 32px); line-height: 1.1; letter-spacing: -.01em; }
+.mast p { margin: 4px 0 0; color: var(--muted); }
+.back { font-size: 13px; color: var(--teal); text-decoration: none; padding: 6px 0; }
+.back:hover { text-decoration: underline; }
+.eyebrow { font-family: var(--font-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+
+.player { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.player-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; padding: 16px 18px 0; }
+.player-head h2 { font-size: clamp(20px, 2.6vw, 26px); }
+.stage { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); }
+.diagram { min-width: 0; padding: 8px 6px 0 10px; }
+.diagram svg { display: block; width: 100%; height: auto; }
+.side { min-width: 0; padding: 18px 20px; border-left: 1px solid var(--line); display: flex; flex-direction: column; gap: 12px; }
+.chip { align-self: flex-start; font-family: var(--font-mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; padding: 3px 8px; border-radius: 4px; border: 1px solid currentColor; }
+.side h3 { font-size: 20px; line-height: 1.2; }
+.side p { margin: 0; }
+.msg { font-family: var(--font-mono); font-size: 12.5px; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; overflow-wrap: anywhere; }
+.spec { font-size: 12.5px; color: var(--muted); }
+.spec code { font-family: var(--font-mono); color: var(--fg); }
+.study { font-size: 12.5px; border: 1px dashed var(--amber); color: var(--amber); border-radius: 6px; padding: 6px 10px; }
+
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 12px 18px 16px; border-top: 1px solid var(--line); }
+.btns { display: flex; gap: 6px; }
+button, select {
+  font: inherit; font-size: 13px; color: var(--fg); background: var(--bg); border: 1px solid var(--line);
+  border-radius: 6px; min-height: 36px; padding: 0 12px; cursor: pointer;
+}
+button:hover, select:hover { border-color: var(--teal); }
+button:focus-visible, select:focus-visible, input[type=range]:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+button.main { background: var(--teal); border-color: var(--teal); color: var(--on-accent); min-width: 84px; font-weight: 600; }
+.scrub { flex: 1 1 240px; min-width: 0; display: flex; align-items: center; gap: 10px; }
+input[type=range] { flex: 1; min-width: 0; accent-color: var(--teal); }
+.time { font-family: var(--font-mono); font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tag { font-family: var(--font-mono); font-size: 11px; color: var(--muted); }
+
+.lane { stroke: var(--line); stroke-width: 1.5; stroke-dasharray: 3 5; }
+.node rect { fill: var(--bg); stroke: var(--line); }
+.node text { font-family: var(--font-display); font-weight: 700; font-size: 13px; fill: var(--fg); text-anchor: middle; }
+.node .sub { font-family: var(--font-mono); font-weight: 400; font-size: 9.5px; fill: var(--muted); }
+.band { fill: var(--active-bg); }
+.arrow { stroke-width: 2.2; fill: none; stroke-linecap: round; }
+.lbl { font-family: var(--font-mono); font-size: 10.5px; text-anchor: middle; fill: var(--fg); }
+.num { font-family: var(--font-mono); font-size: 9.5px; fill: var(--muted); text-anchor: end; }
+
+@media (max-width: 760px) {
+  .stage { grid-template-columns: 1fr; }
+  .side { border-left: 0; border-top: 1px solid var(--line); }
+}
+
+.j-wrap{max-width:1040px;margin:0 auto;padding:20px 18px 60px;display:flex;flex-direction:column;gap:22px}
+.j-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px}
+.j-top a{color:var(--teal);text-decoration:none;font-weight:600}
+.lang{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.lang button{all:unset;cursor:pointer;padding:6px 14px;font-size:13px;font-weight:600;color:var(--muted)}
+html[data-lang=en] .lang .en,html[data-lang=hi] .lang .hi{background:var(--teal);color:var(--on-accent)}
+.t-hi{display:none}html[data-lang=hi] .t-hi{display:revert}html[data-lang=hi] .t-en{display:none}
+.zone-past{--z:#c9650a;--zt:rgba(201,101,10,.10)}.zone-present{--z:var(--teal);--zt:rgba(11,138,121,.10)}.zone-future{--z:#7b61e0;--zt:rgba(123,97,224,.10)}
+@media (prefers-color-scheme:dark){.zone-past{--z:#f0a04b;--zt:rgba(240,160,75,.10)}.zone-present{--z:#3cc7b1;--zt:rgba(60,199,177,.10)}.zone-future{--z:#a493f0;--zt:rgba(164,147,240,.10)}}
+:root[data-theme=dark] .zone-past{--z:#f0a04b;--zt:rgba(240,160,75,.10)}:root[data-theme=dark] .zone-present{--z:#3cc7b1;--zt:rgba(60,199,177,.10)}:root[data-theme=dark] .zone-future{--z:#a493f0;--zt:rgba(164,147,240,.10)}
+.ch-head{display:flex;flex-direction:column;gap:8px}.stopbadge{font-family:var(--font-mono);font-size:12px;color:var(--z);border:1px solid var(--z);border-radius:999px;padding:3px 12px;align-self:flex-start;background:var(--zt)}.stopbadge b{font-weight:600}
+.ch-head h1{font-size:clamp(28px,5vw,44px);line-height:1.08;letter-spacing:-.02em;margin:0}.lead{font-size:18px;color:var(--muted);margin:0;max-width:62ch}
+.video{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000;border:1px solid var(--line)}.video.poster img{width:100%;height:100%;object-fit:cover;filter:brightness(.55)}.soonlab{position:absolute;inset:auto 0 0 0;padding:14px 18px;font-weight:600;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.8))}.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.vl{font-size:13px;margin:-8px 0 0}.vl a{color:var(--teal)}
+.mut{color:var(--muted);margin:0 0 10px}.box{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 22px}.box h2,.ph{font-size:22px;margin:0 0 8px;font-family:var(--font-display)}.ph{margin-top:6px}
+.call{border-left:6px solid var(--z);background:var(--zt);border-radius:10px;padding:12px 16px}.call b{font-family:var(--font-mono);font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--z)}.call p{margin:4px 0 0}.call.warn{--z:var(--amber);--zt:rgba(201,101,10,.10)}
+.inchap ol{margin:0;padding-left:22px;columns:2 260px;column-gap:28px}.inchap li{margin:3px 0;break-inside:avoid}.inchap a{color:inherit;text-decoration:none;border-bottom:1px dotted var(--muted)}.inchap a:hover{color:var(--z)}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14.5px}th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.map td:first-child{font-weight:600;width:42%}.map tbody tr:nth-child(odd){background:var(--zt)}.flow code{font-family:var(--font-mono);font-size:13px}.flow td:first-child{font-family:var(--font-mono);color:var(--z)}
+.part{display:grid;grid-template-columns:48px 1fr;gap:14px;align-items:start}.pn{width:44px;height:44px;border-radius:50%;background:var(--z);color:var(--on-accent,#fff);display:grid;place-items:center;font-family:var(--font-display);font-weight:700;font-size:19px}
+.pb{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 20px;min-width:0}.lab{font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:4px}
+.sto{font-size:17px;line-height:1.55;margin:0 0 12px}.real{border-left:6px solid var(--z);background:var(--zt);border-radius:10px;padding:10px 16px}.real h4{margin:0 0 2px;font-size:17px;font-family:var(--font-display)}.real .sub{color:var(--z);font-weight:600;margin:0 0 6px;font-size:14px}.real p{margin:0 0 4px}
+.btn{display:inline-flex;gap:8px;align-items:center;background:var(--teal);color:var(--on-accent);text-decoration:none;font-weight:600;border-radius:999px;padding:10px 20px}.try .btn{margin-top:4px}
+.pn2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.nx{display:block;text-decoration:none;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 18px;font-weight:600}.nx:hover{border-color:var(--z)}.nx small{display:block;font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--z);margin-bottom:4px}.nx.n{text-align:right}
+@media(max-width:600px){.part{grid-template-columns:1fr}.pn{width:36px;height:36px;font-size:16px}.pn2{grid-template-columns:1fr}.nx.n{text-align:left}}
+</style>
+</head>
+<body>
+<div class="j-wrap zone-past">
+  <div class="j-top"><a href="../index.html">&larr; Journey map</a><div class="lang" role="group" aria-label="Language"><button class="en" data-l="en">English</button><button class="hi" data-l="hi">हिन्दी</button></div></div>
+  <header class="ch-head"><div class="stopbadge"><b>Stop 3</b> of 12 &middot; pastG &middot; 4G</div>
+  <h1>How does your phone pack data before sending it?</h1><p class="lead">How a phone packs data into one parcel before it goes over the air.</p></header>
+  <div class="video poster"><img src="../assets/thumbs/YYDs48o9fbI.jpg" alt=""><span class="soonlab">Video premieres soon on YouTube</span></div>
+  <p class="mut vl">The video is scheduled. The full written chapter is below, so you can start reading now.</p>
+  
+  <section class="box inchap"><h2>In this chapter</h2><div class="t-en"><ol><li><a href="#p1">Logical channels</a></li><li><a href="#p2">Transport block</a></li><li><a href="#p3">MAC control element</a></li><li><a href="#p4">Prioritization</a></li><li><a href="#p5">Subheader: LCID and length</a></li><li><a href="#p6">MAC header</a></li><li><a href="#p7">Padding</a></li><li><a href="#p8">One MAC PDU</a></li><li><a href="#p9">Unpacking</a></li></ol></div><div class="t-hi"><ol><li><a href="#p1">लॉजिकल चैनल</a></li><li><a href="#p2">ट्रांसपोर्ट ब्लॉक</a></li><li><a href="#p3">MAC कंट्रोल एलिमेंट</a></li><li><a href="#p4">प्रायोरिटाइज़ेशन</a></li><li><a href="#p5">सबहेडर: LCID और लंबाई</a></li><li><a href="#p6">MAC हेडर</a></li><li><a href="#p7">पैडिंग</a></li><li><a href="#p8">एक MAC PDU</a></li><li><a href="#p9">अनपैकिंग</a></li></ol></div></section>
+  <section class="box"><h2>The story in one minute</h2><p class="mut">Every thing in the story is a real part of the network. Keep this table handy; it is the whole chapter in a few lines.</p>
+  <div class="t-en"><div class="tw"><table class="map"><thead><tr><th>In the story</th><th>In the network</th></tr></thead><tbody><tr><td>Van for one trip</td><td>transport block</td></tr><tr><td>Dispatcher's note</td><td>MAC control element</td></tr><tr><td>Parcels</td><td>MAC SDUs</td></tr><tr><td>Labels</td><td>subheaders (LCID, length)</td></tr><tr><td>Packing paper</td><td>padding</td></tr><tr><td>The packed van</td><td>one MAC PDU</td></tr></tbody></table></div></div>
+  <div class="t-hi"><div class="tw"><table class="map"><thead><tr><th>कहानी में</th><th>नेटवर्क में</th></tr></thead><tbody><tr><td>एक फेरे की वैन</td><td>ट्रांसपोर्ट ब्लॉक</td></tr><tr><td>डिस्पैचर का नोट</td><td>MAC कंट्रोल एलिमेंट</td></tr><tr><td>पार्सल</td><td>MAC SDU</td></tr><tr><td>लेबल</td><td>सबहेडर (LCID, लंबाई)</td></tr><tr><td>पैकिंग पेपर</td><td>पैडिंग</td></tr><tr><td>भरी हुई वैन</td><td>एक MAC PDU</td></tr></tbody></table></div></div></section>
+  <h2 class="ph">Part by part</h2>
+  <section class="part" id="p1"><div class="pn">1</div><div class="pb"><div class="t-en"><div class="lab">The story</div><p class="sto">Riya's phone has things waiting to go out: a chat message, a photo, a few seconds of her voice. Each kind waits in its own queue.</p><div class="real"><div class="lab">Real name</div><h4>Logical channels</h4><p class="sub">Separate queues of data waiting to be sent</p><p>These queues are logical channels. The data waiting in them comes down from the layer above, and the MAC layer picks what to send.</p></div></div><div class="t-hi"><div class="lab">The story</div><p class="sto">रिया के फोन में भेजने के लिए कुछ चीज़ें इंतज़ार कर रही हैं: एक चैट मैसेज, एक फ़ोटो, और उसकी आवाज़ के कुछ सेकंड। हर तरह की चीज़ अपनी अलग कतार में खड़ी है।</p><div class="real"><div class="lab">Real name</div><h4>लॉजिकल चैनल</h4><p class="sub">भेजने के इंतज़ार में डेटा की अलग-अलग कतारें</p><p>इन कतारों को लॉजिकल चैनल कहते हैं। इनमें खड़ा डेटा ऊपर की लेयर से आता है, और MAC लेयर चुनती है कि क्या भेजना है।</p></div></div></div></section><section class="part" id="p2"><div class="pn">2</div><div class="pb"><div class="t-en"><div class="lab">The story</div><p class="sto">The tower doesn't let her send as much as she likes. For each trip it gives her a van of one fixed size.</p><div class="real"><div class="lab">Real name</div><h4>Transport block</h4><p class="sub">The uplink grant sets the size of one trip</p><p>That size is set by the uplink grant. It decides the size of the transport block, which carries one MAC PDU.</p></div></div><div class="t-hi"><div class="lab">The story</div><p class="sto">टावर उसे जितना चाहे उतना नहीं भेजने देता। हर फेरे के लिए वो उसे एक तय साइज़ की वैन देता है।</p><div class="real"><div class="lab">Real name</div><h4>ट्रांसपोर्ट ब्लॉक</h4><p class="sub">अपलिंक ग्रांट एक फेरे का साइज़ तय करता है</p><p>वो साइज़ अपलिंक ग्रांट तय करता है। वही ट्रांसपोर्ट ब्लॉक का साइज़ तय करता है, जिसमें एक MAC PDU जाता है।</p></div></div></div></section><section class="part" id="p3"><div class="pn">3</div><div class="pb"><div class="t-en"><div class="lab">The story</div><p class="sto">Before packing parcels, Riya puts a note at the front: how many parcels are still waiting, so the tower can send a bigger van next time.</p><div class="real"><div class="lab">Real name</div><h4>MAC control element</h4><p class="sub">A short note from the MAC layer, like the buffer status report</p><p>This note is a MAC control element. The buffer status report is one, and the power headroom report is another.</p></div></div><div class="t-hi"><div class="lab">The story</div><p class="sto">पार्सल रखने से पहले रिया सबसे आगे एक नोट रखती है: कितने पार्सल अभी और बचे हैं, ताकि अगली बार टावर बड़ी वैन भेज सके।</p><div class="real"><div class="lab">Real name</div><h4>MAC कंट्रोल एलिमेंट</h4><p class="sub">मैक लेयर का छोटा सा नोट, जैसे बफ़र स्टेटस रिपोर्ट</p><p>ये नोट एक MAC कंट्रोल एलिमेंट है। बफ़र स्टेटस रिपोर्ट उनमें से एक है, और पावर हेडरूम रिपोर्ट दूसरी।</p></div></div></div></section><section class="part" id="p4"><div class="pn">4</div><div class="pb"><div class="t-en"><div class="lab">The story</div><p class="sto">The van is small, so some parcels go first. Her voice, which can't wait, gets a seat before the photo.</p><div class="real"><div class="lab">Real name</div><h4>Prioritization</h4><p class="sub">Which queue gets the seats first</p><p>This is logical channel prioritization. The MAC layer decides which logical channel's data fills the transport block first.</p></div></div><div class="t-hi"><div class="lab">The story</div><p class="sto">वैन छोटी है, इसलिए कुछ पार्सल पहले जाते हैं। उसकी आवाज़, जो रुक नहीं सकती, फ़ोटो से पहले सीट पाती है।</p><div class="real"><div class="lab">Real name</div><h4>प्रायोरिटाइज़ेशन</h4><p class="sub">कौन सी कतार को सीटें पहले मिलें</p><p>इसे लॉजिकल चैनल प्रायोरिटाइज़ेशन कहते हैं। MAC लेयर तय करती है कि किस लॉजिकल चैनल का डेटा ट्रांसपोर्ट ब्लॉक में पहले भरे।</p></div></div></div></section><section class="part" id="p5"><div class="pn">5</div><div class="pb"><div class="t-en"><div class="lab">The story</div><p class="sto">Every parcel gets a label with two things: which queue it came from, and how long it is.</p><div class="real"><div class="lab">Real name</div><h4>Subheader: LCID and length</h4><p class="sub">Which logical channel, and how many bytes</p><p>Each parcel is a MAC SDU. Its label is a MAC subheader, with the logical channel ID, called LCID, and a length field.</p></div></div><div class="t-hi"><div class="lab">The story</div><p class="sto">हर पार्सल पर एक लेबल लगता है जिसमें दो बातें हैं: वो किस कतार से आया, और कितना लंबा है।</p><div class="real"><div class="lab">Real name</div><h4>सबहेडर: LCID और लंबाई</h4><p class="sub">कौन सा लॉजिकल चैनल, और कितने बाइट</p><p>हर पार्सल एक MAC SDU है। उसका लेबल एक MAC सबहेडर है, जिसमें लॉजिकल चैनल आईडी, यानी LCID, और लंबाई का फ़ील्ड होता है।</p></div></div></div></section><section class="part" id="p6"><div class="pn">6</div><div class="pb"><div class="t-en"><div class="lab">The story</div><p class="sto">All the labels go in a stack at the front of the van, in the same order as the things inside. And the note always rides before the parcels.</p><div class="real"><div class="lab">Real name</div><h4>MAC header</h4><p class="sub">Subheaders in the same order as the contents</p><p>That stack is the MAC header. Subheaders follow the same order as the contents, and MAC control elements come before any MAC SDU.</p></div></div><div class="t-hi"><div class="lab">The story</div><p class="sto">सारे लेबल वैन के आगे एक ढेर में लगते हैं, ठीक उसी क्रम में जिसमें अंदर की चीज़ें हैं। और नोट हमेशा पार्सलों से पहले चलता है।</p><div class="real"><div class="lab">Real name</div><h4>MAC हेडर</h4><p class="sub">कंटेंट के क्रम में सबहेडर</p><p>उस ढेर को MAC हेडर कहते हैं। सबहेडर कंटेंट के क्रम में ही होते हैं, और MAC कंट्रोल एलिमेंट किसी भी MAC SDU से पहले आते हैं।</p></div></div></div></section><section class="part" id="p7"><div class="pn">7</div><div class="pb"><div class="t-en"><div class="lab">The story</div><p class="sto">If there's space left, Riya fills it with packing paper, so the van is exactly the size the tower asked for.</p><div class="real"><div class="lab">Real name</div><h4>Padding</h4><p class="sub">Fills the rest of the transport block</p><p>This is padding. It goes at the end of the MAC PDU, and the receiver ignores it.</p></div></div><div class="t-hi"><div class="lab">The story</div><p class="sto">अगर जगह बच जाए, तो रिया उसे पैकिंग पेपर से भर देती है, ताकि वैन ठीक उतनी हो जितनी टावर ने माँगी थी।</p><div class="real"><div class="lab">Real name</div><h4>पैडिंग</h4><p class="sub">ट्रांसपोर्ट ब्लॉक का बाकी हिस्सा भरती है</p><p>इसे पैडिंग कहते हैं। ये MAC PDU के आख़िर में जाती है, और रिसीवर इसे अनदेखा कर देता है।</p></div></div></div></section><section class="part" id="p8"><div class="pn">8</div><div class="pb"><div class="t-en"><div class="lab">The story</div><p class="sto">One van, one trip. The packed van drives off to the tower.</p><div class="real"><div class="lab">Real name</div><h4>One MAC PDU</h4><p class="sub">Header, control elements, SDUs and padding in one transport block</p><p>One MAC PDU is sent per transport block, on the uplink shared channel, and the tower checks it with HARQ.</p></div></div><div class="t-hi"><div class="lab">The story</div><p class="sto">एक वैन, एक फेरा। भरी हुई वैन टावर की तरफ़ निकल पड़ती है।</p><div class="real"><div class="lab">Real name</div><h4>एक MAC PDU</h4><p class="sub">हेडर, कंट्रोल एलिमेंट, एसडीयू और पैडिंग, एक ट्रांसपोर्ट ब्लॉक में</p><p>हर ट्रांसपोर्ट ब्लॉक में एक MAC PDU जाता है, अपलिंक शेयर्ड चैनल पर, और टावर उसे HARQ से जाँचता है।</p></div></div></div></section><section class="part" id="p9"><div class="pn">9</div><div class="pb"><div class="t-en"><div class="lab">The story</div><p class="sto">At the tower, the staff read the labels, open each parcel, and hand every one to the right queue.</p><div class="real"><div class="lab">Real name</div><h4>Unpacking</h4><p class="sub">Labels tell the receiver where each parcel goes</p><p>The receiving MAC layer reads the subheaders, splits out the control elements and SDUs, and passes each SDU to its logical channel.</p></div></div><div class="t-hi"><div class="lab">The story</div><p class="sto">टावर पर स्टाफ़ लेबल पढ़ता है, हर पार्सल खोलता है, और हर एक को सही कतार में पहुँचा देता है।</p><div class="real"><div class="lab">Real name</div><h4>अनपैकिंग</h4><p class="sub">लेबल बताते हैं कि हर पार्सल कहाँ जाएगा</p><p>रिसीव करने वाली MAC लेयर सबहेडर पढ़ती है, कंट्रोल एलिमेंट और SDU अलग करती है, और हर SDU को उसके लॉजिकल चैनल को दे देती है।</p></div></div></div></section>
+  
+  
+  <nav class="pn2"><a class="nx p" href="rnti.html"><small>Previous stop &middot; 2</small>How does the network know which phone is which?</a><a class="nx n" href="ports.html"><small>Next stop &middot; 4</small>Your phone says 4 antenna ports. Does the tower have 4 antennas?</a></nav></div>
+<script>
+(function(){var h=document.documentElement,k='tj-lang',s=null;try{s=localStorage.getItem(k)}catch(e){}
+function set(l){h.setAttribute('data-lang',l);h.lang=l==='hi'?'hi':'en';try{localStorage.setItem(k,l)}catch(e){}document.querySelectorAll('[data-vid]').forEach(function(a){var id=a.getAttribute('data-'+l);if(id){var f=a.querySelector('iframe');if(f){f.src='https://www.youtube-nocookie.com/embed/'+id}}});}
+document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){set(b.dataset.l)})});if(s==='hi')set('hi');})();
+</script>
+</body></html>

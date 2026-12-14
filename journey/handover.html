@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Why your call doesn't drop on a moving train | Telecom Stories</title>
+<meta name="description" content="Riya is on the night train, on the phone with Mum. The story of how her call moves from one tower to the next.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* SignalFlow player. Layout: masthead, then one wide player (diagram left, plain-English caption right). */
+:root {
+  --bg: #f2f4f3;
+  --surface: #ffffff;
+  --fg: #11201e;
+  --muted: #5b6b68;
+  --line: #d3dcd9;
+  --teal: #0b8a79;
+  --amber: #c9650a;
+  --violet: #6a4fc4;
+  --on-accent: #ffffff;
+  --active-bg: rgba(11, 138, 121, .10);
+  --font-display: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d1716; --surface: #142321; --fg: #e5efed; --muted: #92a6a2; --line: #26403c;
+    --teal: #3cc7b1; --amber: #f0a04b; --violet: #a493f0; --on-accent: #06201b; --active-bg: rgba(60, 199, 177, .13);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0d1716; --surface: #142321; --fg: #e5efed; --muted: #92a6a2; --line: #26403c;
+  --teal: #3cc7b1; --amber: #f0a04b; --violet: #a493f0; --on-accent: #06201b; --active-bg: rgba(60, 199, 177, .13);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 15px; line-height: 1.55;
+  padding-block: 28px 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 1080px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; }
+.mast { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 8px 24px; border-bottom: 1px solid var(--line); padding-bottom: 16px; }
+.mast h1 { font-size: clamp(24px, 3.4vw, 32px); line-height: 1.1; letter-spacing: -.01em; }
+.mast p { margin: 4px 0 0; color: var(--muted); }
+.back { font-size: 13px; color: var(--teal); text-decoration: none; padding: 6px 0; }
+.back:hover { text-decoration: underline; }
+.eyebrow { font-family: var(--font-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+
+.player { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.player-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; padding: 16px 18px 0; }
+.player-head h2 { font-size: clamp(20px, 2.6vw, 26px); }
+.stage { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); }
+.diagram { min-width: 0; padding: 8px 6px 0 10px; }
+.diagram svg { display: block; width: 100%; height: auto; }
+.side { min-width: 0; padding: 18px 20px; border-left: 1px solid var(--line); display: flex; flex-direction: column; gap: 12px; }
+.chip { align-self: flex-start; font-family: var(--font-mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; padding: 3px 8px; border-radius: 4px; border: 1px solid currentColor; }
+.side h3 { font-size: 20px; line-height: 1.2; }
+.side p { margin: 0; }
+.msg { font-family: var(--font-mono); font-size: 12.5px; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; overflow-wrap: anywhere; }
+.spec { font-size: 12.5px; color: var(--muted); }
+.spec code { font-family: var(--font-mono); color: var(--fg); }
+.study { font-size: 12.5px; border: 1px dashed var(--amber); color: var(--amber); border-radius: 6px; padding: 6px 10px; }
+
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 12px 18px 16px; border-top: 1px solid var(--line); }
+.btns { display: flex; gap: 6px; }
+button, select {
+  font: inherit; font-size: 13px; color: var(--fg); background: var(--bg); border: 1px solid var(--line);
+  border-radius: 6px; min-height: 36px; padding: 0 12px; cursor: pointer;
+}
+button:hover, select:hover { border-color: var(--teal); }
+button:focus-visible, select:focus-visible, input[type=range]:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+button.main { background: var(--teal); border-color: var(--teal); color: var(--on-accent); min-width: 84px; font-weight: 600; }
+.scrub { flex: 1 1 240px; min-width: 0; display: flex; align-items: center; gap: 10px; }
+input[type=range] { flex: 1; min-width: 0; accent-color: var(--teal); }
+.time { font-family: var(--font-mono); font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tag { font-family: var(--font-mono); font-size: 11px; color: var(--muted); }
+
+.lane { stroke: var(--line); stroke-width: 1.5; stroke-dasharray: 3 5; }
+.node rect { fill: var(--bg); stroke: var(--line); }
+.node text { font-family: var(--font-display); font-weight: 700; font-size: 13px; fill: var(--fg); text-anchor: middle; }
+.node .sub { font-family: var(--font-mono); font-weight: 400; font-size: 9.5px; fill: var(--muted); }
+.band { fill: var(--active-bg); }
+.arrow { stroke-width: 2.2; fill: none; stroke-linecap: round; }
+.lbl { font-family: var(--font-mono); font-size: 10.5px; text-anchor: middle; fill: var(--fg); }
+.num { font-family: var(--font-mono); font-size: 9.5px; fill: var(--muted); text-anchor: end; }
+
+@media (max-width: 760px) {
+  .stage { grid-template-columns: 1fr; }
+  .side { border-left: 0; border-top: 1px solid var(--line); }
+}
+
+.j-wrap{max-width:1040px;margin:0 auto;padding:20px 18px 60px;display:flex;flex-direction:column;gap:22px}
+.j-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px}
+.j-top a{color:var(--teal);text-decoration:none;font-weight:600}
+.lang{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.lang button{all:unset;cursor:pointer;padding:6px 14px;font-size:13px;font-weight:600;color:var(--muted)}
+html[data-lang=en] .lang .en,html[data-lang=hi] .lang .hi{background:var(--teal);color:var(--on-accent)}
+.t-hi{display:none}html[data-lang=hi] .t-hi{display:revert}html[data-lang=hi] .t-en{display:none}
+.zone-past{--z:#c9650a;--zt:rgba(201,101,10,.10)}.zone-present{--z:var(--teal);--zt:rgba(11,138,121,.10)}.zone-future{--z:#7b61e0;--zt:rgba(123,97,224,.10)}
+@media (prefers-color-scheme:dark){.zone-past{--z:#f0a04b;--zt:rgba(240,160,75,.10)}.zone-present{--z:#3cc7b1;--zt:rgba(60,199,177,.10)}.zone-future{--z:#a493f0;--zt:rgba(164,147,240,.10)}}
+:root[data-theme=dark] .zone-past{--z:#f0a04b;--zt:rgba(240,160,75,.10)}:root[data-theme=dark] .zone-present{--z:#3cc7b1;--zt:rgba(60,199,177,.10)}:root[data-theme=dark] .zone-future{--z:#a493f0;--zt:rgba(164,147,240,.10)}
+.ch-head{display:flex;flex-direction:column;gap:8px}.stopbadge{font-family:var(--font-mono);font-size:12px;color:var(--z);border:1px solid var(--z);border-radius:999px;padding:3px 12px;align-self:flex-start;background:var(--zt)}.stopbadge b{font-weight:600}
+.ch-head h1{font-size:clamp(28px,5vw,44px);line-height:1.08;letter-spacing:-.02em;margin:0}.lead{font-size:18px;color:var(--muted);margin:0;max-width:62ch}
+.video{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000;border:1px solid var(--line)}.video.poster img{width:100%;height:100%;object-fit:cover;filter:brightness(.55)}.soonlab{position:absolute;inset:auto 0 0 0;padding:14px 18px;font-weight:600;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.8))}.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.vl{font-size:13px;margin:-8px 0 0}.vl a{color:var(--teal)}
+.mut{color:var(--muted);margin:0 0 10px}.box{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 22px}.box h2,.ph{font-size:22px;margin:0 0 8px;font-family:var(--font-display)}.ph{margin-top:6px}
+.call{border-left:6px solid var(--z);background:var(--zt);border-radius:10px;padding:12px 16px}.call b{font-family:var(--font-mono);font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--z)}.call p{margin:4px 0 0}.call.warn{--z:var(--amber);--zt:rgba(201,101,10,.10)}
+.inchap ol{margin:0;padding-left:22px;columns:2 260px;column-gap:28px}.inchap li{margin:3px 0;break-inside:avoid}.inchap a{color:inherit;text-decoration:none;border-bottom:1px dotted var(--muted)}.inchap a:hover{color:var(--z)}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14.5px}th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.map td:first-child{font-weight:600;width:42%}.map tbody tr:nth-child(odd){background:var(--zt)}.flow code{font-family:var(--font-mono);font-size:13px}.flow td:first-child{font-family:var(--font-mono);color:var(--z)}
+.part{display:grid;grid-template-columns:48px 1fr;gap:14px;align-items:start}.pn{width:44px;height:44px;border-radius:50%;background:var(--z);color:var(--on-accent,#fff);display:grid;place-items:center;font-family:var(--font-display);font-weight:700;font-size:19px}
+.pb{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 20px;min-width:0}.lab{font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:4px}
+.sto{font-size:17px;line-height:1.55;margin:0 0 12px}.real{border-left:6px solid var(--z);background:var(--zt);border-radius:10px;padding:10px 16px}.real h4{margin:0 0 2px;font-size:17px;font-family:var(--font-display)}.real .sub{color:var(--z);font-weight:600;margin:0 0 6px;font-size:14px}.real p{margin:0 0 4px}
+.btn{display:inline-flex;gap:8px;align-items:center;background:var(--teal);color:var(--on-accent);text-decoration:none;font-weight:600;border-radius:999px;padding:10px 20px}.try .btn{margin-top:4px}
+.pn2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.nx{display:block;text-decoration:none;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 18px;font-weight:600}.nx:hover{border-color:var(--z)}.nx small{display:block;font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--z);margin-bottom:4px}.nx.n{text-align:right}
+@media(max-width:600px){.part{grid-template-columns:1fr}.pn{width:36px;height:36px;font-size:16px}.pn2{grid-template-columns:1fr}.nx.n{text-align:left}}
+</style>
+</head>
+<body>
+<div class="j-wrap zone-past">
+  <div class="j-top"><a href="../index.html">&larr; Journey map</a><div class="lang" role="group" aria-label="Language"><button class="en" data-l="en">English</button><button class="hi" data-l="hi">हिन्दी</button></div></div>
+  <header class="ch-head"><div class="stopbadge"><b>Stop 6</b> of 12 &middot; pastG &middot; 4G</div>
+  <h1>Why your call doesn't drop on a moving train</h1><p class="lead">Riya is on the night train, on the phone with Mum. The story of how her call moves from one tower to the next.</p></header>
+  <div class="video" data-vid data-en="EsrKH3hGEnk" data-hi="GQKE89aufWk"><iframe src="https://www.youtube-nocookie.com/embed/EsrKH3hGEnk" title="Why your call doesn't drop on a moving train" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
+  <p class="mut vl"><span class="t-en">English video. Switch to हिन्दी above for the Hindi one.</span><span class="t-hi">हिन्दी वीडियो। English के लिए ऊपर English चुनें।</span> <a href="https://www.youtube.com/watch?v=EsrKH3hGEnk" target="_blank" rel="noopener">English on YouTube</a> &middot; <a href="https://www.youtube.com/watch?v=GQKE89aufWk" target="_blank" rel="noopener">हिन्दी on YouTube</a></p>
+  
+  <section class="box inchap"><h2>In this chapter</h2><div class="t-en"><ol><li><a href="#p1">Serving cell</a></li><li><a href="#p2">Measurement configuration</a></li><li><a href="#p3">Event A3</a></li><li><a href="#p4">Measurement Report</a></li><li><a href="#p5">X2 Handover Request</a></li><li><a href="#p6">Handover command</a></li><li><a href="#p7">Data forwarding</a></li><li><a href="#p8">Random access + Complete</a></li><li><a href="#p9">Path switch + release</a></li><li><a href="#p10">Handover</a></li></ol></div><div class="t-hi"><ol><li><a href="#p1">सर्विंग सेल</a></li><li><a href="#p2">मेज़रमेंट कॉन्फ़िगरेशन</a></li><li><a href="#p3">इवेंट A3</a></li><li><a href="#p4">मेज़रमेंट रिपोर्ट</a></li><li><a href="#p5">X2 हैंडओवर रिक्वेस्ट</a></li><li><a href="#p6">हैंडओवर कमांड</a></li><li><a href="#p7">डेटा फ़ॉरवर्डिंग</a></li><li><a href="#p8">रैंडम एक्सेस + कम्प्लीट</a></li><li><a href="#p9">पाथ स्विच + रिलीज़</a></li><li><a href="#p10">हैंडओवर</a></li></ol></div></section>
+  <section class="box"><h2>The story in one minute</h2><p class="mut">Every thing in the story is a real part of the network. Keep this table handy; it is the whole chapter in a few lines.</p>
+  <div class="t-en"><div class="tw"><table class="map"><thead><tr><th>In the story</th><th>In the network</th></tr></thead><tbody><tr><td>Desk you talk through</td><td>source eNodeB</td></tr><tr><td>Listening</td><td>measurements (RSRP)</td></tr><tr><td>Next desk is louder</td><td>event A3 and Measurement Report</td></tr><tr><td>Desks phone each other</td><td>X2 handover</td></tr><tr><td>New wristband</td><td>new C-RNTI</td></tr><tr><td>Head office update</td><td>path switch (MME)</td></tr></tbody></table></div></div>
+  <div class="t-hi"><div class="tw"><table class="map"><thead><tr><th>कहानी में</th><th>नेटवर्क में</th></tr></thead><tbody><tr><td>जिससे बात हो रही है</td><td>सोर्स eNodeB</td></tr><tr><td>सुनते रहना</td><td>मेज़रमेंट (RSRP)</td></tr><tr><td>अगला रिसेप्शन तेज़</td><td>इवेंट A3 और मेज़रमेंट रिपोर्ट</td></tr><tr><td>रिसेप्शन आपस में फोन करें</td><td>X2 हैंडओवर</td></tr><tr><td>नया रिस्टबैंड</td><td>नया C-RNTI</td></tr><tr><td>हेड ऑफ़िस का रजिस्टर</td><td>पाथ स्विच (MME)</td></tr></tbody></table></div></div></section>
+  <h2 class="ph">Part by part</h2>
+  <section class="part" id="p1"><div class="pn">1</div><div class="pb"><div class="t-en"><div class="lab">The story</div><p class="sto">Riya is on the night train home, on the phone with Mum. The train doesn't care about towers. It just keeps going.</p><div class="real"><div class="lab">Real name</div><h4>Serving cell</h4><p class="sub">The eNodeB that carries your call right now</p><p>Right now her phone is held by one tower, called the serving cell. Its eNodeB is carrying her whole call.</p></div></div><div class="t-hi"><div class="lab">The story</div><p class="sto">रिया रात की ट्रेन से घर लौट रही है। फोन पर मम्मी से बात चल रही है। ट्रेन को टावरों की कोई परवाह नहीं, वो बस चलती जाती है।</p><div class="real"><div class="lab">Real name</div><h4>सर्विंग सेल</h4><p class="sub">जो eNodeB अभी आपकी कॉल संभाल रहा है</p><p>इस वक़्त उसका फोन एक टावर से जुड़ा है, जिसे सर्विंग सेल कहते हैं। उसका eNodeB पूरी कॉल संभाल रहा है।</p></div></div></div></section><section class="part" id="p2"><div class="pn">2</div><div class="pb"><div class="t-en"><div class="lab">The story</div><p class="sto">While she talks, her phone keeps one ear open. It checks how loud the next towers are. The front desk told it what to listen for when the call began.</p><div class="real"><div class="lab">Real name</div><h4>Measurement configuration</h4><p class="sub">Which cells to listen to, and when to report</p><p>The network sent a measurement configuration inside an RRC reconfiguration message. The phone measures the signal strength of neighbour cells, called RSRP.</p></div></div><div class="t-hi"><div class="lab">The story</div><p class="sto">बात करते-करते भी फोन एक कान खुला रखता है। आगे आने वाले टावरों की आवाज़ कितनी तेज़ है, वो नापता रहता है। क्या सुनना है, ये रिसेप्शन ने कॉल शुरू होते ही बता दिया था।</p><div class="real"><div class="lab">Real name</div><h4>मेज़रमेंट कॉन्फ़िगरेशन</h4><p class="sub">किन सेल को सुनना है, और कब बताना है</p><p>नेटवर्क ने RRC रीकॉन्फ़िगरेशन मैसेज में मेज़रमेंट कॉन्फ़िगरेशन भेजा था। फोन पड़ोसी सेल की सिग्नल ताक़त नापता है, जिसे RSRP कहते हैं।</p></div></div></div></section><section class="part" id="p3"><div class="pn">3</div><div class="pb"><div class="t-en"><div class="lab">The story</div><p class="sto">Ahead, a new tower gets louder and the old one fades. The phone doesn't panic. It waits a moment to be sure, because one loud second near a bridge isn't a real change.</p><div class="real"><div class="lab">Real name</div><h4>Event A3</h4><p class="sub">A neighbour is better than the serving cell by an offset</p><p>The rule is called event A3: a neighbour becomes better than the serving cell by an offset. Hysteresis and time-to-trigger stop the phone flipping back and forth.</p></div></div><div class="t-hi"><div class="lab">The story</div><p class="sto">आगे एक नया टावर तेज़ होता जा रहा है और पुराना धीमा पड़ रहा है। फोन घबराता नहीं। वो थोड़ा रुककर पक्का करता है, क्योंकि पुल के पास एक पल की तेज़ आवाज़ असली बदलाव नहीं होती।</p><div class="real"><div class="lab">Real name</div><h4>इवेंट A3</h4><p class="sub">पड़ोसी सेल, सर्विंग सेल से ऑफ़सेट जितना बेहतर</p><p>इस नियम का नाम है इवेंट A3: पड़ोसी सेल, सर्विंग सेल से एक ऑफ़सेट जितना बेहतर हो जाए। हिस्टेरेसिस और टाइम-टू-ट्रिगर फोन को बार-बार आगे-पीछे होने से रोकते हैं।</p></div></div></div></section><section class="part" id="p4"><div class="pn">4</div><div class="pb"><div class="t-en"><div class="lab">The story</div><p class="sto">Sure now, Riya's phone taps the old desk on the shoulder. The tower ahead is clearly better.</p><div class="real"><div class="lab">Real name</div><h4>Measurement Report</h4><p class="sub">UE tells the serving eNodeB which neighbour is stronger</p><p>This is the Measurement Report. The phone tells the serving eNodeB which neighbour is stronger.</p></div></div><div class="t-hi"><div class="lab">The story</div><p class="sto">पक्का होते ही रिया का फोन पुराने रिसेप्शन को कंधे पर थपथपाता है। आगे वाला टावर साफ़ तौर पर बेहतर है।</p><div class="real"><div class="lab">Real name</div><h4>मेज़रमेंट रिपोर्ट</h4><p class="sub">फोन बताता है कि कौन सा पड़ोसी ज़्यादा मज़बूत है</p><p>इसे मेज़रमेंट रिपोर्ट कहते हैं। फोन सर्विंग eNodeB को बताता है कि कौन सा पड़ोसी ज़्यादा मज़बूत है।</p></div></div></div></section><section class="part" id="p5"><div class="pn">5</div><div class="pb"><div class="t-en"><div class="lab">The story</div><p class="sto">The old desk doesn't just push her out. It phones the next desk. Can you take Riya? Here are her details. The next desk checks it has room, says yes, and prepares a new wristband for her.</p><div class="real"><div class="lab">Real name</div><h4>X2 Handover Request</h4><p class="sub">Source asks target. Target checks room and says yes.</p><p>This is the Handover Request over the X2 link. The target eNodeB does admission control and replies with a Handover Request Acknowledge that carries the new C-RNTI.</p></div></div><div class="t-hi"><div class="lab">The story</div><p class="sto">पुराना रिसेप्शन उसे यूँ ही बाहर नहीं धकेलता। वो अगले रिसेप्शन को फोन करता है। क्या आप रिया को ले सकते हैं? अगला देखता है कि जगह है, हाँ कहता है, और उसके लिए नया रिस्टबैंड तैयार कर देता है।</p><div class="real"><div class="lab">Real name</div><h4>X2 हैंडओवर रिक्वेस्ट</h4><p class="sub">सोर्स पूछता है, टारगेट जगह देखकर हाँ कहता है</p><p>ये X2 लिंक पर हैंडओवर रिक्वेस्ट है। टारगेट eNodeB एडमिशन कंट्रोल करता है और नए C-RNTI के साथ हैंडओवर रिक्वेस्ट एक्नॉलेज भेजता है।</p></div></div></div></section><section class="part" id="p6"><div class="pn">6</div><div class="pb"><div class="t-en"><div class="lab">The story</div><p class="sto">The old desk tells Riya: go to the next desk now, here's your new wristband. Mum's voice is still coming through.</p><div class="real"><div class="lab">Real name</div><h4>Handover command</h4><p class="sub">RRC Connection Reconfiguration with mobility control info</p><p>This is the handover command, an RRC Connection Reconfiguration with mobility control information.</p></div></div><div class="t-hi"><div class="lab">The story</div><p class="sto">अब पुराना रिसेप्शन रिया से कहता है: अगले रिसेप्शन पर जाइए, ये आपका नया रिस्टबैंड है। मम्मी की आवाज़ अब भी आ रही है।</p><div class="real"><div class="lab">Real name</div><h4>हैंडओवर कमांड</h4><p class="sub">मोबिलिटी कंट्रोल इन्फ़ो वाला RRC रीकॉन्फ़िगरेशन</p><p>ये हैंडओवर कमांड है, यानी मोबिलिटी कंट्रोल इन्फ़ो वाला RRC कनेक्शन रीकॉन्फ़िगरेशन।</p></div></div></div></section><section class="part" id="p7"><div class="pn">7</div><div class="pb"><div class="t-en"><div class="lab">The story</div><p class="sto">While Riya is still stepping across, the old desk forwards everything Mum said that hadn't reached her yet. Not one word is lost.</p><div class="real"><div class="lab">Real name</div><h4>Data forwarding</h4><p class="sub">SN Status Transfer: no words lost</p><p>This is SN Status Transfer and data forwarding, over X2.</p></div></div><div class="t-hi"><div class="lab">The story</div><p class="sto">रिया अभी कदम बढ़ा ही रही है कि पुराना रिसेप्शन मम्मी की वो सारी बातें आगे भेज देता है जो उस तक अभी पहुँची नहीं थीं। एक भी शब्द खोता नहीं।</p><div class="real"><div class="lab">Real name</div><h4>डेटा फ़ॉरवर्डिंग</h4><p class="sub">SN स्टेटस ट्रांसफ़र: एक भी शब्द नहीं खोता</p><p>इसे SN स्टेटस ट्रांसफ़र और डेटा फ़ॉरवर्डिंग कहते हैं, X2 पर।</p></div></div></div></section><section class="part" id="p8"><div class="pn">8</div><div class="pb"><div class="t-en"><div class="lab">The story</div><p class="sto">Riya steps over. The new desk already gave her a queue-skipping ticket, so she doesn't wait in line. She says a quick hello, then says, I'm here.</p><div class="real"><div class="lab">Real name</div><h4>Random access + Complete</h4><p class="sub">Dedicated preamble, then RRC Reconfiguration Complete</p><p>This is random access with a dedicated preamble, so there's no collision. Then the phone sends RRC Reconfiguration Complete.</p></div></div><div class="t-hi"><div class="lab">The story</div><p class="sto">रिया नए रिसेप्शन पर कदम रखती है। नए रिसेप्शन ने उसे पहले ही कतार छोड़ने वाला टिकट दे दिया था, इसलिए इंतज़ार नहीं करना पड़ता। वो नमस्ते करती है, फिर कहती है, मैं आ गई।</p><div class="real"><div class="lab">Real name</div><h4>रैंडम एक्सेस + कम्प्लीट</h4><p class="sub">डेडिकेटेड प्रीएम्बल, फिर RRC रीकॉन्फ़िगरेशन कम्प्लीट</p><p>ये रैंडम एक्सेस है, डेडिकेटेड प्रीएम्बल के साथ, यानी बिना टकराव के। फिर फोन RRC रीकॉन्फ़िगरेशन कम्प्लीट भेजता है।</p></div></div></div></section><section class="part" id="p9"><div class="pn">9</div><div class="pb"><div class="t-en"><div class="lab">The story</div><p class="sto">Head office updates its book: Riya's call now goes to the new desk. Then it tells the old desk, you can let go.</p><div class="real"><div class="lab">Real name</div><h4>Path switch + release</h4><p class="sub">Core moves the path. Old cell releases the UE.</p><p>This is the Path Switch Request to the MME, the bearer moves in the serving gateway, and the old cell gets a UE Context Release.</p></div></div><div class="t-hi"><div class="lab">The story</div><p class="sto">हेड ऑफ़िस अपने रजिस्टर में लिख लेता है कि रिया की कॉल अब नए रिसेप्शन पर भेजनी है। फिर पुराने रिसेप्शन से कहता है, अब आप छोड़ सकते हैं।</p><div class="real"><div class="lab">Real name</div><h4>पाथ स्विच + रिलीज़</h4><p class="sub">कोर रास्ता बदलता है, पुराना सेल UE को छोड़ता है</p><p>ये MME को पाथ स्विच रिक्वेस्ट है, बेयरर सर्विंग गेटवे में बदल जाता है, और पुराने सेल को UE कॉन्टेक्स्ट रिलीज़ मिलता है।</p></div></div></div></section><section class="part" id="p10"><div class="pn">10</div><div class="pb"><div class="t-en"><div class="lab">The story</div><p class="sto">All of that took less than a blink. Mum never heard a gap. Riya just says, I'm almost home.</p><div class="real"><div class="lab">Real name</div><h4>Handover</h4><p class="sub">Keeping the call alive while you move between cells</p><p>Keeping a call alive while you move between cells is called handover.</p></div></div><div class="t-hi"><div class="lab">The story</div><p class="sto">ये सब पलक झपकने से भी कम समय में हो गया। मम्मी को कोई रुकावट सुनाई नहीं दी। रिया बस कहती है, मैं लगभग पहुँच गई।</p><div class="real"><div class="lab">Real name</div><h4>हैंडओवर</h4><p class="sub">सेल बदलते हुए भी कॉल बनी रहे</p><p>चलते हुए भी कॉल बनी रहे, इसी को हैंडओवर कहते हैं।</p></div></div></div></section>
+  <section class="box"><h2>The real message flow</h2><p class="mut">This is what actually travels between the boxes, in order. Each group is one round of the story.</p><div class="tw"><table class="flow"><thead><tr><th>Round</th><th>From</th><th>To</th><th>Message</th></tr></thead><tbody><tr><td>1</td><td>Source cell</td><td>Phone</td><td><code>Meas. config (RRC)</code></td></tr><tr><td>3</td><td>Phone</td><td>Source cell</td><td><code>Measurement Report</code></td></tr><tr><td>4</td><td>Source cell</td><td>Target cell</td><td><code>Handover Request (X2)</code></td></tr><tr><td>4</td><td>Target cell</td><td>Source cell</td><td><code>HO Request Ack (X2)</code></td></tr><tr><td>5</td><td>Source cell</td><td>Phone</td><td><code>HO Command (RRC)</code></td></tr><tr><td>6</td><td>Source cell</td><td>Target cell</td><td><code>SN Status Transfer (X2)</code></td></tr><tr><td>6</td><td>Source cell</td><td>Target cell</td><td><code>Forwarded data (X2)</code></td></tr><tr><td>7</td><td>Phone</td><td>Target cell</td><td><code>RACH preamble</code></td></tr><tr><td>7</td><td>Target cell</td><td>Phone</td><td><code>RA Response</code></td></tr><tr><td>7</td><td>Phone</td><td>Target cell</td><td><code>RRC Reconfig Complete</code></td></tr><tr><td>8</td><td>Target cell</td><td>MME (core)</td><td><code>Path Switch Request</code></td></tr><tr><td>8</td><td>MME (core)</td><td>Target cell</td><td><code>Path Switch Ack</code></td></tr><tr><td>8</td><td>Target cell</td><td>Source cell</td><td><code>UE Context Release</code></td></tr></tbody></table></div></section>
+  <section class="box try"><h2>Try it yourself</h2><p class="mut">Pause, step and scrub the same flow in an interactive animation.</p><a class="btn" href="../animations/lte-handover.html"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg> Open the animation</a></section>
+  <nav class="pn2"><a class="nx p" href="events.html"><small>Previous stop &middot; 5</small>When does your phone ask for a better tower?</a><a class="nx n" href="5g.html"><small>Next stop &middot; 7</small>What your 5G phone does when you land in a new country</a></nav></div>
+<script>
+(function(){var h=document.documentElement,k='tj-lang',s=null;try{s=localStorage.getItem(k)}catch(e){}
+function set(l){h.setAttribute('data-lang',l);h.lang=l==='hi'?'hi':'en';try{localStorage.setItem(k,l)}catch(e){}document.querySelectorAll('[data-vid]').forEach(function(a){var id=a.getAttribute('data-'+l);if(id){var f=a.querySelector('iframe');if(f){f.src='https://www.youtube-nocookie.com/embed/'+id}}});}
+document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){set(b.dataset.l)})});if(s==='hi')set('hi');})();
+</script>
+</body></html>

@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>When does your phone ask for a better tower? | Telecom Stories</title>
+<meta name="description" content="The rules that tell a phone when to shout for a better tower.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* SignalFlow player. Layout: masthead, then one wide player (diagram left, plain-English caption right). */
+:root {
+  --bg: #f2f4f3;
+  --surface: #ffffff;
+  --fg: #11201e;
+  --muted: #5b6b68;
+  --line: #d3dcd9;
+  --teal: #0b8a79;
+  --amber: #c9650a;
+  --violet: #6a4fc4;
+  --on-accent: #ffffff;
+  --active-bg: rgba(11, 138, 121, .10);
+  --font-display: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d1716; --surface: #142321; --fg: #e5efed; --muted: #92a6a2; --line: #26403c;
+    --teal: #3cc7b1; --amber: #f0a04b; --violet: #a493f0; --on-accent: #06201b; --active-bg: rgba(60, 199, 177, .13);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0d1716; --surface: #142321; --fg: #e5efed; --muted: #92a6a2; --line: #26403c;
+  --teal: #3cc7b1; --amber: #f0a04b; --violet: #a493f0; --on-accent: #06201b; --active-bg: rgba(60, 199, 177, .13);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 15px; line-height: 1.55;
+  padding-block: 28px 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 1080px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; }
+.mast { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 8px 24px; border-bottom: 1px solid var(--line); padding-bottom: 16px; }
+.mast h1 { font-size: clamp(24px, 3.4vw, 32px); line-height: 1.1; letter-spacing: -.01em; }
+.mast p { margin: 4px 0 0; color: var(--muted); }
+.back { font-size: 13px; color: var(--teal); text-decoration: none; padding: 6px 0; }
+.back:hover { text-decoration: underline; }
+.eyebrow { font-family: var(--font-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+
+.player { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.player-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; padding: 16px 18px 0; }
+.player-head h2 { font-size: clamp(20px, 2.6vw, 26px); }
+.stage { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); }
+.diagram { min-width: 0; padding: 8px 6px 0 10px; }
+.diagram svg { display: block; width: 100%; height: auto; }
+.side { min-width: 0; padding: 18px 20px; border-left: 1px solid var(--line); display: flex; flex-direction: column; gap: 12px; }
+.chip { align-self: flex-start; font-family: var(--font-mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; padding: 3px 8px; border-radius: 4px; border: 1px solid currentColor; }
+.side h3 { font-size: 20px; line-height: 1.2; }
+.side p { margin: 0; }
+.msg { font-family: var(--font-mono); font-size: 12.5px; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; overflow-wrap: anywhere; }
+.spec { font-size: 12.5px; color: var(--muted); }
+.spec code { font-family: var(--font-mono); color: var(--fg); }
+.study { font-size: 12.5px; border: 1px dashed var(--amber); color: var(--amber); border-radius: 6px; padding: 6px 10px; }
+
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 12px 18px 16px; border-top: 1px solid var(--line); }
+.btns { display: flex; gap: 6px; }
+button, select {
+  font: inherit; font-size: 13px; color: var(--fg); background: var(--bg); border: 1px solid var(--line);
+  border-radius: 6px; min-height: 36px; padding: 0 12px; cursor: pointer;
+}
+button:hover, select:hover { border-color: var(--teal); }
+button:focus-visible, select:focus-visible, input[type=range]:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+button.main { background: var(--teal); border-color: var(--teal); color: var(--on-accent); min-width: 84px; font-weight: 600; }
+.scrub { flex: 1 1 240px; min-width: 0; display: flex; align-items: center; gap: 10px; }
+input[type=range] { flex: 1; min-width: 0; accent-color: var(--teal); }
+.time { font-family: var(--font-mono); font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tag { font-family: var(--font-mono); font-size: 11px; color: var(--muted); }
+
+.lane { stroke: var(--line); stroke-width: 1.5; stroke-dasharray: 3 5; }
+.node rect { fill: var(--bg); stroke: var(--line); }
+.node text { font-family: var(--font-display); font-weight: 700; font-size: 13px; fill: var(--fg); text-anchor: middle; }
+.node .sub { font-family: var(--font-mono); font-weight: 400; font-size: 9.5px; fill: var(--muted); }
+.band { fill: var(--active-bg); }
+.arrow { stroke-width: 2.2; fill: none; stroke-linecap: round; }
+.lbl { font-family: var(--font-mono); font-size: 10.5px; text-anchor: middle; fill: var(--fg); }
+.num { font-family: var(--font-mono); font-size: 9.5px; fill: var(--muted); text-anchor: end; }
+
+@media (max-width: 760px) {
+  .stage { grid-template-columns: 1fr; }
+  .side { border-left: 0; border-top: 1px solid var(--line); }
+}
+
+.j-wrap{max-width:1040px;margin:0 auto;padding:20px 18px 60px;display:flex;flex-direction:column;gap:22px}
+.j-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px}
+.j-top a{color:var(--teal);text-decoration:none;font-weight:600}
+.lang{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.lang button{all:unset;cursor:pointer;padding:6px 14px;font-size:13px;font-weight:600;color:var(--muted)}
+html[data-lang=en] .lang .en,html[data-lang=hi] .lang .hi{background:var(--teal);color:var(--on-accent)}
+.t-hi{display:none}html[data-lang=hi] .t-hi{display:revert}html[data-lang=hi] .t-en{display:none}
+.zone-past{--z:#c9650a;--zt:rgba(201,101,10,.10)}.zone-present{--z:var(--teal);--zt:rgba(11,138,121,.10)}.zone-future{--z:#7b61e0;--zt:rgba(123,97,224,.10)}
+@media (prefers-color-scheme:dark){.zone-past{--z:#f0a04b;--zt:rgba(240,160,75,.10)}.zone-present{--z:#3cc7b1;--zt:rgba(60,199,177,.10)}.zone-future{--z:#a493f0;--zt:rgba(164,147,240,.10)}}
+:root[data-theme=dark] .zone-past{--z:#f0a04b;--zt:rgba(240,160,75,.10)}:root[data-theme=dark] .zone-present{--z:#3cc7b1;--zt:rgba(60,199,177,.10)}:root[data-theme=dark] .zone-future{--z:#a493f0;--zt:rgba(164,147,240,.10)}
+.ch-head{display:flex;flex-direction:column;gap:8px}.stopbadge{font-family:var(--font-mono);font-size:12px;color:var(--z);border:1px solid var(--z);border-radius:999px;padding:3px 12px;align-self:flex-start;background:var(--zt)}.stopbadge b{font-weight:600}
+.ch-head h1{font-size:clamp(28px,5vw,44px);line-height:1.08;letter-spacing:-.02em;margin:0}.lead{font-size:18px;color:var(--muted);margin:0;max-width:62ch}
+.video{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000;border:1px solid var(--line)}.video.poster img{width:100%;height:100%;object-fit:cover;filter:brightness(.55)}.soonlab{position:absolute;inset:auto 0 0 0;padding:14px 18px;font-weight:600;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.8))}.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.vl{font-size:13px;margin:-8px 0 0}.vl a{color:var(--teal)}
+.mut{color:var(--muted);margin:0 0 10px}.box{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 22px}.box h2,.ph{font-size:22px;margin:0 0 8px;font-family:var(--font-display)}.ph{margin-top:6px}
+.call{border-left:6px solid var(--z);background:var(--zt);border-radius:10px;padding:12px 16px}.call b{font-family:var(--font-mono);font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--z)}.call p{margin:4px 0 0}.call.warn{--z:var(--amber);--zt:rgba(201,101,10,.10)}
+.inchap ol{margin:0;padding-left:22px;columns:2 260px;column-gap:28px}.inchap li{margin:3px 0;break-inside:avoid}.inchap a{color:inherit;text-decoration:none;border-bottom:1px dotted var(--muted)}.inchap a:hover{color:var(--z)}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14.5px}th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.map td:first-child{font-weight:600;width:42%}.map tbody tr:nth-child(odd){background:var(--zt)}.flow code{font-family:var(--font-mono);font-size:13px}.flow td:first-child{font-family:var(--font-mono);color:var(--z)}
+.part{display:grid;grid-template-columns:48px 1fr;gap:14px;align-items:start}.pn{width:44px;height:44px;border-radius:50%;background:var(--z);color:var(--on-accent,#fff);display:grid;place-items:center;font-family:var(--font-display);font-weight:700;font-size:19px}
+.pb{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 20px;min-width:0}.lab{font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:4px}
+.sto{font-size:17px;line-height:1.55;margin:0 0 12px}.real{border-left:6px solid var(--z);background:var(--zt);border-radius:10px;padding:10px 16px}.real h4{margin:0 0 2px;font-size:17px;font-family:var(--font-display)}.real .sub{color:var(--z);font-weight:600;margin:0 0 6px;font-size:14px}.real p{margin:0 0 4px}
+.btn{display:inline-flex;gap:8px;align-items:center;background:var(--teal);color:var(--on-accent);text-decoration:none;font-weight:600;border-radius:999px;padding:10px 20px}.try .btn{margin-top:4px}
+.pn2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.nx{display:block;text-decoration:none;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 18px;font-weight:600}.nx:hover{border-color:var(--z)}.nx small{display:block;font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--z);margin-bottom:4px}.nx.n{text-align:right}
+@media(max-width:600px){.part{grid-template-columns:1fr}.pn{width:36px;height:36px;font-size:16px}.pn2{grid-template-columns:1fr}.nx.n{text-align:left}}
+</style>
+</head>
+<body>
+<div class="j-wrap zone-past">
+  <div class="j-top"><a href="../index.html">&larr; Journey map</a><div class="lang" role="group" aria-label="Language"><button class="en" data-l="en">English</button><button class="hi" data-l="hi">हिन्दी</button></div></div>
+  <header class="ch-head"><div class="stopbadge"><b>Stop 5</b> of 12 &middot; pastG &middot; 4G</div>
+  <h1>When does your phone ask for a better tower?</h1><p class="lead">The rules that tell a phone when to shout for a better tower.</p></header>
+  <div class="video poster"><img src="../assets/thumbs/_cY8zqRQmx8.jpg" alt=""><span class="soonlab">Video premieres soon on YouTube</span></div>
+  <p class="mut vl">The video is scheduled. The full written chapter is below, so you can start reading now.</p>
+  
+  <section class="box inchap"><h2>In this chapter</h2><div class="t-en"><ol><li><a href="#p1">Measurement configuration</a></li><li><a href="#p2">Event-triggered reporting</a></li><li><a href="#p3">Event A1</a></li><li><a href="#p4">Event A2</a></li><li><a href="#p5">Event A3</a></li><li><a href="#p6">Event A4</a></li><li><a href="#p7">Event A5</a></li><li><a href="#p8">Event B1</a></li><li><a href="#p9">Event B2</a></li><li><a href="#p10">Measurement Report</a></li></ol></div><div class="t-hi"><ol><li><a href="#p1">मेज़रमेंट कॉन्फ़िगरेशन</a></li><li><a href="#p2">इवेंट-ट्रिगर्ड रिपोर्टिंग</a></li><li><a href="#p3">इवेंट A1</a></li><li><a href="#p4">इवेंट A2</a></li><li><a href="#p5">इवेंट A3</a></li><li><a href="#p6">इवेंट A4</a></li><li><a href="#p7">इवेंट A5</a></li><li><a href="#p8">इवेंट B1</a></li><li><a href="#p9">इवेंट B2</a></li><li><a href="#p10">मेज़रमेंट रिपोर्ट</a></li></ol></div></section>
+  <section class="box"><h2>The story in one minute</h2><p class="mut">Every thing in the story is a real part of the network. Keep this table handy; it is the whole chapter in a few lines.</p>
+  <div class="t-en"><div class="tw"><table class="map"><thead><tr><th>In the story</th><th>In the network</th></tr></thead><tbody><tr><td>Guide's rule card</td><td>measurement configuration</td></tr><tr><td>Own trail fine or rough</td><td>events A1 and A2</td></tr><tr><td>Other trail better by a margin</td><td>event A3</td></tr><tr><td>Other trail good enough</td><td>event A4</td></tr><tr><td>Rough here, good there</td><td>event A5</td></tr><tr><td>Different kind of trail</td><td>events B1 and B2</td></tr></tbody></table></div></div>
+  <div class="t-hi"><div class="tw"><table class="map"><thead><tr><th>कहानी में</th><th>नेटवर्क में</th></tr></thead><tbody><tr><td>गाइड का नियम-कार्ड</td><td>मेज़रमेंट कॉन्फ़िगरेशन</td></tr><tr><td>अपना रास्ता ठीक या खराब</td><td>इवेंट A1 और A2</td></tr><tr><td>दूसरा रास्ता साफ़ बेहतर</td><td>इवेंट A3</td></tr><tr><td>दूसरा रास्ता ठीक-ठाक</td><td>इवेंट A4</td></tr><tr><td>यहाँ खराब, वहाँ अच्छा</td><td>इवेंट A5</td></tr><tr><td>अलग किस्म का रास्ता</td><td>इवेंट B1 और B2</td></tr></tbody></table></div></div></section>
+  <h2 class="ph">Part by part</h2>
+  <section class="part" id="p1"><div class="pn">1</div><div class="pb"><div class="t-en"><div class="lab">The story</div><p class="sto">Riya is out hiking with a guide who carries a radio. Before they start, the guide hands her a card of rules. Shout if this happens, shout if that happens. Otherwise, stay quiet.</p><div class="real"><div class="lab">Real name</div><h4>Measurement configuration</h4><p class="sub">What to measure, and which rule makes the phone report</p><p>The network sends a measurement configuration inside an RRC Reconfiguration. It says what to measure and which events should trigger a report.</p></div></div><div class="t-hi"><div class="lab">The story</div><p class="sto">रिया एक गाइड के साथ पहाड़ पर घूमने निकली है, जिसके पास रेडियो है। चलने से पहले गाइड उसे नियमों का एक कार्ड देता है। ये हो तो चिल्लाना, वो हो तो चिल्लाना। बाक़ी समय चुप रहना।</p><div class="real"><div class="lab">Real name</div><h4>मेज़रमेंट कॉन्फ़िगरेशन</h4><p class="sub">क्या नापना है, और किस नियम पर फोन रिपोर्ट भेजे</p><p>नेटवर्क RRC रीकॉन्फ़िगरेशन के अंदर मेज़रमेंट कॉन्फ़िगरेशन भेजता है। उसमें लिखा होता है कि क्या नापना है और कौन से इवेंट पर रिपोर्ट भेजनी है।</p></div></div></div></section><section class="part" id="p2"><div class="pn">2</div><div class="pb"><div class="t-en"><div class="lab">The story</div><p class="sto">The rules don't say tell me everything, all the time. Riya stays quiet until a rule is truly met. She also waits a moment, so one bump in the path doesn't count.</p><div class="real"><div class="lab">Real name</div><h4>Event-triggered reporting</h4><p class="sub">Hysteresis and time-to-trigger filter out one-off wobbles</p><p>This is event-triggered reporting. Hysteresis and time-to-trigger stop a single wobble from sending a report.</p></div></div><div class="t-hi"><div class="lab">The story</div><p class="sto">नियम ये नहीं कहते कि हर समय सब बताती रहो। रिया तब तक चुप रहती है जब तक कोई नियम सच में पूरा न हो। वो थोड़ा रुकती भी है, ताकि रास्ते का एक गड्ढा गिनती में न आए।</p><div class="real"><div class="lab">Real name</div><h4>इवेंट-ट्रिगर्ड रिपोर्टिंग</h4><p class="sub">हिस्टेरेसिस और टाइम-टू-ट्रिगर एक बार के उतार-चढ़ाव को छानते हैं</p><p>इसे इवेंट-ट्रिगर्ड रिपोर्टिंग कहते हैं। हिस्टेरेसिस और टाइम-टू-ट्रिगर एक अकेले उतार-चढ़ाव पर रिपोर्ट जाने से रोकते हैं।</p></div></div></div></section><section class="part" id="p3"><div class="pn">3</div><div class="pb"><div class="t-en"><div class="lab">The story</div><p class="sto">Rule one: if my own trail is clearly in good shape, shout, all good. Then the guide can stop worrying about other trails.</p><div class="real"><div class="lab">Real name</div><h4>Event A1</h4><p class="sub">Serving cell is better than a threshold</p><p>This is event A1. The serving cell becomes better than a threshold. The network can use it to stop extra measurements.</p></div></div><div class="t-hi"><div class="lab">The story</div><p class="sto">पहला नियम: अगर मेरा अपना रास्ता साफ़ तौर पर अच्छा है, तो चिल्लाओ, सब ठीक है। तब गाइड को दूसरे रास्तों की चिंता छोड़नी पड़ती है।</p><div class="real"><div class="lab">Real name</div><h4>इवेंट A1</h4><p class="sub">सर्विंग सेल थ्रेशोल्ड से बेहतर है</p><p>ये इवेंट A1 है। सर्विंग सेल किसी थ्रेशोल्ड से बेहतर हो जाता है। नेटवर्क इससे एक्स्ट्रा मेज़रमेंट बंद कर सकता है।</p></div></div></div></section><section class="part" id="p4"><div class="pn">4</div><div class="pb"><div class="t-en"><div class="lab">The story</div><p class="sto">Rule two: if my own trail gets rough, shout. The guide starts looking around for other trails.</p><div class="real"><div class="lab">Real name</div><h4>Event A2</h4><p class="sub">Serving cell is worse than a threshold</p><p>This is event A2. The serving cell becomes worse than a threshold. The network often uses it to start measuring neighbours.</p></div></div><div class="t-hi"><div class="lab">The story</div><p class="sto">दूसरा नियम: अगर मेरा अपना रास्ता ऊबड़-खाबड़ हो जाए, तो चिल्लाओ। गाइड दूसरे रास्ते ढूँढना शुरू कर देता है।</p><div class="real"><div class="lab">Real name</div><h4>इवेंट A2</h4><p class="sub">सर्विंग सेल थ्रेशोल्ड से खराब है</p><p>ये इवेंट A2 है। सर्विंग सेल किसी थ्रेशोल्ड से खराब हो जाता है। नेटवर्क अक्सर इससे पड़ोसी सेल नापना शुरू करता है।</p></div></div></div></section><section class="part" id="p5"><div class="pn">5</div><div class="pb"><div class="t-en"><div class="lab">The story</div><p class="sto">Rule three: if another trail is better than mine by a clear margin, shout. This is the one from the train story.</p><div class="real"><div class="lab">Real name</div><h4>Event A3</h4><p class="sub">Neighbour is better than the serving cell by an offset</p><p>This is event A3. A neighbour cell becomes better than the serving cell by an offset. It is the classic handover trigger.</p></div></div><div class="t-hi"><div class="lab">The story</div><p class="sto">तीसरा नियम: अगर कोई दूसरा रास्ता मेरे रास्ते से साफ़ अंतर से बेहतर हो, तो चिल्लाओ। यही नियम ट्रेन वाली कहानी में आया था।</p><div class="real"><div class="lab">Real name</div><h4>इवेंट A3</h4><p class="sub">पड़ोसी, सर्विंग सेल से एक ऑफ़सेट जितना बेहतर है</p><p>ये इवेंट A3 है। पड़ोसी सेल, सर्विंग सेल से एक ऑफ़सेट जितना बेहतर हो जाता है। यही हैंडओवर का सबसे जाना-पहचाना ट्रिगर है।</p></div></div></div></section><section class="part" id="p6"><div class="pn">6</div><div class="pb"><div class="t-en"><div class="lab">The story</div><p class="sto">Rule four: if another trail is simply good enough, shout, however mine is doing. The guide just wants to know it's there.</p><div class="real"><div class="lab">Real name</div><h4>Event A4</h4><p class="sub">Neighbour is better than a threshold</p><p>This is event A4. A neighbour cell becomes better than a threshold, whatever the serving cell is doing.</p></div></div><div class="t-hi"><div class="lab">The story</div><p class="sto">चौथा नियम: अगर कोई दूसरा रास्ता बस ठीक-ठाक हो, तो चिल्लाओ, मेरा रास्ता चाहे जैसा हो। गाइड बस जानना चाहता है कि वो रास्ता है।</p><div class="real"><div class="lab">Real name</div><h4>इवेंट A4</h4><p class="sub">पड़ोसी थ्रेशोल्ड से बेहतर है</p><p>ये इवेंट A4 है। पड़ोसी सेल किसी थ्रेशोल्ड से बेहतर हो जाता है, सर्विंग सेल चाहे जैसा हो।</p></div></div></div></section><section class="part" id="p7"><div class="pn">7</div><div class="pb"><div class="t-en"><div class="lab">The story</div><p class="sto">Rule five is a pair. Shout only if my trail is rough and the other trail is good enough. Both together, or nothing.</p><div class="real"><div class="lab">Real name</div><h4>Event A5</h4><p class="sub">Serving worse than threshold 1 and neighbour better than threshold 2</p><p>This is event A5. The serving cell is worse than one threshold, and a neighbour is better than another.</p></div></div><div class="t-hi"><div class="lab">The story</div><p class="sto">पाँचवाँ नियम एक जोड़ी है। तभी चिल्लाओ जब मेरा रास्ता खराब हो और दूसरा रास्ता ठीक-ठाक हो। दोनों साथ, वरना कुछ नहीं।</p><div class="real"><div class="lab">Real name</div><h4>इवेंट A5</h4><p class="sub">सर्विंग थ्रेशोल्ड 1 से खराब और पड़ोसी थ्रेशोल्ड 2 से बेहतर</p><p>ये इवेंट A5 है। सर्विंग सेल एक थ्रेशोल्ड से खराब है, और पड़ोसी सेल दूसरे थ्रेशोल्ड से बेहतर है।</p></div></div></div></section><section class="part" id="p8"><div class="pn">8</div><div class="pb"><div class="t-en"><div class="lab">The story</div><p class="sto">Some paths are a different kind altogether, like a boat across the river. Rule six: shout if one of those is good enough.</p><div class="real"><div class="lab">Real name</div><h4>Event B1</h4><p class="sub">Inter-RAT neighbour is better than a threshold</p><p>This is event B1. A neighbour on a different technology, called an inter-RAT cell, becomes better than a threshold.</p></div></div><div class="t-hi"><div class="lab">The story</div><p class="sto">कुछ रास्ते बिल्कुल अलग किस्म के होते हैं, जैसे नदी पार कराने वाली नाव। छठा नियम: ऐसा कोई रास्ता ठीक-ठाक हो तो चिल्लाओ।</p><div class="real"><div class="lab">Real name</div><h4>इवेंट B1</h4><p class="sub">इंटर-RAT पड़ोसी थ्रेशोल्ड से बेहतर है</p><p>ये इवेंट B1 है। किसी दूसरी टेक्नोलॉजी का पड़ोसी, जिसे इंटर-RAT सेल कहते हैं, किसी थ्रेशोल्ड से बेहतर हो जाता है।</p></div></div></div></section><section class="part" id="p9"><div class="pn">9</div><div class="pb"><div class="t-en"><div class="lab">The story</div><p class="sto">Rule seven is the same pair as rule five, with the boat. Shout if my trail is rough and the boat is good.</p><div class="real"><div class="lab">Real name</div><h4>Event B2</h4><p class="sub">Serving worse than threshold 1 and inter-RAT neighbour better than threshold 2</p><p>This is event B2. The serving cell is worse than one threshold, and an inter-RAT neighbour is better than another.</p></div></div><div class="t-hi"><div class="lab">The story</div><p class="sto">सातवाँ नियम वही जोड़ी है जो पाँचवें में थी, बस नाव के साथ। चिल्लाओ अगर मेरा रास्ता खराब हो और नाव ठीक हो।</p><div class="real"><div class="lab">Real name</div><h4>इवेंट B2</h4><p class="sub">सर्विंग थ्रेशोल्ड 1 से खराब और इंटर-RAT पड़ोसी थ्रेशोल्ड 2 से बेहतर</p><p>ये इवेंट B2 है। सर्विंग सेल एक थ्रेशोल्ड से खराब है, और इंटर-RAT पड़ोसी दूसरे थ्रेशोल्ड से बेहतर है।</p></div></div></div></section><section class="part" id="p10"><div class="pn">10</div><div class="pb"><div class="t-en"><div class="lab">The story</div><p class="sto">Every shout is the same kind of message. The guide hears which rule fired and decides what to do. Riya just keeps walking.</p><div class="real"><div class="lab">Real name</div><h4>Measurement Report</h4><p class="sub">The one message behind every rule</p><p>All of these events produce a Measurement Report. The network reads which event fired and decides: handover, add a cell, or switch technology.</p></div></div><div class="t-hi"><div class="lab">The story</div><p class="sto">हर चिल्लाहट एक ही तरह का संदेश है। गाइड सुनता है कि कौन सा नियम चला और तय करता है कि क्या करना है। रिया बस चलती रहती है।</p><div class="real"><div class="lab">Real name</div><h4>मेज़रमेंट रिपोर्ट</h4><p class="sub">हर नियम के पीछे एक ही मैसेज</p><p>इन सभी इवेंट से एक मेज़रमेंट रिपोर्ट बनती है। नेटवर्क देखता है कि कौन सा इवेंट चला, और तय करता है: हैंडओवर, एक सेल जोड़ना, या टेक्नोलॉजी बदलना।</p></div></div></div></section>
+  <section class="box"><h2>The real message flow</h2><p class="mut">This is what actually travels between the boxes, in order. Each group is one round of the story.</p><div class="tw"><table class="flow"><thead><tr><th>Round</th><th>From</th><th>To</th><th>Message</th></tr></thead><tbody><tr><td>0</td><td>eNodeB (tower)</td><td>Phone</td><td><code>RRC Reconfiguration (measConfig)</code></td></tr><tr><td>0</td><td>Phone</td><td>eNodeB (tower)</td><td><code>RRC Reconfiguration Complete</code></td></tr><tr><td>2</td><td>eNodeB (tower)</td><td>Phone</td><td><code>Serving cell RSRP (measured)</code></td></tr><tr><td>2</td><td>Phone</td><td>eNodeB (tower)</td><td><code>Measurement Report: event A1</code></td></tr><tr><td>3</td><td>eNodeB (tower)</td><td>Phone</td><td><code>Serving cell RSRP (measured)</code></td></tr><tr><td>3</td><td>Phone</td><td>eNodeB (tower)</td><td><code>Measurement Report: event A2</code></td></tr><tr><td>4</td><td>Neighbour cell</td><td>Phone</td><td><code>Neighbour RSRP (measured)</code></td></tr><tr><td>4</td><td>Phone</td><td>eNodeB (tower)</td><td><code>Measurement Report: event A3</code></td></tr><tr><td>5</td><td>Neighbour cell</td><td>Phone</td><td><code>Neighbour RSRP (measured)</code></td></tr><tr><td>5</td><td>Phone</td><td>eNodeB (tower)</td><td><code>Measurement Report: event A4</code></td></tr><tr><td>6</td><td>Neighbour cell</td><td>Phone</td><td><code>Neighbour RSRP (measured)</code></td></tr><tr><td>6</td><td>Phone</td><td>eNodeB (tower)</td><td><code>Measurement Report: event A5</code></td></tr><tr><td>7</td><td>Other network</td><td>Phone</td><td><code>Other-RAT signal (measured)</code></td></tr><tr><td>7</td><td>Phone</td><td>eNodeB (tower)</td><td><code>Measurement Report: event B1</code></td></tr><tr><td>8</td><td>Other network</td><td>Phone</td><td><code>Other-RAT signal (measured)</code></td></tr><tr><td>8</td><td>Phone</td><td>eNodeB (tower)</td><td><code>Measurement Report: event B2</code></td></tr><tr><td>9</td><td>eNodeB (tower)</td><td>Phone</td><td><code>RRC Reconfiguration (network decides)</code></td></tr></tbody></table></div></section>
+  
+  <nav class="pn2"><a class="nx p" href="ports.html"><small>Previous stop &middot; 4</small>Your phone says 4 antenna ports. Does the tower have 4 antennas?</a><a class="nx n" href="handover.html"><small>Next stop &middot; 6</small>Why your call doesn't drop on a moving train</a></nav></div>
+<script>
+(function(){var h=document.documentElement,k='tj-lang',s=null;try{s=localStorage.getItem(k)}catch(e){}
+function set(l){h.setAttribute('data-lang',l);h.lang=l==='hi'?'hi':'en';try{localStorage.setItem(k,l)}catch(e){}document.querySelectorAll('[data-vid]').forEach(function(a){var id=a.getAttribute('data-'+l);if(id){var f=a.querySelector('iframe');if(f){f.src='https://www.youtube-nocookie.com/embed/'+id}}});}
+document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){set(b.dataset.l)})});if(s==='hi')set('hi');})();
+</script>
+</body></html>

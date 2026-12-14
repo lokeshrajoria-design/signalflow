@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How can one 5G network be a bus lane and an ambulance lane? | Telecom Stories</title>
+<meta name="description" content="How one network offers separate lanes with their own rules.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* SignalFlow player. Layout: masthead, then one wide player (diagram left, plain-English caption right). */
+:root {
+  --bg: #f2f4f3;
+  --surface: #ffffff;
+  --fg: #11201e;
+  --muted: #5b6b68;
+  --line: #d3dcd9;
+  --teal: #0b8a79;
+  --amber: #c9650a;
+  --violet: #6a4fc4;
+  --on-accent: #ffffff;
+  --active-bg: rgba(11, 138, 121, .10);
+  --font-display: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d1716; --surface: #142321; --fg: #e5efed; --muted: #92a6a2; --line: #26403c;
+    --teal: #3cc7b1; --amber: #f0a04b; --violet: #a493f0; --on-accent: #06201b; --active-bg: rgba(60, 199, 177, .13);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0d1716; --surface: #142321; --fg: #e5efed; --muted: #92a6a2; --line: #26403c;
+  --teal: #3cc7b1; --amber: #f0a04b; --violet: #a493f0; --on-accent: #06201b; --active-bg: rgba(60, 199, 177, .13);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 15px; line-height: 1.55;
+  padding-block: 28px 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 1080px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; }
+.mast { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 8px 24px; border-bottom: 1px solid var(--line); padding-bottom: 16px; }
+.mast h1 { font-size: clamp(24px, 3.4vw, 32px); line-height: 1.1; letter-spacing: -.01em; }
+.mast p { margin: 4px 0 0; color: var(--muted); }
+.back { font-size: 13px; color: var(--teal); text-decoration: none; padding: 6px 0; }
+.back:hover { text-decoration: underline; }
+.eyebrow { font-family: var(--font-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+
+.player { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.player-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; padding: 16px 18px 0; }
+.player-head h2 { font-size: clamp(20px, 2.6vw, 26px); }
+.stage { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); }
+.diagram { min-width: 0; padding: 8px 6px 0 10px; }
+.diagram svg { display: block; width: 100%; height: auto; }
+.side { min-width: 0; padding: 18px 20px; border-left: 1px solid var(--line); display: flex; flex-direction: column; gap: 12px; }
+.chip { align-self: flex-start; font-family: var(--font-mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; padding: 3px 8px; border-radius: 4px; border: 1px solid currentColor; }
+.side h3 { font-size: 20px; line-height: 1.2; }
+.side p { margin: 0; }
+.msg { font-family: var(--font-mono); font-size: 12.5px; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; overflow-wrap: anywhere; }
+.spec { font-size: 12.5px; color: var(--muted); }
+.spec code { font-family: var(--font-mono); color: var(--fg); }
+.study { font-size: 12.5px; border: 1px dashed var(--amber); color: var(--amber); border-radius: 6px; padding: 6px 10px; }
+
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 12px 18px 16px; border-top: 1px solid var(--line); }
+.btns { display: flex; gap: 6px; }
+button, select {
+  font: inherit; font-size: 13px; color: var(--fg); background: var(--bg); border: 1px solid var(--line);
+  border-radius: 6px; min-height: 36px; padding: 0 12px; cursor: pointer;
+}
+button:hover, select:hover { border-color: var(--teal); }
+button:focus-visible, select:focus-visible, input[type=range]:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+button.main { background: var(--teal); border-color: var(--teal); color: var(--on-accent); min-width: 84px; font-weight: 600; }
+.scrub { flex: 1 1 240px; min-width: 0; display: flex; align-items: center; gap: 10px; }
+input[type=range] { flex: 1; min-width: 0; accent-color: var(--teal); }
+.time { font-family: var(--font-mono); font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tag { font-family: var(--font-mono); font-size: 11px; color: var(--muted); }
+
+.lane { stroke: var(--line); stroke-width: 1.5; stroke-dasharray: 3 5; }
+.node rect { fill: var(--bg); stroke: var(--line); }
+.node text { font-family: var(--font-display); font-weight: 700; font-size: 13px; fill: var(--fg); text-anchor: middle; }
+.node .sub { font-family: var(--font-mono); font-weight: 400; font-size: 9.5px; fill: var(--muted); }
+.band { fill: var(--active-bg); }
+.arrow { stroke-width: 2.2; fill: none; stroke-linecap: round; }
+.lbl { font-family: var(--font-mono); font-size: 10.5px; text-anchor: middle; fill: var(--fg); }
+.num { font-family: var(--font-mono); font-size: 9.5px; fill: var(--muted); text-anchor: end; }
+
+@media (max-width: 760px) {
+  .stage { grid-template-columns: 1fr; }
+  .side { border-left: 0; border-top: 1px solid var(--line); }
+}
+
+.j-wrap{max-width:1040px;margin:0 auto;padding:20px 18px 60px;display:flex;flex-direction:column;gap:22px}
+.j-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px}
+.j-top a{color:var(--teal);text-decoration:none;font-weight:600}
+.lang{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.lang button{all:unset;cursor:pointer;padding:6px 14px;font-size:13px;font-weight:600;color:var(--muted)}
+html[data-lang=en] .lang .en,html[data-lang=hi] .lang .hi{background:var(--teal);color:var(--on-accent)}
+.t-hi{display:none}html[data-lang=hi] .t-hi{display:revert}html[data-lang=hi] .t-en{display:none}
+.zone-past{--z:#c9650a;--zt:rgba(201,101,10,.10)}.zone-present{--z:var(--teal);--zt:rgba(11,138,121,.10)}.zone-future{--z:#7b61e0;--zt:rgba(123,97,224,.10)}
+@media (prefers-color-scheme:dark){.zone-past{--z:#f0a04b;--zt:rgba(240,160,75,.10)}.zone-present{--z:#3cc7b1;--zt:rgba(60,199,177,.10)}.zone-future{--z:#a493f0;--zt:rgba(164,147,240,.10)}}
+:root[data-theme=dark] .zone-past{--z:#f0a04b;--zt:rgba(240,160,75,.10)}:root[data-theme=dark] .zone-present{--z:#3cc7b1;--zt:rgba(60,199,177,.10)}:root[data-theme=dark] .zone-future{--z:#a493f0;--zt:rgba(164,147,240,.10)}
+.ch-head{display:flex;flex-direction:column;gap:8px}.stopbadge{font-family:var(--font-mono);font-size:12px;color:var(--z);border:1px solid var(--z);border-radius:999px;padding:3px 12px;align-self:flex-start;background:var(--zt)}.stopbadge b{font-weight:600}
+.ch-head h1{font-size:clamp(28px,5vw,44px);line-height:1.08;letter-spacing:-.02em;margin:0}.lead{font-size:18px;color:var(--muted);margin:0;max-width:62ch}
+.video{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000;border:1px solid var(--line)}.video.poster img{width:100%;height:100%;object-fit:cover;filter:brightness(.55)}.soonlab{position:absolute;inset:auto 0 0 0;padding:14px 18px;font-weight:600;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.8))}.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.vl{font-size:13px;margin:-8px 0 0}.vl a{color:var(--teal)}
+.mut{color:var(--muted);margin:0 0 10px}.box{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 22px}.box h2,.ph{font-size:22px;margin:0 0 8px;font-family:var(--font-display)}.ph{margin-top:6px}
+.call{border-left:6px solid var(--z);background:var(--zt);border-radius:10px;padding:12px 16px}.call b{font-family:var(--font-mono);font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--z)}.call p{margin:4px 0 0}.call.warn{--z:var(--amber);--zt:rgba(201,101,10,.10)}
+.inchap ol{margin:0;padding-left:22px;columns:2 260px;column-gap:28px}.inchap li{margin:3px 0;break-inside:avoid}.inchap a{color:inherit;text-decoration:none;border-bottom:1px dotted var(--muted)}.inchap a:hover{color:var(--z)}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14.5px}th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.map td:first-child{font-weight:600;width:42%}.map tbody tr:nth-child(odd){background:var(--zt)}.flow code{font-family:var(--font-mono);font-size:13px}.flow td:first-child{font-family:var(--font-mono);color:var(--z)}
+.part{display:grid;grid-template-columns:48px 1fr;gap:14px;align-items:start}.pn{width:44px;height:44px;border-radius:50%;background:var(--z);color:var(--on-accent,#fff);display:grid;place-items:center;font-family:var(--font-display);font-weight:700;font-size:19px}
+.pb{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 20px;min-width:0}.lab{font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:4px}
+.sto{font-size:17px;line-height:1.55;margin:0 0 12px}.real{border-left:6px solid var(--z);background:var(--zt);border-radius:10px;padding:10px 16px}.real h4{margin:0 0 2px;font-size:17px;font-family:var(--font-display)}.real .sub{color:var(--z);font-weight:600;margin:0 0 6px;font-size:14px}.real p{margin:0 0 4px}
+.btn{display:inline-flex;gap:8px;align-items:center;background:var(--teal);color:var(--on-accent);text-decoration:none;font-weight:600;border-radius:999px;padding:10px 20px}.try .btn{margin-top:4px}
+.pn2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.nx{display:block;text-decoration:none;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 18px;font-weight:600}.nx:hover{border-color:var(--z)}.nx small{display:block;font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--z);margin-bottom:4px}.nx.n{text-align:right}
+@media(max-width:600px){.part{grid-template-columns:1fr}.pn{width:36px;height:36px;font-size:16px}.pn2{grid-template-columns:1fr}.nx.n{text-align:left}}
+</style>
+</head>
+<body>
+<div class="j-wrap zone-present">
+  <div class="j-top"><a href="../index.html">&larr; Journey map</a><div class="lang" role="group" aria-label="Language"><button class="en" data-l="en">English</button><button class="hi" data-l="hi">हिन्दी</button></div></div>
+  <header class="ch-head"><div class="stopbadge"><b>Stop 10</b> of 12 &middot; presentG &middot; 5G</div>
+  <h1>How can one 5G network be a bus lane and an ambulance lane?</h1><p class="lead">How one network offers separate lanes with their own rules.</p></header>
+  <div class="video poster"><img src="../assets/thumbs/6wXUPG0X-fs.jpg" alt=""><span class="soonlab">Video premieres soon on YouTube</span></div>
+  <p class="mut vl">The video is scheduled. The full written chapter is below, so you can start reading now.</p>
+  
+  <section class="box inchap"><h2>In this chapter</h2><div class="t-en"><ol><li><a href="#p1">Very different needs</a></li><li><a href="#p2">Network slice</a></li><li><a href="#p3">S-NSSAI</a></li><li><a href="#p4">Requested NSSAI</a></li><li><a href="#p5">Allowed NSSAI</a></li><li><a href="#p6">PDU session in a slice</a></li><li><a href="#p7">QoS flows and 5QI</a></li><li><a href="#p8">Slice isolation</a></li><li><a href="#p9">One network, many services</a></li></ol></div><div class="t-hi"><ol><li><a href="#p1">बहुत अलग-अलग ज़रूरतें</a></li><li><a href="#p2">नेटवर्क स्लाइस</a></li><li><a href="#p3">S-NSSAI</a></li><li><a href="#p4">रिक्वेस्टेड NSSAI</a></li><li><a href="#p5">अलाउड NSSAI</a></li><li><a href="#p6">स्लाइस में PDU सेशन</a></li><li><a href="#p7">QoS फ़्लो और 5QI</a></li><li><a href="#p8">स्लाइस आइसोलेशन</a></li><li><a href="#p9">एक नेटवर्क, कई सेवाएँ</a></li></ol></div></section>
+  <section class="box"><h2>The story in one minute</h2><p class="mut">Every thing in the story is a real part of the network. Keep this table handy; it is the whole chapter in a few lines.</p>
+  <div class="t-en"><div class="tw"><table class="map"><thead><tr><th>In the story</th><th>In the network</th></tr></thead><tbody><tr><td>Road</td><td>the 5G network</td></tr><tr><td>Painted lane</td><td>network slice</td></tr><tr><td>Number on the sign</td><td>S-NSSAI</td></tr><tr><td>Lanes Riya asks for</td><td>requested NSSAI</td></tr><tr><td>Lanes she gets</td><td>allowed NSSAI</td></tr><tr><td>A ride in one lane</td><td>PDU session in a slice</td></tr><tr><td>Car classes</td><td>QoS flows (5QI)</td></tr></tbody></table></div></div>
+  <div class="t-hi"><div class="tw"><table class="map"><thead><tr><th>कहानी में</th><th>नेटवर्क में</th></tr></thead><tbody><tr><td>सड़क</td><td>5G नेटवर्क</td></tr><tr><td>बनी हुई लेन</td><td>नेटवर्क स्लाइस</td></tr><tr><td>साइन पर नंबर</td><td>S-NSSAI</td></tr><tr><td>रिया जो लेन माँगती है</td><td>रिक्वेस्टेड NSSAI</td></tr><tr><td>जो लेन उसे मिलती हैं</td><td>अलाउड NSSAI</td></tr><tr><td>एक लेन में सवारी</td><td>स्लाइस में PDU सेशन</td></tr><tr><td>गाड़ियों की क्लास</td><td>QoS फ़्लो (5QI)</td></tr></tbody></table></div></div></section>
+  <h2 class="ph">Part by part</h2>
+  <section class="part" id="p1"><div class="pn">1</div><div class="pb"><div class="t-en"><div class="lab">The story</div><p class="sto">One road, and everyone is on it. Buses full of people watching video. An ambulance that can't be late. And a long line of small trucks, each one carrying a single meter reading. With one lane for all, the ambulance sits in the same jam as everyone else.</p><div class="real"><div class="lab">Real name</div><h4>Very different needs</h4><p class="sub">Video, critical services and sensors share one network</p><p>A 5G network has to serve very different needs at once: fast video, critical services that need a quick and reliable response, and huge numbers of small sensors.</p></div></div><div class="t-hi"><div class="lab">The story</div><p class="sto">एक सड़क है, और सब उसी पर हैं। बसें, जिनमें लोग वीडियो देख रहे हैं। एक एंबुलेंस, जो देर नहीं कर सकती। और छोटे ट्रकों की लंबी कतार, हर ट्रक में सिर्फ़ एक मीटर की रीडिंग। सबके लिए एक ही लेन हो, तो एंबुलेंस भी बाकी सबके साथ जाम में फँसी रहती है।</p><div class="real"><div class="lab">Real name</div><h4>बहुत अलग-अलग ज़रूरतें</h4><p class="sub">वीडियो, ज़रूरी सेवाएँ और सेंसर, सब एक नेटवर्क पर</p><p>5G नेटवर्क को एक साथ बहुत अलग-अलग ज़रूरतें पूरी करनी होती हैं: तेज़ वीडियो, ऐसी ज़रूरी सेवाएँ जिन्हें जल्दी और भरोसेमंद जवाब चाहिए, और छोटे सेंसरों की बहुत बड़ी संख्या।</p></div></div></div></section><section class="part" id="p2"><div class="pn">2</div><div class="pb"><div class="t-en"><div class="lab">The story</div><p class="sto">So the road crew paints lanes on the same road. A bus lane, an ambulance lane and a lane for the small trucks. Same road, same asphalt, but each lane has its own rules.</p><div class="real"><div class="lab">Real name</div><h4>Network slice</h4><p class="sub">A logical network on shared equipment</p><p>Each lane is a network slice: a separate logical network, with its own rules and resources, running on shared equipment.</p></div></div><div class="t-hi"><div class="lab">The story</div><p class="sto">तो सड़क बनाने वाली टीम उसी सड़क पर लेन बना देती है। बसों की लेन, एंबुलेंस की लेन, और छोटे ट्रकों की लेन। सड़क वही, डामर वही, लेकिन हर लेन के अपने नियम।</p><div class="real"><div class="lab">Real name</div><h4>नेटवर्क स्लाइस</h4><p class="sub">साझा उपकरणों पर एक लॉजिकल नेटवर्क</p><p>हर लेन एक नेटवर्क स्लाइस है: एक अलग लॉजिकल नेटवर्क, अपने नियमों और अपने रिसोर्स के साथ, जो साझा उपकरणों पर चलता है।</p></div></div></div></section><section class="part" id="p3"><div class="pn">3</div><div class="pb"><div class="t-en"><div class="lab">The story</div><p class="sto">Every lane gets a sign with a number. One for the bus lane, two for the ambulance lane, three for the small trucks. Some lanes also get a second number, for example when two companies run their own bus lanes.</p><div class="real"><div class="lab">Real name</div><h4>S-NSSAI</h4><p class="sub">Slice type (SST 1, 2, 3) plus an optional differentiator</p><p>The sign is the S-NSSAI. It holds a slice type, SST: 1 for enhanced mobile broadband, 2 for ultra-reliable low-latency, 3 for massive internet of things. A slice differentiator, SD, is optional.</p></div></div><div class="t-hi"><div class="lab">The story</div><p class="sto">हर लेन को एक नंबर वाला साइन मिलता है। एक बस लेन का, दो एंबुलेंस लेन का, तीन छोटे ट्रकों का। कुछ लेन को दूसरा नंबर भी मिलता है, जैसे जब दो कंपनियाँ अपनी-अपनी बस लेन चलाती हैं।</p><div class="real"><div class="lab">Real name</div><h4>S-NSSAI</h4><p class="sub">स्लाइस टाइप (SST 1, 2, 3) और एक वैकल्पिक डिफ़रेंशिएटर</p><p>ये साइन है S-NSSAI। इसमें स्लाइस टाइप होता है, SST: 1 का मतलब एन्हांस्ड मोबाइल ब्रॉडबैंड, 2 का मतलब अल्ट्रा-रिलायबल लो-लेटेंसी, 3 का मतलब मैसिव इंटरनेट ऑफ़ थिंग्स। स्लाइस डिफ़रेंशिएटर, SD, वैकल्पिक है।</p></div></div></div></section><section class="part" id="p4"><div class="pn">4</div><div class="pb"><div class="t-en"><div class="lab">The story</div><p class="sto">Riya arrives at the road office, and the first thing she does is say which lanes she'd like to use. Lane one for video, lane two for emergencies, and lane three for her smart meter.</p><div class="real"><div class="lab">Real name</div><h4>Requested NSSAI</h4><p class="sub">The slices the phone asks for at registration</p><p>During registration the phone sends a list of the slices it wants, the requested NSSAI, inside the registration request.</p></div></div><div class="t-hi"><div class="lab">The story</div><p class="sto">रिया रोड ऑफ़िस पहुँचती है, और सबसे पहले बताती है कि वो कौन सी लेन इस्तेमाल करना चाहती है। लेन एक वीडियो के लिए, लेन दो इमरजेंसी के लिए, और लेन तीन अपने स्मार्ट मीटर के लिए।</p><div class="real"><div class="lab">Real name</div><h4>रिक्वेस्टेड NSSAI</h4><p class="sub">रजिस्ट्रेशन पर फोन जो स्लाइस माँगता है</p><p>रजिस्ट्रेशन के दौरान फोन अपनी चाही हुई स्लाइस की लिस्ट भेजता है, यानी रिक्वेस्टेड NSSAI, रजिस्ट्रेशन रिक्वेस्ट के अंदर।</p></div></div></div></section><section class="part" id="p5"><div class="pn">5</div><div class="pb"><div class="t-en"><div class="lab">The story</div><p class="sto">The office checks her papers and replies. You may use lanes one and two. Lane three isn't part of your plan.</p><div class="real"><div class="lab">Real name</div><h4>Allowed NSSAI</h4><p class="sub">The slices the network lets the phone use</p><p>The AMF answers in the registration accept with the allowed NSSAI, and it can also list the rejected ones. The answer depends on the subscription and on what the network offers there.</p></div></div><div class="t-hi"><div class="lab">The story</div><p class="sto">ऑफ़िस उसके कागज़ देखता है और जवाब देता है। आप लेन एक और दो इस्तेमाल कर सकती हैं। लेन तीन आपके प्लान में नहीं है।</p><div class="real"><div class="lab">Real name</div><h4>अलाउड NSSAI</h4><p class="sub">जो स्लाइस नेटवर्क फोन को इस्तेमाल करने देता है</p><p>AMF रजिस्ट्रेशन एक्सेप्ट में अलाउड NSSAI के साथ जवाब देता है, और रिजेक्ट की गई स्लाइस की लिस्ट भी दे सकता है। जवाब सब्सक्रिप्शन पर और इस पर निर्भर करता है कि वहाँ नेटवर्क क्या देता है।</p></div></div></div></section><section class="part" id="p6"><div class="pn">6</div><div class="pb"><div class="t-en"><div class="lab">The story</div><p class="sto">Now Riya starts a ride. She picks lane one, and a ride opens for her in that lane, with the lane's own control tower looking after it.</p><div class="real"><div class="lab">Real name</div><h4>PDU session in a slice</h4><p class="sub">A data session that belongs to one slice</p><p>The phone asks for a PDU session and names the slice, the S-NSSAI. The network picks a session management function and a user plane function that belong to that slice.</p></div></div><div class="t-hi"><div class="lab">The story</div><p class="sto">अब रिया सवारी शुरू करती है। वो लेन एक चुनती है, और उस लेन में उसके लिए एक सवारी खुलती है, जिसे उसी लेन का अपना कंट्रोल टावर संभालता है।</p><div class="real"><div class="lab">Real name</div><h4>स्लाइस में PDU सेशन</h4><p class="sub">एक स्लाइस से जुड़ा डेटा सेशन</p><p>फोन PDU सेशन माँगता है और स्लाइस का नाम बताता है, यानी S-NSSAI। नेटवर्क उसी स्लाइस के सेशन मैनेजमेंट फ़ंक्शन और यूज़र प्लेन फ़ंक्शन चुनता है।</p></div></div></div></section><section class="part" id="p7"><div class="pn">7</div><div class="pb"><div class="t-en"><div class="lab">The story</div><p class="sto">Inside one lane, not every vehicle is the same. A coach with a reservation gets the front, and a regular car waits a little. Each class has its own rules for speed and waiting.</p><div class="real"><div class="lab">Real name</div><h4>QoS flows and 5QI</h4><p class="sub">Traffic classes inside a session</p><p>Inside a PDU session there are QoS flows. Each flow has a 5QI that says how it should be treated: priority, delay and loss.</p></div></div><div class="t-hi"><div class="lab">The story</div><p class="sto">एक लेन के अंदर भी हर गाड़ी एक जैसी नहीं होती। रिज़र्वेशन वाली कोच को आगे जगह मिलती है, और आम कार को थोड़ा रुकना पड़ता है। हर क्लास के स्पीड और इंतज़ार के अपने नियम हैं।</p><div class="real"><div class="lab">Real name</div><h4>QoS फ़्लो और 5QI</h4><p class="sub">सेशन के अंदर ट्रैफ़िक की क्लास</p><p>PDU सेशन के अंदर QoS फ़्लो होते हैं। हर फ़्लो का एक 5QI होता है, जो बताता है कि उसके साथ कैसे पेश आना है: प्रायोरिटी, डिले और लॉस।</p></div></div></div></section><section class="part" id="p8"><div class="pn">8</div><div class="pb"><div class="t-en"><div class="lab">The story</div><p class="sto">Then comes a traffic jam in the bus lane. The ambulance lane is still empty, because the road crew kept a fixed width just for it. The jam in one lane doesn't spill into the others.</p><div class="real"><div class="lab">Real name</div><h4>Slice isolation</h4><p class="sub">Reserved or limited resources per slice</p><p>Isolation. The operator can reserve or limit a share of radio and core resources for each slice, so that heavy traffic in one slice doesn't starve another.</p></div></div><div class="t-hi"><div class="lab">The story</div><p class="sto">फिर बस लेन में जाम लग जाता है। एंबुलेंस लेन फिर भी खाली है, क्योंकि सड़क टीम ने उसके लिए एक तय चौड़ाई रख छोड़ी थी। एक लेन का जाम बाकी लेन में नहीं फैलता।</p><div class="real"><div class="lab">Real name</div><h4>स्लाइस आइसोलेशन</h4><p class="sub">हर स्लाइस के लिए रिज़र्व या सीमित रिसोर्स</p><p>आइसोलेशन। ऑपरेटर हर स्लाइस के लिए रेडियो और कोर रिसोर्स का एक हिस्सा रिज़र्व या सीमित कर सकता है, ताकि एक स्लाइस का भारी ट्रैफ़िक दूसरी स्लाइस को भूखा न रखे।</p></div></div></div></section><section class="part" id="p9"><div class="pn">9</div><div class="pb"><div class="t-en"><div class="lab">The story</div><p class="sto">Painting a lane doesn't mean building a new road. The crew just sets rules and reserves space on the road that's already there.</p><div class="real"><div class="lab">Real name</div><h4>One network, many services</h4><p class="sub">Slices are rules and resources, not new hardware</p><p>A slice is set up by the operator's management system as a set of rules and resources on the same hardware. That's why one physical 5G network can serve many services.</p></div></div><div class="t-hi"><div class="lab">The story</div><p class="sto">लेन बनाने का मतलब नई सड़क बनाना नहीं है। टीम सिर्फ़ नियम तय करती है और पहले से बनी सड़क पर जगह रिज़र्व करती है।</p><div class="real"><div class="lab">Real name</div><h4>एक नेटवर्क, कई सेवाएँ</h4><p class="sub">स्लाइस नियम और रिसोर्स हैं, नया हार्डवेयर नहीं</p><p>स्लाइस ऑपरेटर का मैनेजमेंट सिस्टम सेट करता है, उसी हार्डवेयर पर नियमों और रिसोर्स के एक सेट के रूप में। इसीलिए एक फ़िज़िकल 5G नेटवर्क कई सेवाएँ दे सकता है।</p></div></div></div></section>
+  
+  
+  <nav class="pn2"><a class="nx p" href="beams.html"><small>Previous stop &middot; 9</small>Why 5G points a beam at your phone</a><a class="nx n" href="isac.html"><small>Next stop &middot; 11</small>Could a mobile tower also see?</a></nav></div>
+<script>
+(function(){var h=document.documentElement,k='tj-lang',s=null;try{s=localStorage.getItem(k)}catch(e){}
+function set(l){h.setAttribute('data-lang',l);h.lang=l==='hi'?'hi':'en';try{localStorage.setItem(k,l)}catch(e){}document.querySelectorAll('[data-vid]').forEach(function(a){var id=a.getAttribute('data-'+l);if(id){var f=a.querySelector('iframe');if(f){f.src='https://www.youtube-nocookie.com/embed/'+id}}});}
+document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){set(b.dataset.l)})});if(s==='hi')set('hi');})();
+</script>
+</body></html>

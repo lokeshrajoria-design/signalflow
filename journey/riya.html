@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>What your phone does the moment you switch it on | Telecom Stories</title>
+<meta name="description" content="Riya lands in a new city at midnight. Her phone checks in, like a hotel guest.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* SignalFlow player. Layout: masthead, then one wide player (diagram left, plain-English caption right). */
+:root {
+  --bg: #f2f4f3;
+  --surface: #ffffff;
+  --fg: #11201e;
+  --muted: #5b6b68;
+  --line: #d3dcd9;
+  --teal: #0b8a79;
+  --amber: #c9650a;
+  --violet: #6a4fc4;
+  --on-accent: #ffffff;
+  --active-bg: rgba(11, 138, 121, .10);
+  --font-display: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d1716; --surface: #142321; --fg: #e5efed; --muted: #92a6a2; --line: #26403c;
+    --teal: #3cc7b1; --amber: #f0a04b; --violet: #a493f0; --on-accent: #06201b; --active-bg: rgba(60, 199, 177, .13);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0d1716; --surface: #142321; --fg: #e5efed; --muted: #92a6a2; --line: #26403c;
+  --teal: #3cc7b1; --amber: #f0a04b; --violet: #a493f0; --on-accent: #06201b; --active-bg: rgba(60, 199, 177, .13);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 15px; line-height: 1.55;
+  padding-block: 28px 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 1080px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; }
+.mast { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 8px 24px; border-bottom: 1px solid var(--line); padding-bottom: 16px; }
+.mast h1 { font-size: clamp(24px, 3.4vw, 32px); line-height: 1.1; letter-spacing: -.01em; }
+.mast p { margin: 4px 0 0; color: var(--muted); }
+.back { font-size: 13px; color: var(--teal); text-decoration: none; padding: 6px 0; }
+.back:hover { text-decoration: underline; }
+.eyebrow { font-family: var(--font-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+
+.player { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.player-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; padding: 16px 18px 0; }
+.player-head h2 { font-size: clamp(20px, 2.6vw, 26px); }
+.stage { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); }
+.diagram { min-width: 0; padding: 8px 6px 0 10px; }
+.diagram svg { display: block; width: 100%; height: auto; }
+.side { min-width: 0; padding: 18px 20px; border-left: 1px solid var(--line); display: flex; flex-direction: column; gap: 12px; }
+.chip { align-self: flex-start; font-family: var(--font-mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; padding: 3px 8px; border-radius: 4px; border: 1px solid currentColor; }
+.side h3 { font-size: 20px; line-height: 1.2; }
+.side p { margin: 0; }
+.msg { font-family: var(--font-mono); font-size: 12.5px; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; overflow-wrap: anywhere; }
+.spec { font-size: 12.5px; color: var(--muted); }
+.spec code { font-family: var(--font-mono); color: var(--fg); }
+.study { font-size: 12.5px; border: 1px dashed var(--amber); color: var(--amber); border-radius: 6px; padding: 6px 10px; }
+
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 12px 18px 16px; border-top: 1px solid var(--line); }
+.btns { display: flex; gap: 6px; }
+button, select {
+  font: inherit; font-size: 13px; color: var(--fg); background: var(--bg); border: 1px solid var(--line);
+  border-radius: 6px; min-height: 36px; padding: 0 12px; cursor: pointer;
+}
+button:hover, select:hover { border-color: var(--teal); }
+button:focus-visible, select:focus-visible, input[type=range]:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+button.main { background: var(--teal); border-color: var(--teal); color: var(--on-accent); min-width: 84px; font-weight: 600; }
+.scrub { flex: 1 1 240px; min-width: 0; display: flex; align-items: center; gap: 10px; }
+input[type=range] { flex: 1; min-width: 0; accent-color: var(--teal); }
+.time { font-family: var(--font-mono); font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tag { font-family: var(--font-mono); font-size: 11px; color: var(--muted); }
+
+.lane { stroke: var(--line); stroke-width: 1.5; stroke-dasharray: 3 5; }
+.node rect { fill: var(--bg); stroke: var(--line); }
+.node text { font-family: var(--font-display); font-weight: 700; font-size: 13px; fill: var(--fg); text-anchor: middle; }
+.node .sub { font-family: var(--font-mono); font-weight: 400; font-size: 9.5px; fill: var(--muted); }
+.band { fill: var(--active-bg); }
+.arrow { stroke-width: 2.2; fill: none; stroke-linecap: round; }
+.lbl { font-family: var(--font-mono); font-size: 10.5px; text-anchor: middle; fill: var(--fg); }
+.num { font-family: var(--font-mono); font-size: 9.5px; fill: var(--muted); text-anchor: end; }
+
+@media (max-width: 760px) {
+  .stage { grid-template-columns: 1fr; }
+  .side { border-left: 0; border-top: 1px solid var(--line); }
+}
+
+.j-wrap{max-width:1040px;margin:0 auto;padding:20px 18px 60px;display:flex;flex-direction:column;gap:22px}
+.j-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px}
+.j-top a{color:var(--teal);text-decoration:none;font-weight:600}
+.lang{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.lang button{all:unset;cursor:pointer;padding:6px 14px;font-size:13px;font-weight:600;color:var(--muted)}
+html[data-lang=en] .lang .en,html[data-lang=hi] .lang .hi{background:var(--teal);color:var(--on-accent)}
+.t-hi{display:none}html[data-lang=hi] .t-hi{display:revert}html[data-lang=hi] .t-en{display:none}
+.zone-past{--z:#c9650a;--zt:rgba(201,101,10,.10)}.zone-present{--z:var(--teal);--zt:rgba(11,138,121,.10)}.zone-future{--z:#7b61e0;--zt:rgba(123,97,224,.10)}
+@media (prefers-color-scheme:dark){.zone-past{--z:#f0a04b;--zt:rgba(240,160,75,.10)}.zone-present{--z:#3cc7b1;--zt:rgba(60,199,177,.10)}.zone-future{--z:#a493f0;--zt:rgba(164,147,240,.10)}}
+:root[data-theme=dark] .zone-past{--z:#f0a04b;--zt:rgba(240,160,75,.10)}:root[data-theme=dark] .zone-present{--z:#3cc7b1;--zt:rgba(60,199,177,.10)}:root[data-theme=dark] .zone-future{--z:#a493f0;--zt:rgba(164,147,240,.10)}
+.ch-head{display:flex;flex-direction:column;gap:8px}.stopbadge{font-family:var(--font-mono);font-size:12px;color:var(--z);border:1px solid var(--z);border-radius:999px;padding:3px 12px;align-self:flex-start;background:var(--zt)}.stopbadge b{font-weight:600}
+.ch-head h1{font-size:clamp(28px,5vw,44px);line-height:1.08;letter-spacing:-.02em;margin:0}.lead{font-size:18px;color:var(--muted);margin:0;max-width:62ch}
+.video{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000;border:1px solid var(--line)}.video.poster img{width:100%;height:100%;object-fit:cover;filter:brightness(.55)}.soonlab{position:absolute;inset:auto 0 0 0;padding:14px 18px;font-weight:600;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.8))}.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.vl{font-size:13px;margin:-8px 0 0}.vl a{color:var(--teal)}
+.mut{color:var(--muted);margin:0 0 10px}.box{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 22px}.box h2,.ph{font-size:22px;margin:0 0 8px;font-family:var(--font-display)}.ph{margin-top:6px}
+.call{border-left:6px solid var(--z);background:var(--zt);border-radius:10px;padding:12px 16px}.call b{font-family:var(--font-mono);font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--z)}.call p{margin:4px 0 0}.call.warn{--z:var(--amber);--zt:rgba(201,101,10,.10)}
+.inchap ol{margin:0;padding-left:22px;columns:2 260px;column-gap:28px}.inchap li{margin:3px 0;break-inside:avoid}.inchap a{color:inherit;text-decoration:none;border-bottom:1px dotted var(--muted)}.inchap a:hover{color:var(--z)}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14.5px}th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.map td:first-child{font-weight:600;width:42%}.map tbody tr:nth-child(odd){background:var(--zt)}.flow code{font-family:var(--font-mono);font-size:13px}.flow td:first-child{font-family:var(--font-mono);color:var(--z)}
+.part{display:grid;grid-template-columns:48px 1fr;gap:14px;align-items:start}.pn{width:44px;height:44px;border-radius:50%;background:var(--z);color:var(--on-accent,#fff);display:grid;place-items:center;font-family:var(--font-display);font-weight:700;font-size:19px}
+.pb{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 20px;min-width:0}.lab{font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:4px}
+.sto{font-size:17px;line-height:1.55;margin:0 0 12px}.real{border-left:6px solid var(--z);background:var(--zt);border-radius:10px;padding:10px 16px}.real h4{margin:0 0 2px;font-size:17px;font-family:var(--font-display)}.real .sub{color:var(--z);font-weight:600;margin:0 0 6px;font-size:14px}.real p{margin:0 0 4px}
+.btn{display:inline-flex;gap:8px;align-items:center;background:var(--teal);color:var(--on-accent);text-decoration:none;font-weight:600;border-radius:999px;padding:10px 20px}.try .btn{margin-top:4px}
+.pn2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.nx{display:block;text-decoration:none;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 18px;font-weight:600}.nx:hover{border-color:var(--z)}.nx small{display:block;font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--z);margin-bottom:4px}.nx.n{text-align:right}
+@media(max-width:600px){.part{grid-template-columns:1fr}.pn{width:36px;height:36px;font-size:16px}.pn2{grid-template-columns:1fr}.nx.n{text-align:left}}
+</style>
+</head>
+<body>
+<div class="j-wrap zone-past">
+  <div class="j-top"><a href="../index.html">&larr; Journey map</a><div class="lang" role="group" aria-label="Language"><button class="en" data-l="en">English</button><button class="hi" data-l="hi">हिन्दी</button></div></div>
+  <header class="ch-head"><div class="stopbadge"><b>Stop 1</b> of 12 &middot; pastG &middot; 4G</div>
+  <h1>What your phone does the moment you switch it on</h1><p class="lead">Riya lands in a new city at midnight. Her phone checks in, like a hotel guest.</p></header>
+  <div class="video" data-vid data-en="Rf2EcRJyaPE" data-hi="qZ-KvPbpXMs"><iframe src="https://www.youtube-nocookie.com/embed/Rf2EcRJyaPE" title="What your phone does the moment you switch it on" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
+  <p class="mut vl"><span class="t-en">English video. Switch to हिन्दी above for the Hindi one.</span><span class="t-hi">हिन्दी वीडियो। English के लिए ऊपर English चुनें।</span> <a href="https://www.youtube.com/watch?v=Rf2EcRJyaPE" target="_blank" rel="noopener">English on YouTube</a> &middot; <a href="https://www.youtube.com/watch?v=qZ-KvPbpXMs" target="_blank" rel="noopener">हिन्दी on YouTube</a></p>
+  
+  <section class="box inchap"><h2>In this chapter</h2><div class="t-en"><ol><li><a href="#p1">UE</a></li><li><a href="#p2">Cell search</a></li><li><a href="#p3">eNodeB broadcast</a></li><li><a href="#p4">Random access</a></li><li><a href="#p5">Temporary C-RNTI</a></li><li><a href="#p6">Authentication</a></li><li><a href="#p7">Security mode</a></li><li><a href="#p8">Default bearer</a></li><li><a href="#p9">LTE attach</a></li></ol></div><div class="t-hi"><ol><li><a href="#p1">UE</a></li><li><a href="#p2">सेल सर्च</a></li><li><a href="#p3">eNodeB ब्रॉडकास्ट</a></li><li><a href="#p4">रैंडम एक्सेस</a></li><li><a href="#p5">अस्थायी C-RNTI</a></li><li><a href="#p6">ऑथेंटिकेशन</a></li><li><a href="#p7">सिक्योरिटी मोड</a></li><li><a href="#p8">डिफ़ॉल्ट बेयरर</a></li><li><a href="#p9">LTE अटैच</a></li></ol></div></section>
+  <section class="box"><h2>The story in one minute</h2><p class="mut">Every thing in the story is a real part of the network. Keep this table handy; it is the whole chapter in a few lines.</p>
+  <div class="t-en"><div class="tw"><table class="map"><thead><tr><th>In the story</th><th>In the network</th></tr></thead><tbody><tr><td>Front desk</td><td>eNodeB (the base station)</td></tr><tr><td>Wristband</td><td>temporary C-RNTI</td></tr><tr><td>ID card</td><td>your SIM</td></tr><tr><td>Head office</td><td>core network (MME, HSS)</td></tr><tr><td>Secret code</td><td>encryption</td></tr><tr><td>Room</td><td>default bearer</td></tr></tbody></table></div></div>
+  <div class="t-hi"><div class="tw"><table class="map"><thead><tr><th>कहानी में</th><th>नेटवर्क में</th></tr></thead><tbody><tr><td>रिसेप्शन</td><td>eNodeB (बेस स्टेशन)</td></tr><tr><td>रिस्टबैंड</td><td>अस्थायी C-RNTI</td></tr><tr><td>पहचान पत्र</td><td>आपका सिम</td></tr><tr><td>हेड ऑफ़िस</td><td>कोर नेटवर्क (MME, HSS)</td></tr><tr><td>गुप्त कोड</td><td>एन्क्रिप्शन</td></tr><tr><td>कमरा</td><td>डिफ़ॉल्ट बेयरर</td></tr></tbody></table></div></div></section>
+  <h2 class="ph">Part by part</h2>
+  <section class="part" id="p1"><div class="pn">1</div><div class="pb"><div class="t-en"><div class="lab">The story</div><p class="sto">Riya lands in a city she has never seen. It is midnight. She switches her phone on.</p><div class="real"><div class="lab">Real name</div><h4>UE</h4><p class="sub">User Equipment: your phone</p><p>In telecom, her phone is called the UE, short for user equipment.</p></div></div><div class="t-hi"><div class="lab">The story</div><p class="sto">रिया एक ऐसे शहर में उतरी है जो उसने कभी नहीं देखा। आधी रात है। वो अपना फोन ऑन करती है।</p><div class="real"><div class="lab">Real name</div><h4>UE</h4><p class="sub">यूज़र इक्विपमेंट: आपका फोन</p><p>टेलीकॉम की भाषा में उसके फोन को UE कहते हैं, यानी यूज़र इक्विपमेंट।</p></div></div></div></section><section class="part" id="p2"><div class="pn">2</div><div class="pb"><div class="t-en"><div class="lab">The story</div><p class="sto">To the phone, this is a huge, dark city, and it doesn't know anyone here. So it does the only sensible thing. It listens.</p><div class="real"><div class="lab">Real name</div><h4>Cell search</h4><p class="sub">Listening for the PSS and SSS signals</p><p>Engineers call this cell search. The phone scans for two special signals, PSS and SSS, that every tower sends so phones can lock on.</p></div></div><div class="t-hi"><div class="lab">The story</div><p class="sto">फोन के लिए ये एक बहुत बड़ा, अँधेरा शहर है, और यहाँ वो किसी को नहीं जानता। तो वो वही करता है जो समझदारी है। वो सुनता है।</p><div class="real"><div class="lab">Real name</div><h4>सेल सर्च</h4><p class="sub">PSS और SSS सिग्नल की तलाश</p><p>इंजीनियर इसे सेल सर्च कहते हैं। फोन दो ख़ास सिग्नल, PSS और SSS, सुनता है, जो हर टावर भेजता है ताकि फोन उससे जुड़ सके।</p></div></div></div></section><section class="part" id="p3"><div class="pn">3</div><div class="pb"><div class="t-en"><div class="lab">The story</div><p class="sto">Towers are calling out all over the city, like hotels with their lights on. Each one says, here I am, and this is who I belong to. The phone picks the one it hears best.</p><div class="real"><div class="lab">Real name</div><h4>eNodeB broadcast</h4><p class="sub">MIB and SIB1: who am I, who do I belong to</p><p>The tower is called a base station, an eNodeB in 4G. Its announcements are called MIB and SIB1, and they say which operator it belongs to.</p></div></div><div class="t-hi"><div class="lab">The story</div><p class="sto">शहर भर में टावर आवाज़ दे रहे हैं, जैसे रोशनी जलाए खड़े होटल। हर कोई कह रहा है, मैं यहाँ हूँ, और मैं इस कंपनी का हूँ। फोन उसे चुन लेता है जो उसे सबसे साफ़ सुनाई देता है।</p><div class="real"><div class="lab">Real name</div><h4>eNodeB ब्रॉडकास्ट</h4><p class="sub">MIB और SIB1: मैं कौन हूँ, किसका हूँ</p><p>टावर को बेस स्टेशन कहते हैं, और 4G में eNodeB। उसके ऐलान MIB और SIB1 कहलाते हैं, जिनमें लिखा होता है कि वो किस ऑपरेटर का है।</p></div></div></div></section><section class="part" id="p4"><div class="pn">4</div><div class="pb"><div class="t-en"><div class="lab">The story</div><p class="sto">Then it walks up to the front desk and says a tiny hello. Sometimes two phones say hello at the exact same moment. The desk just says, one at a time, please, and they try again.</p><div class="real"><div class="lab">Real name</div><h4>Random access</h4><p class="sub">The preamble, and contention when two collide</p><p>That hello is called a random access preamble. When two phones pick the same one, it's called contention, and the network sorts it out.</p></div></div><div class="t-hi"><div class="lab">The story</div><p class="sto">फिर वो रिसेप्शन पर जाकर हल्का सा नमस्ते करता है। कभी-कभी दो फोन ठीक उसी पल नमस्ते कर देते हैं। रिसेप्शन बस कहता है, एक-एक करके आइए, और दोनों दोबारा कोशिश करते हैं।</p><div class="real"><div class="lab">Real name</div><h4>रैंडम एक्सेस</h4><p class="sub">प्रीएम्बल, और टकराव होने पर कॉन्टेंशन</p><p>उस नमस्ते को रैंडम एक्सेस प्रीएम्बल कहते हैं। जब दो फोन एक ही चुन लेते हैं, तो उसे कॉन्टेंशन कहते हैं, और नेटवर्क उसे सुलझा देता है।</p></div></div></div></section><section class="part" id="p5"><div class="pn">5</div><div class="pb"><div class="t-en"><div class="lab">The story</div><p class="sto">The desk hands Riya's phone a temporary room number, just for the next few minutes. A wristband, not a name.</p><div class="real"><div class="lab">Real name</div><h4>Temporary C-RNTI</h4><p class="sub">A short-lived ID, used during RRC setup</p><p>That wristband is a temporary identifier called a C-RNTI. It lets the tower talk to this one phone while the connection is being set up, in a step called RRC.</p></div></div><div class="t-hi"><div class="lab">The story</div><p class="sto">रिसेप्शन रिया के फोन को कुछ मिनटों के लिए एक अस्थायी कमरा नंबर देता है। नाम नहीं, बस एक रिस्टबैंड जैसा।</p><div class="real"><div class="lab">Real name</div><h4>अस्थायी C-RNTI</h4><p class="sub">थोड़ी देर की पहचान, RRC सेटअप के दौरान</p><p>वो रिस्टबैंड एक अस्थायी पहचान है, जिसे C-RNTI कहते हैं। कनेक्शन बनने के दौरान, जिस स्टेप को RRC कहते हैं, टावर इसी से इस एक फोन से बात करता है।</p></div></div></div></section><section class="part" id="p6"><div class="pn">6</div><div class="pb"><div class="t-en"><div class="lab">The story</div><p class="sto">Next comes a question. Who are you, really? Her SIM card is her ID card. The desk calls the head office to check it. Yes, this is Riya, and yes, she is allowed in.</p><div class="real"><div class="lab">Real name</div><h4>Authentication</h4><p class="sub">SIM key checked by the core network (MME, HSS)</p><p>This is authentication. The head office is the core network, with parts called the MME and the HSS. They check the secret key stored on the SIM.</p></div></div><div class="t-hi"><div class="lab">The story</div><p class="sto">इसके बाद सवाल आता है। आप असल में कौन हैं? रिया का सिम कार्ड उसका पहचान पत्र है। रिसेप्शन हेड ऑफ़िस को फोन करके जाँचता है। हाँ, ये रिया ही है, और उसे अंदर आने की इजाज़त है।</p><div class="real"><div class="lab">Real name</div><h4>ऑथेंटिकेशन</h4><p class="sub">सिम की की, कोर नेटवर्क (MME, HSS) जाँचता है</p><p>इसे ऑथेंटिकेशन कहते हैं। हेड ऑफ़िस असल में कोर नेटवर्क है, जिसके हिस्से MME और HSS सिम की सीक्रेट की जाँचते हैं।</p></div></div></div></section><section class="part" id="p7"><div class="pn">7</div><div class="pb"><div class="t-en"><div class="lab">The story</div><p class="sto">Now the two of them agree on a secret code, so nobody nearby can listen in. From here on, everything they say is locked.</p><div class="real"><div class="lab">Real name</div><h4>Security mode</h4><p class="sub">Encryption: ciphering and integrity protection</p><p>That is encryption. The network and the phone switch on ciphering and integrity protection, in a step called security mode.</p></div></div><div class="t-hi"><div class="lab">The story</div><p class="sto">अब दोनों एक गुप्त कोड तय करते हैं, ताकि आसपास कोई सुन न सके। इसके बाद जो भी बात होगी, ताले में बंद होगी।</p><div class="real"><div class="lab">Real name</div><h4>सिक्योरिटी मोड</h4><p class="sub">एन्क्रिप्शन: सिफरिंग और इंटीग्रिटी प्रोटेक्शन</p><p>ये एन्क्रिप्शन है। नेटवर्क और फोन सिफरिंग और इंटीग्रिटी प्रोटेक्शन चालू करते हैं, जिस स्टेप को सिक्योरिटी मोड कहते हैं।</p></div></div></div></section><section class="part" id="p8"><div class="pn">8</div><div class="pb"><div class="t-en"><div class="lab">The story</div><p class="sto">Finally the phone gets its own room number for the stay, and a door to the internet. The signal bars appear. And a message pops up. Landed? Call me. Mum.</p><div class="real"><div class="lab">Real name</div><h4>Default bearer</h4><p class="sub">A data path and an IP address. Then: Attach Complete</p><p>The room is a default bearer, a private data path to the internet, and the phone is given an IP address. The final message is called Attach Complete.</p></div></div><div class="t-hi"><div class="lab">The story</div><p class="sto">आख़िर में फोन को ठहरने के लिए अपना कमरा नंबर मिलता है, और इंटरनेट का एक दरवाज़ा भी। सिग्नल की पट्टियाँ आ जाती हैं। और एक मैसेज चमकता है। पहुँच गई? फोन करना। मम्मी।</p><div class="real"><div class="lab">Real name</div><h4>डिफ़ॉल्ट बेयरर</h4><p class="sub">डेटा रास्ता और IP एड्रेस। फिर: अटैच कम्प्लीट</p><p>कमरा एक डिफ़ॉल्ट बेयरर है, इंटरनेट तक एक निजी डेटा रास्ता, और फोन को एक IP एड्रेस मिलता है। आख़िरी मैसेज को अटैच कम्प्लीट कहते हैं।</p></div></div></div></section><section class="part" id="p9"><div class="pn">9</div><div class="pb"><div class="t-en"><div class="lab">The story</div><p class="sto">All of that took less than a second. It happens every time you switch your phone on, and you never notice.</p><div class="real"><div class="lab">Real name</div><h4>LTE attach</h4><p class="sub">Under a second, every time you switch on</p><p>The whole thing has a name too. It is called an attach.</p></div></div><div class="t-hi"><div class="lab">The story</div><p class="sto">ये सब एक सेकंड से भी कम में हो गया। जब भी आप फोन ऑन करते हैं, ये होता है, और आपको पता भी नहीं चलता।</p><div class="real"><div class="lab">Real name</div><h4>LTE अटैच</h4><p class="sub">एक सेकंड से कम, हर बार फोन ऑन करने पर</p><p>पूरे प्रोसेस का भी एक नाम है। इसे अटैच कहते हैं।</p></div></div></div></section>
+  <section class="box"><h2>The real message flow</h2><p class="mut">This is what actually travels between the boxes, in order. Each group is one round of the story.</p><div class="tw"><table class="flow"><thead><tr><th>Round</th><th>From</th><th>To</th><th>Message</th></tr></thead><tbody><tr><td>1</td><td>eNodeB (tower)</td><td>Phone</td><td><code>PSS / SSS (sync signals)</code></td></tr><tr><td>2</td><td>eNodeB (tower)</td><td>Phone</td><td><code>MIB / SIB1 (broadcast)</code></td></tr><tr><td>3</td><td>Phone</td><td>eNodeB (tower)</td><td><code>RACH Preamble (Msg1)</code></td></tr><tr><td>4</td><td>eNodeB (tower)</td><td>Phone</td><td><code>RA Response (Msg2) + temp C-RNTI</code></td></tr><tr><td>4</td><td>Phone</td><td>eNodeB (tower)</td><td><code>RRC Conn. Request (Msg3)</code></td></tr><tr><td>4</td><td>eNodeB (tower)</td><td>Phone</td><td><code>RRC Conn. Setup (Msg4)</code></td></tr><tr><td>5</td><td>Phone</td><td>eNodeB (tower)</td><td><code>RRC Setup Complete + Attach Req</code></td></tr><tr><td>5</td><td>eNodeB (tower)</td><td>MME (core)</td><td><code>S1AP Initial UE Message</code></td></tr><tr><td>5</td><td>MME (core)</td><td>Phone</td><td><code>Authentication Request</code></td></tr><tr><td>5</td><td>Phone</td><td>MME (core)</td><td><code>Authentication Response</code></td></tr><tr><td>6</td><td>MME (core)</td><td>Phone</td><td><code>Security Mode Command</code></td></tr><tr><td>6</td><td>Phone</td><td>MME (core)</td><td><code>Security Mode Complete</code></td></tr><tr><td>7</td><td>MME (core)</td><td>eNodeB (tower)</td><td><code>Initial Context Setup Request</code></td></tr><tr><td>7</td><td>eNodeB (tower)</td><td>Phone</td><td><code>RRC Reconfiguration</code></td></tr><tr><td>7</td><td>Phone</td><td>eNodeB (tower)</td><td><code>RRC Reconfig Complete</code></td></tr><tr><td>7</td><td>Phone</td><td>MME (core)</td><td><code>Attach Complete</code></td></tr></tbody></table></div></section>
+  <section class="box try"><h2>Try it yourself</h2><p class="mut">Pause, step and scrub the same flow in an interactive animation.</p><a class="btn" href="../animations/lte-attach-call-flow.html"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg> Open the animation</a></section>
+  <nav class="pn2"><span></span><a class="nx n" href="rnti.html"><small>Next stop &middot; 2</small>How does the network know which phone is which?</a></nav></div>
+<script>
+(function(){var h=document.documentElement,k='tj-lang',s=null;try{s=localStorage.getItem(k)}catch(e){}
+function set(l){h.setAttribute('data-lang',l);h.lang=l==='hi'?'hi':'en';try{localStorage.setItem(k,l)}catch(e){}document.querySelectorAll('[data-vid]').forEach(function(a){var id=a.getAttribute('data-'+l);if(id){var f=a.querySelector('iframe');if(f){f.src='https://www.youtube-nocookie.com/embed/'+id}}});}
+document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){set(b.dataset.l)})});if(s==='hi')set('hi');})();
+</script>
+</body></html>

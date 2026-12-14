@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Could a mobile tower also see? | Telecom Stories</title>
+<meta name="description" content="A study stage idea: a tower that detects objects as well as carrying calls.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* SignalFlow player. Layout: masthead, then one wide player (diagram left, plain-English caption right). */
+:root {
+  --bg: #f2f4f3;
+  --surface: #ffffff;
+  --fg: #11201e;
+  --muted: #5b6b68;
+  --line: #d3dcd9;
+  --teal: #0b8a79;
+  --amber: #c9650a;
+  --violet: #6a4fc4;
+  --on-accent: #ffffff;
+  --active-bg: rgba(11, 138, 121, .10);
+  --font-display: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d1716; --surface: #142321; --fg: #e5efed; --muted: #92a6a2; --line: #26403c;
+    --teal: #3cc7b1; --amber: #f0a04b; --violet: #a493f0; --on-accent: #06201b; --active-bg: rgba(60, 199, 177, .13);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0d1716; --surface: #142321; --fg: #e5efed; --muted: #92a6a2; --line: #26403c;
+  --teal: #3cc7b1; --amber: #f0a04b; --violet: #a493f0; --on-accent: #06201b; --active-bg: rgba(60, 199, 177, .13);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 15px; line-height: 1.55;
+  padding-block: 28px 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 1080px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; }
+.mast { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 8px 24px; border-bottom: 1px solid var(--line); padding-bottom: 16px; }
+.mast h1 { font-size: clamp(24px, 3.4vw, 32px); line-height: 1.1; letter-spacing: -.01em; }
+.mast p { margin: 4px 0 0; color: var(--muted); }
+.back { font-size: 13px; color: var(--teal); text-decoration: none; padding: 6px 0; }
+.back:hover { text-decoration: underline; }
+.eyebrow { font-family: var(--font-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+
+.player { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.player-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; padding: 16px 18px 0; }
+.player-head h2 { font-size: clamp(20px, 2.6vw, 26px); }
+.stage { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); }
+.diagram { min-width: 0; padding: 8px 6px 0 10px; }
+.diagram svg { display: block; width: 100%; height: auto; }
+.side { min-width: 0; padding: 18px 20px; border-left: 1px solid var(--line); display: flex; flex-direction: column; gap: 12px; }
+.chip { align-self: flex-start; font-family: var(--font-mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; padding: 3px 8px; border-radius: 4px; border: 1px solid currentColor; }
+.side h3 { font-size: 20px; line-height: 1.2; }
+.side p { margin: 0; }
+.msg { font-family: var(--font-mono); font-size: 12.5px; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; overflow-wrap: anywhere; }
+.spec { font-size: 12.5px; color: var(--muted); }
+.spec code { font-family: var(--font-mono); color: var(--fg); }
+.study { font-size: 12.5px; border: 1px dashed var(--amber); color: var(--amber); border-radius: 6px; padding: 6px 10px; }
+
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 12px 18px 16px; border-top: 1px solid var(--line); }
+.btns { display: flex; gap: 6px; }
+button, select {
+  font: inherit; font-size: 13px; color: var(--fg); background: var(--bg); border: 1px solid var(--line);
+  border-radius: 6px; min-height: 36px; padding: 0 12px; cursor: pointer;
+}
+button:hover, select:hover { border-color: var(--teal); }
+button:focus-visible, select:focus-visible, input[type=range]:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+button.main { background: var(--teal); border-color: var(--teal); color: var(--on-accent); min-width: 84px; font-weight: 600; }
+.scrub { flex: 1 1 240px; min-width: 0; display: flex; align-items: center; gap: 10px; }
+input[type=range] { flex: 1; min-width: 0; accent-color: var(--teal); }
+.time { font-family: var(--font-mono); font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tag { font-family: var(--font-mono); font-size: 11px; color: var(--muted); }
+
+.lane { stroke: var(--line); stroke-width: 1.5; stroke-dasharray: 3 5; }
+.node rect { fill: var(--bg); stroke: var(--line); }
+.node text { font-family: var(--font-display); font-weight: 700; font-size: 13px; fill: var(--fg); text-anchor: middle; }
+.node .sub { font-family: var(--font-mono); font-weight: 400; font-size: 9.5px; fill: var(--muted); }
+.band { fill: var(--active-bg); }
+.arrow { stroke-width: 2.2; fill: none; stroke-linecap: round; }
+.lbl { font-family: var(--font-mono); font-size: 10.5px; text-anchor: middle; fill: var(--fg); }
+.num { font-family: var(--font-mono); font-size: 9.5px; fill: var(--muted); text-anchor: end; }
+
+@media (max-width: 760px) {
+  .stage { grid-template-columns: 1fr; }
+  .side { border-left: 0; border-top: 1px solid var(--line); }
+}
+
+.j-wrap{max-width:1040px;margin:0 auto;padding:20px 18px 60px;display:flex;flex-direction:column;gap:22px}
+.j-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px}
+.j-top a{color:var(--teal);text-decoration:none;font-weight:600}
+.lang{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.lang button{all:unset;cursor:pointer;padding:6px 14px;font-size:13px;font-weight:600;color:var(--muted)}
+html[data-lang=en] .lang .en,html[data-lang=hi] .lang .hi{background:var(--teal);color:var(--on-accent)}
+.t-hi{display:none}html[data-lang=hi] .t-hi{display:revert}html[data-lang=hi] .t-en{display:none}
+.zone-past{--z:#c9650a;--zt:rgba(201,101,10,.10)}.zone-present{--z:var(--teal);--zt:rgba(11,138,121,.10)}.zone-future{--z:#7b61e0;--zt:rgba(123,97,224,.10)}
+@media (prefers-color-scheme:dark){.zone-past{--z:#f0a04b;--zt:rgba(240,160,75,.10)}.zone-present{--z:#3cc7b1;--zt:rgba(60,199,177,.10)}.zone-future{--z:#a493f0;--zt:rgba(164,147,240,.10)}}
+:root[data-theme=dark] .zone-past{--z:#f0a04b;--zt:rgba(240,160,75,.10)}:root[data-theme=dark] .zone-present{--z:#3cc7b1;--zt:rgba(60,199,177,.10)}:root[data-theme=dark] .zone-future{--z:#a493f0;--zt:rgba(164,147,240,.10)}
+.ch-head{display:flex;flex-direction:column;gap:8px}.stopbadge{font-family:var(--font-mono);font-size:12px;color:var(--z);border:1px solid var(--z);border-radius:999px;padding:3px 12px;align-self:flex-start;background:var(--zt)}.stopbadge b{font-weight:600}
+.ch-head h1{font-size:clamp(28px,5vw,44px);line-height:1.08;letter-spacing:-.02em;margin:0}.lead{font-size:18px;color:var(--muted);margin:0;max-width:62ch}
+.video{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000;border:1px solid var(--line)}.video.poster img{width:100%;height:100%;object-fit:cover;filter:brightness(.55)}.soonlab{position:absolute;inset:auto 0 0 0;padding:14px 18px;font-weight:600;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.8))}.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.vl{font-size:13px;margin:-8px 0 0}.vl a{color:var(--teal)}
+.mut{color:var(--muted);margin:0 0 10px}.box{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 22px}.box h2,.ph{font-size:22px;margin:0 0 8px;font-family:var(--font-display)}.ph{margin-top:6px}
+.call{border-left:6px solid var(--z);background:var(--zt);border-radius:10px;padding:12px 16px}.call b{font-family:var(--font-mono);font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--z)}.call p{margin:4px 0 0}.call.warn{--z:var(--amber);--zt:rgba(201,101,10,.10)}
+.inchap ol{margin:0;padding-left:22px;columns:2 260px;column-gap:28px}.inchap li{margin:3px 0;break-inside:avoid}.inchap a{color:inherit;text-decoration:none;border-bottom:1px dotted var(--muted)}.inchap a:hover{color:var(--z)}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14.5px}th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.map td:first-child{font-weight:600;width:42%}.map tbody tr:nth-child(odd){background:var(--zt)}.flow code{font-family:var(--font-mono);font-size:13px}.flow td:first-child{font-family:var(--font-mono);color:var(--z)}
+.part{display:grid;grid-template-columns:48px 1fr;gap:14px;align-items:start}.pn{width:44px;height:44px;border-radius:50%;background:var(--z);color:var(--on-accent,#fff);display:grid;place-items:center;font-family:var(--font-display);font-weight:700;font-size:19px}
+.pb{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 20px;min-width:0}.lab{font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:4px}
+.sto{font-size:17px;line-height:1.55;margin:0 0 12px}.real{border-left:6px solid var(--z);background:var(--zt);border-radius:10px;padding:10px 16px}.real h4{margin:0 0 2px;font-size:17px;font-family:var(--font-display)}.real .sub{color:var(--z);font-weight:600;margin:0 0 6px;font-size:14px}.real p{margin:0 0 4px}
+.btn{display:inline-flex;gap:8px;align-items:center;background:var(--teal);color:var(--on-accent);text-decoration:none;font-weight:600;border-radius:999px;padding:10px 20px}.try .btn{margin-top:4px}
+.pn2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.nx{display:block;text-decoration:none;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 18px;font-weight:600}.nx:hover{border-color:var(--z)}.nx small{display:block;font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--z);margin-bottom:4px}.nx.n{text-align:right}
+@media(max-width:600px){.part{grid-template-columns:1fr}.pn{width:36px;height:36px;font-size:16px}.pn2{grid-template-columns:1fr}.nx.n{text-align:left}}
+</style>
+</head>
+<body>
+<div class="j-wrap zone-future">
+  <div class="j-top"><a href="../index.html">&larr; Journey map</a><div class="lang" role="group" aria-label="Language"><button class="en" data-l="en">English</button><button class="hi" data-l="hi">हिन्दी</button></div></div>
+  <header class="ch-head"><div class="stopbadge"><b>Stop 11</b> of 12 &middot; futureG &middot; 6G, study stage</div>
+  <h1>Could a mobile tower also see?</h1><p class="lead">A study stage idea: a tower that detects objects as well as carrying calls.</p></header>
+  <div class="video poster"><img src="../assets/thumbs/iNRWD_mTMCU.jpg" alt=""><span class="soonlab">Video premieres soon on YouTube</span></div>
+  <p class="mut vl">The video is scheduled. The full written chapter is below, so you can start reading now.</p>
+  <div class="call warn"><b>Study stage</b><p>This is a research topic, not a finished standard. Details can still change. Sources read on 2026-11-26: 3GPP Release 20 page, 3GPP Release 21 page and the &quot;Timeline for Release 21&quot; news item (10 June 2026). Dates: Stage 1 freeze Mar 2027, Stage 2 Jun 2028, Stage 3 Dec 2028, ASN.1/OpenAPI Mar 2029.</p></div>
+  <section class="box inchap"><h2>In this chapter</h2><div class="t-en"><ol><li><a href="#p1">Communication only</a></li><li><a href="#p2">ISAC</a></li><li><a href="#p3">Drone detection study</a></li><li><a href="#p4">Detect, locate, track</a></li><li><a href="#p5">Sharing the resources</a></li><li><a href="#p6">Consent and privacy</a></li><li><a href="#p7">Sensing function</a></li><li><a href="#p8">Study stage</a></li><li><a href="#p9">Still being studied</a></li></ol></div><div class="t-hi"><ol><li><a href="#p1">सिर्फ़ कम्युनिकेशन</a></li><li><a href="#p2">ISAC</a></li><li><a href="#p3">ड्रोन डिटेक्शन स्टडी</a></li><li><a href="#p4">पकड़ना, जगह, पीछा</a></li><li><a href="#p5">संसाधनों की साझेदारी</a></li><li><a href="#p6">सहमति और प्राइवेसी</a></li><li><a href="#p7">सेंसिंग फ़ंक्शन</a></li><li><a href="#p8">स्टडी स्टेज</a></li><li><a href="#p9">अभी अध्ययन में</a></li></ol></div></section>
+  <section class="box"><h2>The story in one minute</h2><p class="mut">Every thing in the story is a real part of the network. Keep this table handy; it is the whole chapter in a few lines.</p>
+  <div class="t-en"><div class="tw"><table class="map"><thead><tr><th>In the story</th><th>In the network</th></tr></thead><tbody><tr><td>Lighthouse</td><td>base station</td></tr><tr><td>Reading the echo</td><td>ISAC</td></tr><tr><td>Spotting a drone</td><td>first ISAC study case</td></tr><tr><td>Sharing the light</td><td>sensing vs communication</td></tr><tr><td>Asking before looking</td><td>user consent</td></tr><tr><td>Not built yet</td><td>study stage</td></tr></tbody></table></div></div>
+  <div class="t-hi"><div class="tw"><table class="map"><thead><tr><th>कहानी में</th><th>नेटवर्क में</th></tr></thead><tbody><tr><td>लाइटहाउस</td><td>बेस स्टेशन</td></tr><tr><td>गूँज पढ़ना</td><td>ISAC</td></tr><tr><td>ड्रोन पकड़ना</td><td>पहला ISAC स्टडी केस</td></tr><tr><td>रोशनी बाँटना</td><td>सेंसिंग बनाम कम्युनिकेशन</td></tr><tr><td>देखने से पहले पूछना</td><td>यूज़र कंसेंट</td></tr><tr><td>अभी बना नहीं</td><td>स्टडी स्टेज</td></tr></tbody></table></div></div></section>
+  <h2 class="ph">Part by part</h2>
+  <section class="part" id="p1"><div class="pn">1</div><div class="pb"><div class="t-en"><div class="lab">The story</div><p class="sto">Riya stands on the quay at night. A lighthouse flashes messages to the ships out at sea. That is all it does: it talks.</p><div class="real"><div class="lab">Real name</div><h4>Communication only</h4><p class="sub">Today's base station sends signals to phones</p><p>Today a mobile tower works like this. Its base station sends radio signals so that phones can communicate. It doesn't look at the world around it.</p></div></div><div class="t-hi"><div class="lab">The story</div><p class="sto">रिया रात को घाट पर खड़ी है। एक लाइटहाउस समंदर में खड़े जहाज़ों को रोशनी से संदेश भेजता है। बस यही उसका काम है: बात करना।</p><div class="real"><div class="lab">Real name</div><h4>सिर्फ़ कम्युनिकेशन</h4><p class="sub">आज का बेस स्टेशन फोन को सिग्नल भेजता है</p><p>आज मोबाइल टावर ऐसे ही काम करता है। उसका बेस स्टेशन रेडियो सिग्नल भेजता है ताकि फोन बात कर सकें। वो अपने आस-पास की दुनिया को देखता नहीं।</p></div></div></div></section><section class="part" id="p2"><div class="pn">2</div><div class="pb"><div class="t-en"><div class="lab">The story</div><p class="sto">Now imagine the same light does a second job. When it bounces off something, the lighthouse reads the echo and learns that something is out there.</p><div class="real"><div class="lab">Real name</div><h4>ISAC</h4><p class="sub">Integrated sensing and communication</p><p>This idea is called integrated sensing and communication, ISAC. The network uses the same spectrum, sites and signals to sense its surroundings as well.</p></div></div><div class="t-hi"><div class="lab">The story</div><p class="sto">अब सोचिए कि यही रोशनी एक दूसरा काम भी करे। जब वो किसी चीज़ से टकराकर लौटती है, तो लाइटहाउस गूँज पढ़ता है और जान जाता है कि बाहर कुछ है।</p><div class="real"><div class="lab">Real name</div><h4>ISAC</h4><p class="sub">इंटीग्रेटेड सेंसिंग एंड कम्युनिकेशन</p><p>इस विचार को इंटीग्रेटेड सेंसिंग एंड कम्युनिकेशन कहते हैं, ISAC। नेटवर्क उसी स्पेक्ट्रम, उन्हीं साइट और उन्हीं सिग्नल से अपने आस-पास को भी महसूस करता है।</p></div></div></div></section><section class="part" id="p3"><div class="pn">3</div><div class="pb"><div class="t-en"><div class="lab">The story</div><p class="sto">A drone drifts toward the harbour. The lighthouse sees its echo and says: something small and fast is coming in.</p><div class="real"><div class="lab">Real name</div><h4>Drone detection study</h4><p class="sub">Release 20 NR sensing study, base station sensing (monostatic)</p><p>The first case 3GPP is studying for 5G-Advanced is exactly this: detecting a drone, using the base station's own signals, with the same base station sending and listening.</p></div></div><div class="t-hi"><div class="lab">The story</div><p class="sto">एक ड्रोन बंदरगाह की तरफ़ बढ़ता है। लाइटहाउस उसकी गूँज देखता है और कहता है: कुछ छोटा और तेज़ अंदर आ रहा है।</p><div class="real"><div class="lab">Real name</div><h4>ड्रोन डिटेक्शन स्टडी</h4><p class="sub">रिलीज़ 20 NR सेंसिंग स्टडी, बेस स्टेशन से सेंसिंग (मोनोस्टैटिक)</p><p>5G-एडवांस्ड के लिए 3GPP जिस पहले केस का अध्ययन कर रहा है, वो ठीक यही है: बेस स्टेशन के अपने सिग्नल से ड्रोन को पकड़ना, जहाँ वही बेस स्टेशन भेजता भी है और सुनता भी है।</p></div></div></div></section><section class="part" id="p4"><div class="pn">4</div><div class="pb"><div class="t-en"><div class="lab">The story</div><p class="sto">The echo tells it three things: how far, how fast, and in which direction. Enough to follow the drone across the sky.</p><div class="real"><div class="lab">Real name</div><h4>Detect, locate, track</h4><p class="sub">Position and movement estimated from the echo</p><p>Sensing uses the received echo to estimate where an object is and how it moves. The study looks at detecting, locating and tracking objects.</p></div></div><div class="t-hi"><div class="lab">The story</div><p class="sto">गूँज उसे तीन बातें बताती है: कितनी दूर, कितनी तेज़, और किस दिशा में। इतना काफ़ी है कि वो आसमान में ड्रोन का पीछा कर सके।</p><div class="real"><div class="lab">Real name</div><h4>पकड़ना, जगह, पीछा</h4><p class="sub">गूँज से जगह और चाल का अंदाज़ा</p><p>सेंसिंग में लौटी हुई गूँज से अंदाज़ा लगाया जाता है कि कोई चीज़ कहाँ है और कैसे चल रही है। अध्ययन चीज़ों को पकड़ने, उनकी जगह पता करने और उनका पीछा करने पर है।</p></div></div></div></section><section class="part" id="p5"><div class="pn">5</div><div class="pb"><div class="t-en"><div class="lab">The story</div><p class="sto">But the light is busy. Every moment it spends listening for echoes is a moment it can't flash a message. The lighthouse has to share its light between both jobs.</p><div class="real"><div class="lab">Real name</div><h4>Sharing the resources</h4><p class="sub">Sensing and communication compete for time, frequency, beams and power</p><p>Sensing and communication compete for the same time, frequency, beams and power. How to balance them is one of the main design questions.</p></div></div><div class="t-hi"><div class="lab">The story</div><p class="sto">पर रोशनी व्यस्त है। गूँज सुनने में जो पल लगता है, उस पल वो कोई संदेश नहीं भेज सकती। लाइटहाउस को अपनी रोशनी दोनों कामों में बाँटनी पड़ती है।</p><div class="real"><div class="lab">Real name</div><h4>संसाधनों की साझेदारी</h4><p class="sub">सेंसिंग और कम्युनिकेशन समय, फ़्रीक्वेंसी, बीम और पावर के लिए होड़ करते हैं</p><p>सेंसिंग और कम्युनिकेशन एक ही समय, फ़्रीक्वेंसी, बीम और पावर के लिए होड़ करते हैं। इनमें संतुलन कैसे बने, ये डिज़ाइन का एक बड़ा सवाल है।</p></div></div></div></section><section class="part" id="p6"><div class="pn">6</div><div class="pb"><div class="t-en"><div class="lab">The story</div><p class="sto">And people on the quay aren't happy to be watched without asking. So the rule is simple: ask first.</p><div class="real"><div class="lab">Real name</div><h4>Consent and privacy</h4><p class="sub">Part of the service requirements study</p><p>The 3GPP study on 6G use cases and service requirements includes integrated sensing and communication, and it puts user consent and privacy in the requirements.</p></div></div><div class="t-hi"><div class="lab">The story</div><p class="sto">और घाट पर खड़े लोगों को बिना पूछे देखा जाना पसंद नहीं। इसलिए नियम सीधा है: पहले पूछो।</p><div class="real"><div class="lab">Real name</div><h4>सहमति और प्राइवेसी</h4><p class="sub">सर्विस रिक्वायरमेंट अध्ययन का हिस्सा</p><p>6G के यूज़ केस और सर्विस रिक्वायरमेंट के 3GPP अध्ययन में इंटीग्रेटेड सेंसिंग एंड कम्युनिकेशन शामिल है, और उसमें यूज़र की सहमति और प्राइवेसी रिक्वायरमेंट में रखी गई हैं।</p></div></div></div></section><section class="part" id="p7"><div class="pn">7</div><div class="pb"><div class="t-en"><div class="lab">The story</div><p class="sto">Behind the lighthouse, the harbour office needs a new desk just to ask for sensing and to hand the results to the right people.</p><div class="real"><div class="lab">Real name</div><h4>Sensing function</h4><p class="sub">A new core network function under study</p><p>On the core network side, 3GPP is studying a new sensing function that manages sensing requests and delivers results to authorized applications.</p></div></div><div class="t-hi"><div class="lab">The story</div><p class="sto">लाइटहाउस के पीछे बंदरगाह के दफ़्तर को एक नया डेस्क चाहिए, ताकि सेंसिंग माँगी जा सके और नतीजे सही लोगों तक पहुँचें।</p><div class="real"><div class="lab">Real name</div><h4>सेंसिंग फ़ंक्शन</h4><p class="sub">कोर नेटवर्क का एक नया फ़ंक्शन, अध्ययन में</p><p>कोर नेटवर्क की तरफ़ 3GPP एक नए सेंसिंग फ़ंक्शन का अध्ययन कर रहा है, जो सेंसिंग की माँगें संभालेगा और नतीजे अधिकृत एप्लिकेशन तक पहुँचाएगा।</p></div></div></div></section><section class="part" id="p8"><div class="pn">8</div><div class="pb"><div class="t-en"><div class="lab">The story</div><p class="sto">So when can Riya expect this? Not yet. Right now it is a plan on paper. The first real rulebook is scheduled to be written over the next two years.</p><div class="real"><div class="lab">Real name</div><h4>Study stage</h4><p class="sub">Rel-20 studies, Rel-21 normative work, as of June 2026</p><p>3GPP Release 20 holds the 6G studies. Release 21 is the first normative 6G release, with its stage 1 freeze in March 2027, stage 2 in June 2028, stage 3 in December 2028, and the message formats in March 2029.</p></div></div><div class="t-hi"><div class="lab">The story</div><p class="sto">तो रिया ये कब देख पाएगी? अभी नहीं। अभी ये कागज़ पर बनी एक योजना है। पहली असली नियमावली अगले दो सालों में लिखी जानी है।</p><div class="real"><div class="lab">Real name</div><h4>स्टडी स्टेज</h4><p class="sub">रिलीज़ 20 में अध्ययन, रिलीज़ 21 में नॉर्मेटिव काम, जून 2026 तक की स्थिति</p><p>3GPP का रिलीज़ 20 6G के अध्ययन संभालता है। रिलीज़ 21 पहला नॉर्मेटिव 6G रिलीज़ है, जिसका स्टेज 1 फ़्रीज़ मार्च 2027, स्टेज 2 जून 2028, स्टेज 3 दिसंबर 2028, और मैसेज फ़ॉर्मेट मार्च 2029 में है।</p></div></div></div></section><section class="part" id="p9"><div class="pn">9</div><div class="pb"><div class="t-en"><div class="lab">The story</div><p class="sto">One day the tower on Riya's street may notice a drone as well as carry her call. For now, it is an idea being tested.</p><div class="real"><div class="lab">Real name</div><h4>Still being studied</h4><p class="sub">Source: 3GPP Release 20 and 21 pages, June 2026</p><p>ISAC is a 6G study topic. Nothing here is a final standard, and details can still change.</p></div></div><div class="t-hi"><div class="lab">The story</div><p class="sto">हो सकता है एक दिन रिया की गली का टावर उसकी कॉल के साथ किसी ड्रोन को भी भाँप ले। अभी ये एक आज़माया जा रहा विचार है।</p><div class="real"><div class="lab">Real name</div><h4>अभी अध्ययन में</h4><p class="sub">स्रोत: 3GPP रिलीज़ 20 और 21 पेज, जून 2026</p><p>ISAC 6G का एक अध्ययन विषय है। यहाँ कुछ भी अंतिम स्टैंडर्ड नहीं है, और ब्योरे अभी बदल सकते हैं।</p></div></div></div></section>
+  
+  
+  <nav class="pn2"><a class="nx p" href="slices.html"><small>Previous stop &middot; 10</small>How can one 5G network be a bus lane and an ambulance lane?</a><a class="nx n" href="ainative.html"><small>Next stop &middot; 12</small>Could a phone and a tower invent their own shorthand?</a></nav></div>
+<script>
+(function(){var h=document.documentElement,k='tj-lang',s=null;try{s=localStorage.getItem(k)}catch(e){}
+function set(l){h.setAttribute('data-lang',l);h.lang=l==='hi'?'hi':'en';try{localStorage.setItem(k,l)}catch(e){}document.querySelectorAll('[data-vid]').forEach(function(a){var id=a.getAttribute('data-'+l);if(id){var f=a.querySelector('iframe');if(f){f.src='https://www.youtube-nocookie.com/embed/'+id}}});}
+document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){set(b.dataset.l)})});if(s==='hi')set('hi');})();
+</script>
+</body></html>

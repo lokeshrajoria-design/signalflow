@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Could a phone and a tower invent their own shorthand? | Telecom Stories</title>
+<meta name="description" content="A study stage idea: AI that lets a phone and a tower agree on a shorter way to talk.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* SignalFlow player. Layout: masthead, then one wide player (diagram left, plain-English caption right). */
+:root {
+  --bg: #f2f4f3;
+  --surface: #ffffff;
+  --fg: #11201e;
+  --muted: #5b6b68;
+  --line: #d3dcd9;
+  --teal: #0b8a79;
+  --amber: #c9650a;
+  --violet: #6a4fc4;
+  --on-accent: #ffffff;
+  --active-bg: rgba(11, 138, 121, .10);
+  --font-display: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d1716; --surface: #142321; --fg: #e5efed; --muted: #92a6a2; --line: #26403c;
+    --teal: #3cc7b1; --amber: #f0a04b; --violet: #a493f0; --on-accent: #06201b; --active-bg: rgba(60, 199, 177, .13);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0d1716; --surface: #142321; --fg: #e5efed; --muted: #92a6a2; --line: #26403c;
+  --teal: #3cc7b1; --amber: #f0a04b; --violet: #a493f0; --on-accent: #06201b; --active-bg: rgba(60, 199, 177, .13);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 15px; line-height: 1.55;
+  padding-block: 28px 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 1080px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; }
+.mast { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 8px 24px; border-bottom: 1px solid var(--line); padding-bottom: 16px; }
+.mast h1 { font-size: clamp(24px, 3.4vw, 32px); line-height: 1.1; letter-spacing: -.01em; }
+.mast p { margin: 4px 0 0; color: var(--muted); }
+.back { font-size: 13px; color: var(--teal); text-decoration: none; padding: 6px 0; }
+.back:hover { text-decoration: underline; }
+.eyebrow { font-family: var(--font-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+
+.player { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.player-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; padding: 16px 18px 0; }
+.player-head h2 { font-size: clamp(20px, 2.6vw, 26px); }
+.stage { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); }
+.diagram { min-width: 0; padding: 8px 6px 0 10px; }
+.diagram svg { display: block; width: 100%; height: auto; }
+.side { min-width: 0; padding: 18px 20px; border-left: 1px solid var(--line); display: flex; flex-direction: column; gap: 12px; }
+.chip { align-self: flex-start; font-family: var(--font-mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; padding: 3px 8px; border-radius: 4px; border: 1px solid currentColor; }
+.side h3 { font-size: 20px; line-height: 1.2; }
+.side p { margin: 0; }
+.msg { font-family: var(--font-mono); font-size: 12.5px; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; overflow-wrap: anywhere; }
+.spec { font-size: 12.5px; color: var(--muted); }
+.spec code { font-family: var(--font-mono); color: var(--fg); }
+.study { font-size: 12.5px; border: 1px dashed var(--amber); color: var(--amber); border-radius: 6px; padding: 6px 10px; }
+
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 12px 18px 16px; border-top: 1px solid var(--line); }
+.btns { display: flex; gap: 6px; }
+button, select {
+  font: inherit; font-size: 13px; color: var(--fg); background: var(--bg); border: 1px solid var(--line);
+  border-radius: 6px; min-height: 36px; padding: 0 12px; cursor: pointer;
+}
+button:hover, select:hover { border-color: var(--teal); }
+button:focus-visible, select:focus-visible, input[type=range]:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+button.main { background: var(--teal); border-color: var(--teal); color: var(--on-accent); min-width: 84px; font-weight: 600; }
+.scrub { flex: 1 1 240px; min-width: 0; display: flex; align-items: center; gap: 10px; }
+input[type=range] { flex: 1; min-width: 0; accent-color: var(--teal); }
+.time { font-family: var(--font-mono); font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tag { font-family: var(--font-mono); font-size: 11px; color: var(--muted); }
+
+.lane { stroke: var(--line); stroke-width: 1.5; stroke-dasharray: 3 5; }
+.node rect { fill: var(--bg); stroke: var(--line); }
+.node text { font-family: var(--font-display); font-weight: 700; font-size: 13px; fill: var(--fg); text-anchor: middle; }
+.node .sub { font-family: var(--font-mono); font-weight: 400; font-size: 9.5px; fill: var(--muted); }
+.band { fill: var(--active-bg); }
+.arrow { stroke-width: 2.2; fill: none; stroke-linecap: round; }
+.lbl { font-family: var(--font-mono); font-size: 10.5px; text-anchor: middle; fill: var(--fg); }
+.num { font-family: var(--font-mono); font-size: 9.5px; fill: var(--muted); text-anchor: end; }
+
+@media (max-width: 760px) {
+  .stage { grid-template-columns: 1fr; }
+  .side { border-left: 0; border-top: 1px solid var(--line); }
+}
+
+.j-wrap{max-width:1040px;margin:0 auto;padding:20px 18px 60px;display:flex;flex-direction:column;gap:22px}
+.j-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px}
+.j-top a{color:var(--teal);text-decoration:none;font-weight:600}
+.lang{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.lang button{all:unset;cursor:pointer;padding:6px 14px;font-size:13px;font-weight:600;color:var(--muted)}
+html[data-lang=en] .lang .en,html[data-lang=hi] .lang .hi{background:var(--teal);color:var(--on-accent)}
+.t-hi{display:none}html[data-lang=hi] .t-hi{display:revert}html[data-lang=hi] .t-en{display:none}
+.zone-past{--z:#c9650a;--zt:rgba(201,101,10,.10)}.zone-present{--z:var(--teal);--zt:rgba(11,138,121,.10)}.zone-future{--z:#7b61e0;--zt:rgba(123,97,224,.10)}
+@media (prefers-color-scheme:dark){.zone-past{--z:#f0a04b;--zt:rgba(240,160,75,.10)}.zone-present{--z:#3cc7b1;--zt:rgba(60,199,177,.10)}.zone-future{--z:#a493f0;--zt:rgba(164,147,240,.10)}}
+:root[data-theme=dark] .zone-past{--z:#f0a04b;--zt:rgba(240,160,75,.10)}:root[data-theme=dark] .zone-present{--z:#3cc7b1;--zt:rgba(60,199,177,.10)}:root[data-theme=dark] .zone-future{--z:#a493f0;--zt:rgba(164,147,240,.10)}
+.ch-head{display:flex;flex-direction:column;gap:8px}.stopbadge{font-family:var(--font-mono);font-size:12px;color:var(--z);border:1px solid var(--z);border-radius:999px;padding:3px 12px;align-self:flex-start;background:var(--zt)}.stopbadge b{font-weight:600}
+.ch-head h1{font-size:clamp(28px,5vw,44px);line-height:1.08;letter-spacing:-.02em;margin:0}.lead{font-size:18px;color:var(--muted);margin:0;max-width:62ch}
+.video{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000;border:1px solid var(--line)}.video.poster img{width:100%;height:100%;object-fit:cover;filter:brightness(.55)}.soonlab{position:absolute;inset:auto 0 0 0;padding:14px 18px;font-weight:600;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.8))}.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.vl{font-size:13px;margin:-8px 0 0}.vl a{color:var(--teal)}
+.mut{color:var(--muted);margin:0 0 10px}.box{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 22px}.box h2,.ph{font-size:22px;margin:0 0 8px;font-family:var(--font-display)}.ph{margin-top:6px}
+.call{border-left:6px solid var(--z);background:var(--zt);border-radius:10px;padding:12px 16px}.call b{font-family:var(--font-mono);font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--z)}.call p{margin:4px 0 0}.call.warn{--z:var(--amber);--zt:rgba(201,101,10,.10)}
+.inchap ol{margin:0;padding-left:22px;columns:2 260px;column-gap:28px}.inchap li{margin:3px 0;break-inside:avoid}.inchap a{color:inherit;text-decoration:none;border-bottom:1px dotted var(--muted)}.inchap a:hover{color:var(--z)}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14.5px}th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.map td:first-child{font-weight:600;width:42%}.map tbody tr:nth-child(odd){background:var(--zt)}.flow code{font-family:var(--font-mono);font-size:13px}.flow td:first-child{font-family:var(--font-mono);color:var(--z)}
+.part{display:grid;grid-template-columns:48px 1fr;gap:14px;align-items:start}.pn{width:44px;height:44px;border-radius:50%;background:var(--z);color:var(--on-accent,#fff);display:grid;place-items:center;font-family:var(--font-display);font-weight:700;font-size:19px}
+.pb{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 20px;min-width:0}.lab{font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:4px}
+.sto{font-size:17px;line-height:1.55;margin:0 0 12px}.real{border-left:6px solid var(--z);background:var(--zt);border-radius:10px;padding:10px 16px}.real h4{margin:0 0 2px;font-size:17px;font-family:var(--font-display)}.real .sub{color:var(--z);font-weight:600;margin:0 0 6px;font-size:14px}.real p{margin:0 0 4px}
+.btn{display:inline-flex;gap:8px;align-items:center;background:var(--teal);color:var(--on-accent);text-decoration:none;font-weight:600;border-radius:999px;padding:10px 20px}.try .btn{margin-top:4px}
+.pn2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.nx{display:block;text-decoration:none;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 18px;font-weight:600}.nx:hover{border-color:var(--z)}.nx small{display:block;font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--z);margin-bottom:4px}.nx.n{text-align:right}
+@media(max-width:600px){.part{grid-template-columns:1fr}.pn{width:36px;height:36px;font-size:16px}.pn2{grid-template-columns:1fr}.nx.n{text-align:left}}
+</style>
+</head>
+<body>
+<div class="j-wrap zone-future">
+  <div class="j-top"><a href="../index.html">&larr; Journey map</a><div class="lang" role="group" aria-label="Language"><button class="en" data-l="en">English</button><button class="hi" data-l="hi">हिन्दी</button></div></div>
+  <header class="ch-head"><div class="stopbadge"><b>Stop 12</b> of 12 &middot; futureG &middot; 6G, study stage</div>
+  <h1>Could a phone and a tower invent their own shorthand?</h1><p class="lead">A study stage idea: AI that lets a phone and a tower agree on a shorter way to talk.</p></header>
+  <div class="video poster"><img src="../assets/thumbs/FlH3vJyS0Zk.jpg" alt=""><span class="soonlab">Video premieres soon on YouTube</span></div>
+  <p class="mut vl">The video is scheduled. The full written chapter is below, so you can start reading now.</p>
+  <div class="call warn"><b>Study stage</b><p>This is a research topic, not a finished standard. Details can still change. Sources read on 2026-11-26: 3GPP article &quot;AI/ML for NR Air Interface&quot; (Rel-18 study, use cases CSI, beam management, positioning; TR 38.843), 3GPP Release 20 page (TR 22.870 lists AI among 6G use cases; early 6G studies), 3GPP portal page for work item NR_AIML_air (Rel-19).</p></div>
+  <section class="box inchap"><h2>In this chapter</h2><div class="t-en"><ol><li><a href="#p1">CSI report with a codebook</a></li><li><a href="#p2">Two-sided AI model</a></li><li><a href="#p3">Training</a></li><li><a href="#p4">Beam and CSI prediction</a></li><li><a href="#p5">AI positioning</a></li><li><a href="#p6">Model pairing</a></li><li><a href="#p7">Monitoring and fallback</a></li><li><a href="#p8">Where it stands</a></li><li><a href="#p9">AI-native air interface</a></li></ol></div><div class="t-hi"><ol><li><a href="#p1">कोडबुक वाली CSI रिपोर्ट</a></li><li><a href="#p2">टू-साइडेड AI मॉडल</a></li><li><a href="#p3">ट्रेनिंग</a></li><li><a href="#p4">बीम और CSI प्रेडिक्शन</a></li><li><a href="#p5">AI पोज़िशनिंग</a></li><li><a href="#p6">मॉडल पेयरिंग</a></li><li><a href="#p7">मॉनिटरिंग और फ़ॉलबैक</a></li><li><a href="#p8">अभी कहाँ तक पहुँचा है</a></li><li><a href="#p9">AI-नेटिव एयर इंटरफ़ेस</a></li></ol></div></section>
+  <section class="box"><h2>The story in one minute</h2><p class="mut">Every thing in the story is a real part of the network. Keep this table handy; it is the whole chapter in a few lines.</p>
+  <div class="t-en"><div class="tw"><table class="map"><thead><tr><th>In the story</th><th>In the network</th></tr></thead><tbody><tr><td>Fixed form</td><td>codebook CSI report</td></tr><tr><td>Shared shorthand</td><td>two-sided AI model (encoder, decoder)</td></tr><tr><td>Practice</td><td>training</td></tr><tr><td>Guessing the next spot</td><td>beam and CSI prediction</td></tr><tr><td>Recognising a place</td><td>AI/ML positioning</td></tr><tr><td>Going back to the old form</td><td>fallback</td></tr></tbody></table></div></div>
+  <div class="t-hi"><div class="tw"><table class="map"><thead><tr><th>कहानी में</th><th>नेटवर्क में</th></tr></thead><tbody><tr><td>फ़िक्स्ड फ़ॉर्म</td><td>कोडबुक CSI रिपोर्ट</td></tr><tr><td>साझा शॉर्टहैंड</td><td>टू-साइडेड AI मॉडल (एनकोडर, डिकोडर)</td></tr><tr><td>प्रैक्टिस</td><td>ट्रेनिंग</td></tr><tr><td>अगली जगह का अंदाज़ा</td><td>बीम और CSI प्रेडिक्शन</td></tr><tr><td>जगह पहचानना</td><td>AI/ML पोज़िशनिंग</td></tr><tr><td>पुराने फ़ॉर्म पर लौटना</td><td>फ़ॉलबैक</td></tr></tbody></table></div></div></section>
+  <h2 class="ph">Part by part</h2>
+  <section class="part" id="p1"><div class="pn">1</div><div class="pb"><div class="t-en"><div class="lab">The story</div><p class="sto">Riya's phone has to describe its radio surroundings to the tower, so the tower can choose how to send. Today she does that by filling in a fixed form, with fixed boxes and a fixed list of choices to tick.</p><div class="real"><div class="lab">Real name</div><h4>CSI report with a codebook</h4><p class="sub">A fixed form: the closest choice from a fixed list</p><p>This is the CSI report. In today's 5G it uses a codebook: a fixed list of precoding choices. The phone picks the closest entry and reports it, together with a rank and a quality value.</p></div></div><div class="t-hi"><div class="lab">The story</div><p class="sto">रिया के फोन को टावर को बताना होता है कि उसके आस-पास का रेडियो माहौल कैसा है, ताकि टावर तय कर सके कि कैसे भेजना है। आज वो ये एक फ़िक्स्ड फ़ॉर्म भरकर बताती है, जिसमें तय खाने हैं और टिक करने के लिए विकल्पों की तय लिस्ट है।</p><div class="real"><div class="lab">Real name</div><h4>कोडबुक वाली CSI रिपोर्ट</h4><p class="sub">फ़िक्स्ड फ़ॉर्म: तय लिस्ट में से सबसे नज़दीकी विकल्प</p><p>ये है CSI रिपोर्ट। आज के 5G में ये कोडबुक इस्तेमाल करती है: प्रीकोडिंग के विकल्पों की एक तय लिस्ट। फोन उसमें से सबसे नज़दीकी एंट्री चुनकर बताता है, साथ में रैंक और क्वालिटी की एक वैल्यू।</p></div></div></div></section><section class="part" id="p2"><div class="pn">2</div><div class="pb"><div class="t-en"><div class="lab">The story</div><p class="sto">Now imagine Riya and the tower practise together until they invent their own shorthand. Riya writes a very short note. The tower reads it and rebuilds the full picture.</p><div class="real"><div class="lab">Real name</div><h4>Two-sided AI model</h4><p class="sub">An encoder in the phone, a decoder in the tower</p><p>This is two-sided AI for CSI compression. An encoder in the phone squeezes the channel into a short report, and a decoder in the tower rebuilds it.</p></div></div><div class="t-hi"><div class="lab">The story</div><p class="sto">अब सोचिए कि रिया और टावर साथ में तब तक प्रैक्टिस करते हैं जब तक वो अपनी खुद की शॉर्टहैंड नहीं बना लेते। रिया एक बहुत छोटा नोट लिखती है। टावर उसे पढ़कर पूरी तस्वीर दोबारा बना लेता है।</p><div class="real"><div class="lab">Real name</div><h4>टू-साइडेड AI मॉडल</h4><p class="sub">फोन में एनकोडर, टावर में डिकोडर</p><p>ये है CSI कम्प्रेशन के लिए टू-साइडेड AI। फोन में एक एनकोडर चैनल को एक छोटी रिपोर्ट में समेट देता है, और टावर में एक डिकोडर उसे दोबारा बना लेता है।</p></div></div></div></section><section class="part" id="p3"><div class="pn">3</div><div class="pb"><div class="t-en"><div class="lab">The story</div><p class="sto">To invent a shorthand, they need lots of practice examples. They go through thousands of them, away from the real traffic, and the shorthand gets better with each round.</p><div class="real"><div class="lab">Real name</div><h4>Training</h4><p class="sub">Learning from many examples, then using the model</p><p>This is training. The model learns from a lot of channel data. 3GPP's framework covers data collection, training, inference, monitoring and updating the model.</p></div></div><div class="t-hi"><div class="lab">The story</div><p class="sto">शॉर्टहैंड बनाने के लिए उन्हें ढेर सारे प्रैक्टिस के उदाहरण चाहिए। वो हज़ारों उदाहरणों से गुज़रते हैं, असली ट्रैफ़िक से दूर, और हर दौर के साथ शॉर्टहैंड बेहतर होती जाती है।</p><div class="real"><div class="lab">Real name</div><h4>ट्रेनिंग</h4><p class="sub">कई उदाहरणों से सीखना, फिर मॉडल का इस्तेमाल</p><p>ये है ट्रेनिंग। मॉडल बहुत सारे चैनल डेटा से सीखता है। 3GPP का फ़्रेमवर्क डेटा कलेक्शन, ट्रेनिंग, इन्फ़रेंस, मॉनिटरिंग और मॉडल अपडेट को कवर करता है।</p></div></div></div></section><section class="part" id="p4"><div class="pn">4</div><div class="pb"><div class="t-en"><div class="lab">The story</div><p class="sto">Riya keeps walking. Instead of checking every direction again and again, the tower learns to guess which direction will be best a moment from now.</p><div class="real"><div class="lab">Real name</div><h4>Beam and CSI prediction</h4><p class="sub">Guess the next best beam from fewer measurements</p><p>This is beam prediction, and its cousin, CSI prediction. A model predicts the best beam, or the channel a moment later, from fewer measurements. These were specified in Release 19, the 5G-Advanced stage.</p></div></div><div class="t-hi"><div class="lab">The story</div><p class="sto">रिया चलती रहती है। टावर हर दिशा को बार-बार जाँचने की जगह अंदाज़ा लगाना सीख लेता है कि थोड़ी देर बाद कौन सी दिशा सबसे अच्छी होगी।</p><div class="real"><div class="lab">Real name</div><h4>बीम और CSI प्रेडिक्शन</h4><p class="sub">कम माप से अगली सबसे अच्छी बीम का अंदाज़ा</p><p>ये है बीम प्रेडिक्शन, और उसका भाई, CSI प्रेडिक्शन। मॉडल कम माप से सबसे अच्छी बीम का, या थोड़ी देर बाद के चैनल का अंदाज़ा लगाता है। इन्हें रिलीज़ 19 में, यानी 5G-एडवांस्ड के दौर में, स्पेसिफाई किया गया।</p></div></div></div></section><section class="part" id="p5"><div class="pn">5</div><div class="pb"><div class="t-en"><div class="lab">The story</div><p class="sto">A learned model can also recognise places. Every street has its own pattern of signals, a bit like its own smell. From the pattern, the model can tell roughly where Riya is.</p><div class="real"><div class="lab">Real name</div><h4>AI positioning</h4><p class="sub">Recognising a place from its signal pattern</p><p>This is AI and machine learning assisted positioning. The model uses signal measurements, a kind of fingerprint, to estimate the location, or to improve a normal position measurement.</p></div></div><div class="t-hi"><div class="lab">The story</div><p class="sto">सीखा हुआ मॉडल जगहें भी पहचान सकता है। हर गली के सिग्नलों का अपना पैटर्न होता है, कुछ-कुछ उसकी अपनी गंध जैसा। पैटर्न से मॉडल मोटे तौर पर बता सकता है कि रिया कहाँ है।</p><div class="real"><div class="lab">Real name</div><h4>AI पोज़िशनिंग</h4><p class="sub">सिग्नल के पैटर्न से जगह पहचानना</p><p>ये है AI और मशीन लर्निंग की मदद से पोज़िशनिंग। मॉडल सिग्नल के माप से, यानी एक तरह की फ़िंगरप्रिंट से, लोकेशन का अंदाज़ा लगाता है, या किसी आम पोज़िशन माप को बेहतर करता है।</p></div></div></div></section><section class="part" id="p6"><div class="pn">6</div><div class="pb"><div class="t-en"><div class="lab">The story</div><p class="sto">There's a catch. The shorthand only works if Riya and the tower have the same notebook. If the tower has an older version, her short note turns into gibberish.</p><div class="real"><div class="lab">Real name</div><h4>Model pairing</h4><p class="sub">Both sides need the same model, even across vendors</p><p>Both sides must use matching models. This is model pairing, and it's one of the hard parts of two-sided models, especially when the phone and the tower come from different companies.</p></div></div><div class="t-hi"><div class="lab">The story</div><p class="sto">यहाँ एक पेच है। शॉर्टहैंड तभी चलती है जब रिया और टावर के पास एक ही नोटबुक हो। अगर टावर के पास पुराना वर्शन है, तो रिया का छोटा नोट बेमतलब बन जाता है।</p><div class="real"><div class="lab">Real name</div><h4>मॉडल पेयरिंग</h4><p class="sub">दोनों तरफ़ एक ही मॉडल चाहिए, अलग कंपनियों में भी</p><p>दोनों तरफ़ मिलते-जुलते मॉडल होने चाहिए। इसे मॉडल पेयरिंग कहते हैं, और टू-साइडेड मॉडल की मुश्किल बातों में से एक है, ख़ासकर जब फोन और टावर अलग-अलग कंपनियों के हों।</p></div></div></div></section><section class="part" id="p7"><div class="pn">7</div><div class="pb"><div class="t-en"><div class="lab">The story</div><p class="sto">So the tower keeps checking whether the shorthand still works. If it stops working, because the place has changed or the notebook is wrong, they go back to the old form straight away.</p><div class="real"><div class="lab">Real name</div><h4>Monitoring and fallback</h4><p class="sub">Check the model, and switch back when it fails</p><p>This is performance monitoring and fallback. The network can monitor the model, switch it off or switch to another one, and go back to a normal non-AI report.</p></div></div><div class="t-hi"><div class="lab">The story</div><p class="sto">इसलिए टावर लगातार जाँचता रहता है कि शॉर्टहैंड अब भी काम कर रही है या नहीं। अगर काम करना बंद कर दे, क्योंकि जगह बदल गई या नोटबुक ग़लत है, तो वो फ़ौरन पुराने फ़ॉर्म पर लौट जाते हैं।</p><div class="real"><div class="lab">Real name</div><h4>मॉनिटरिंग और फ़ॉलबैक</h4><p class="sub">मॉडल को जाँचते रहना, और फ़ेल होने पर वापस लौटना</p><p>ये है परफ़ॉर्मेंस मॉनिटरिंग और फ़ॉलबैक। नेटवर्क मॉडल को मॉनिटर कर सकता है, उसे बंद कर सकता है या दूसरे मॉडल पर स्विच कर सकता है, और आम बिना-AI रिपोर्ट पर लौट सकता है।</p></div></div></div></section><section class="part" id="p8"><div class="pn">8</div><div class="pb"><div class="t-en"><div class="lab">The story</div><p class="sto">Where does all this stand today? It started as a study, and parts of it have already become real rules. Other parts are still being worked out. And the next generation is being planned with this idea in mind.</p><div class="real"><div class="lab">Real name</div><h4>Where it stands</h4><p class="sub">Rel-18 study, Rel-19 rules, Rel-20 ongoing. 6G: study stage</p><p>Release 18 studied AI for the air interface in a technical report, TR 38.843. Release 19 specified beam prediction, temporal CSI prediction and positioning. Two-sided CSI compression continues in Release 20, alongside the early 6G studies. The 6G part is study stage.</p></div></div><div class="t-hi"><div class="lab">The story</div><p class="sto">ये सब आज कहाँ तक पहुँचा है? ये एक स्टडी से शुरू हुआ, और इसके कुछ हिस्से अब असली नियम बन चुके हैं। बाकी हिस्से अभी तय हो रहे हैं। और अगली पीढ़ी की योजना इसी सोच को ध्यान में रखकर बन रही है।</p><div class="real"><div class="lab">Real name</div><h4>अभी कहाँ तक पहुँचा है</h4><p class="sub">Rel-18 स्टडी, Rel-19 नियम, Rel-20 जारी। 6G: स्टडी स्टेज</p><p>रिलीज़ 18 ने एयर इंटरफ़ेस के लिए AI की स्टडी की, टेक्निकल रिपोर्ट TR 38.843 में। रिलीज़ 19 ने बीम प्रेडिक्शन, टेम्पोरल CSI प्रेडिक्शन और पोज़िशनिंग स्पेसिफाई किए। टू-साइडेड CSI कम्प्रेशन रिलीज़ 20 में जारी है, शुरुआती 6G स्टडी के साथ। 6G वाला हिस्सा स्टडी स्टेज है।</p></div></div></div></section><section class="part" id="p9"><div class="pn">9</div><div class="pb"><div class="t-en"><div class="lab">The story</div><p class="sto">So what does AI-native mean? Not a new kind of tower. It means the radio is designed from the start so that learned parts and fixed rules can work together, with a safe way back.</p><div class="real"><div class="lab">Real name</div><h4>AI-native air interface</h4><p class="sub">Designed with AI in mind from the start. Study stage.</p><p>AI-native means the air interface is designed with AI in mind from the beginning, instead of adding it later. Nothing here is final. It's a study stage topic and it can change.</p></div></div><div class="t-hi"><div class="lab">The story</div><p class="sto">तो एआई-नेटिव का मतलब क्या है? कोई नया तरह का टावर नहीं। इसका मतलब है कि रेडियो को शुरू से ऐसे बनाया जाए कि सीखे हुए हिस्से और तय नियम साथ चल सकें, और वापस लौटने का एक सुरक्षित रास्ता भी रहे।</p><div class="real"><div class="lab">Real name</div><h4>AI-नेटिव एयर इंटरफ़ेस</h4><p class="sub">शुरू से AI को ध्यान में रखकर बना। स्टडी स्टेज।</p><p>AI-नेटिव का मतलब है कि एयर इंटरफ़ेस शुरू से AI को ध्यान में रखकर बनाया जाए, बाद में जोड़ा न जाए। यहाँ कुछ भी अंतिम नहीं है। ये स्टडी स्टेज का विषय है और बदल सकता है।</p></div></div></div></section>
+  
+  
+  <nav class="pn2"><a class="nx p" href="isac.html"><small>Previous stop &middot; 11</small>Could a mobile tower also see?</a><span></span></nav></div>
+<script>
+(function(){var h=document.documentElement,k='tj-lang',s=null;try{s=localStorage.getItem(k)}catch(e){}
+function set(l){h.setAttribute('data-lang',l);h.lang=l==='hi'?'hi':'en';try{localStorage.setItem(k,l)}catch(e){}document.querySelectorAll('[data-vid]').forEach(function(a){var id=a.getAttribute('data-'+l);if(id){var f=a.querySelector('iframe');if(f){f.src='https://www.youtube-nocookie.com/embed/'+id}}});}
+document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){set(b.dataset.l)})});if(s==='hi')set('hi');})();
+</script>
+</body></html>

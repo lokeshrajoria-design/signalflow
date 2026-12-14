@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How does the network know which phone is which? | Telecom Stories</title>
+<meta name="description" content="A school roll call that explains the temporary ID every phone gets.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* SignalFlow player. Layout: masthead, then one wide player (diagram left, plain-English caption right). */
+:root {
+  --bg: #f2f4f3;
+  --surface: #ffffff;
+  --fg: #11201e;
+  --muted: #5b6b68;
+  --line: #d3dcd9;
+  --teal: #0b8a79;
+  --amber: #c9650a;
+  --violet: #6a4fc4;
+  --on-accent: #ffffff;
+  --active-bg: rgba(11, 138, 121, .10);
+  --font-display: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d1716; --surface: #142321; --fg: #e5efed; --muted: #92a6a2; --line: #26403c;
+    --teal: #3cc7b1; --amber: #f0a04b; --violet: #a493f0; --on-accent: #06201b; --active-bg: rgba(60, 199, 177, .13);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0d1716; --surface: #142321; --fg: #e5efed; --muted: #92a6a2; --line: #26403c;
+  --teal: #3cc7b1; --amber: #f0a04b; --violet: #a493f0; --on-accent: #06201b; --active-bg: rgba(60, 199, 177, .13);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 15px; line-height: 1.55;
+  padding-block: 28px 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 1080px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; }
+.mast { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 8px 24px; border-bottom: 1px solid var(--line); padding-bottom: 16px; }
+.mast h1 { font-size: clamp(24px, 3.4vw, 32px); line-height: 1.1; letter-spacing: -.01em; }
+.mast p { margin: 4px 0 0; color: var(--muted); }
+.back { font-size: 13px; color: var(--teal); text-decoration: none; padding: 6px 0; }
+.back:hover { text-decoration: underline; }
+.eyebrow { font-family: var(--font-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+
+.player { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.player-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; padding: 16px 18px 0; }
+.player-head h2 { font-size: clamp(20px, 2.6vw, 26px); }
+.stage { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); }
+.diagram { min-width: 0; padding: 8px 6px 0 10px; }
+.diagram svg { display: block; width: 100%; height: auto; }
+.side { min-width: 0; padding: 18px 20px; border-left: 1px solid var(--line); display: flex; flex-direction: column; gap: 12px; }
+.chip { align-self: flex-start; font-family: var(--font-mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; padding: 3px 8px; border-radius: 4px; border: 1px solid currentColor; }
+.side h3 { font-size: 20px; line-height: 1.2; }
+.side p { margin: 0; }
+.msg { font-family: var(--font-mono); font-size: 12.5px; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; overflow-wrap: anywhere; }
+.spec { font-size: 12.5px; color: var(--muted); }
+.spec code { font-family: var(--font-mono); color: var(--fg); }
+.study { font-size: 12.5px; border: 1px dashed var(--amber); color: var(--amber); border-radius: 6px; padding: 6px 10px; }
+
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 12px 18px 16px; border-top: 1px solid var(--line); }
+.btns { display: flex; gap: 6px; }
+button, select {
+  font: inherit; font-size: 13px; color: var(--fg); background: var(--bg); border: 1px solid var(--line);
+  border-radius: 6px; min-height: 36px; padding: 0 12px; cursor: pointer;
+}
+button:hover, select:hover { border-color: var(--teal); }
+button:focus-visible, select:focus-visible, input[type=range]:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+button.main { background: var(--teal); border-color: var(--teal); color: var(--on-accent); min-width: 84px; font-weight: 600; }
+.scrub { flex: 1 1 240px; min-width: 0; display: flex; align-items: center; gap: 10px; }
+input[type=range] { flex: 1; min-width: 0; accent-color: var(--teal); }
+.time { font-family: var(--font-mono); font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tag { font-family: var(--font-mono); font-size: 11px; color: var(--muted); }
+
+.lane { stroke: var(--line); stroke-width: 1.5; stroke-dasharray: 3 5; }
+.node rect { fill: var(--bg); stroke: var(--line); }
+.node text { font-family: var(--font-display); font-weight: 700; font-size: 13px; fill: var(--fg); text-anchor: middle; }
+.node .sub { font-family: var(--font-mono); font-weight: 400; font-size: 9.5px; fill: var(--muted); }
+.band { fill: var(--active-bg); }
+.arrow { stroke-width: 2.2; fill: none; stroke-linecap: round; }
+.lbl { font-family: var(--font-mono); font-size: 10.5px; text-anchor: middle; fill: var(--fg); }
+.num { font-family: var(--font-mono); font-size: 9.5px; fill: var(--muted); text-anchor: end; }
+
+@media (max-width: 760px) {
+  .stage { grid-template-columns: 1fr; }
+  .side { border-left: 0; border-top: 1px solid var(--line); }
+}
+
+.j-wrap{max-width:1040px;margin:0 auto;padding:20px 18px 60px;display:flex;flex-direction:column;gap:22px}
+.j-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px}
+.j-top a{color:var(--teal);text-decoration:none;font-weight:600}
+.lang{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.lang button{all:unset;cursor:pointer;padding:6px 14px;font-size:13px;font-weight:600;color:var(--muted)}
+html[data-lang=en] .lang .en,html[data-lang=hi] .lang .hi{background:var(--teal);color:var(--on-accent)}
+.t-hi{display:none}html[data-lang=hi] .t-hi{display:revert}html[data-lang=hi] .t-en{display:none}
+.zone-past{--z:#c9650a;--zt:rgba(201,101,10,.10)}.zone-present{--z:var(--teal);--zt:rgba(11,138,121,.10)}.zone-future{--z:#7b61e0;--zt:rgba(123,97,224,.10)}
+@media (prefers-color-scheme:dark){.zone-past{--z:#f0a04b;--zt:rgba(240,160,75,.10)}.zone-present{--z:#3cc7b1;--zt:rgba(60,199,177,.10)}.zone-future{--z:#a493f0;--zt:rgba(164,147,240,.10)}}
+:root[data-theme=dark] .zone-past{--z:#f0a04b;--zt:rgba(240,160,75,.10)}:root[data-theme=dark] .zone-present{--z:#3cc7b1;--zt:rgba(60,199,177,.10)}:root[data-theme=dark] .zone-future{--z:#a493f0;--zt:rgba(164,147,240,.10)}
+.ch-head{display:flex;flex-direction:column;gap:8px}.stopbadge{font-family:var(--font-mono);font-size:12px;color:var(--z);border:1px solid var(--z);border-radius:999px;padding:3px 12px;align-self:flex-start;background:var(--zt)}.stopbadge b{font-weight:600}
+.ch-head h1{font-size:clamp(28px,5vw,44px);line-height:1.08;letter-spacing:-.02em;margin:0}.lead{font-size:18px;color:var(--muted);margin:0;max-width:62ch}
+.video{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000;border:1px solid var(--line)}.video.poster img{width:100%;height:100%;object-fit:cover;filter:brightness(.55)}.soonlab{position:absolute;inset:auto 0 0 0;padding:14px 18px;font-weight:600;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.8))}.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.vl{font-size:13px;margin:-8px 0 0}.vl a{color:var(--teal)}
+.mut{color:var(--muted);margin:0 0 10px}.box{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 22px}.box h2,.ph{font-size:22px;margin:0 0 8px;font-family:var(--font-display)}.ph{margin-top:6px}
+.call{border-left:6px solid var(--z);background:var(--zt);border-radius:10px;padding:12px 16px}.call b{font-family:var(--font-mono);font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--z)}.call p{margin:4px 0 0}.call.warn{--z:var(--amber);--zt:rgba(201,101,10,.10)}
+.inchap ol{margin:0;padding-left:22px;columns:2 260px;column-gap:28px}.inchap li{margin:3px 0;break-inside:avoid}.inchap a{color:inherit;text-decoration:none;border-bottom:1px dotted var(--muted)}.inchap a:hover{color:var(--z)}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14.5px}th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.map td:first-child{font-weight:600;width:42%}.map tbody tr:nth-child(odd){background:var(--zt)}.flow code{font-family:var(--font-mono);font-size:13px}.flow td:first-child{font-family:var(--font-mono);color:var(--z)}
+.part{display:grid;grid-template-columns:48px 1fr;gap:14px;align-items:start}.pn{width:44px;height:44px;border-radius:50%;background:var(--z);color:var(--on-accent,#fff);display:grid;place-items:center;font-family:var(--font-display);font-weight:700;font-size:19px}
+.pb{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 20px;min-width:0}.lab{font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:4px}
+.sto{font-size:17px;line-height:1.55;margin:0 0 12px}.real{border-left:6px solid var(--z);background:var(--zt);border-radius:10px;padding:10px 16px}.real h4{margin:0 0 2px;font-size:17px;font-family:var(--font-display)}.real .sub{color:var(--z);font-weight:600;margin:0 0 6px;font-size:14px}.real p{margin:0 0 4px}
+.btn{display:inline-flex;gap:8px;align-items:center;background:var(--teal);color:var(--on-accent);text-decoration:none;font-weight:600;border-radius:999px;padding:10px 20px}.try .btn{margin-top:4px}
+.pn2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.nx{display:block;text-decoration:none;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 18px;font-weight:600}.nx:hover{border-color:var(--z)}.nx small{display:block;font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--z);margin-bottom:4px}.nx.n{text-align:right}
+@media(max-width:600px){.part{grid-template-columns:1fr}.pn{width:36px;height:36px;font-size:16px}.pn2{grid-template-columns:1fr}.nx.n{text-align:left}}
+</style>
+</head>
+<body>
+<div class="j-wrap zone-past">
+  <div class="j-top"><a href="../index.html">&larr; Journey map</a><div class="lang" role="group" aria-label="Language"><button class="en" data-l="en">English</button><button class="hi" data-l="hi">हिन्दी</button></div></div>
+  <header class="ch-head"><div class="stopbadge"><b>Stop 2</b> of 12 &middot; pastG &middot; 4G</div>
+  <h1>How does the network know which phone is which?</h1><p class="lead">A school roll call that explains the temporary ID every phone gets.</p></header>
+  <div class="video" data-vid data-en="b-LdS0Orp5U" data-hi="Bk0drNrcr8U"><iframe src="https://www.youtube-nocookie.com/embed/b-LdS0Orp5U" title="How does the network know which phone is which?" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
+  <p class="mut vl"><span class="t-en">English video. Switch to हिन्दी above for the Hindi one.</span><span class="t-hi">हिन्दी वीडियो। English के लिए ऊपर English चुनें।</span> <a href="https://www.youtube.com/watch?v=b-LdS0Orp5U" target="_blank" rel="noopener">English on YouTube</a> &middot; <a href="https://www.youtube.com/watch?v=Bk0drNrcr8U" target="_blank" rel="noopener">हिन्दी on YouTube</a></p>
+  
+  <section class="box inchap"><h2>In this chapter</h2><div class="t-en"><ol><li><a href="#p1">RNTI</a></li><li><a href="#p2">SI-RNTI</a></li><li><a href="#p3">P-RNTI</a></li><li><a href="#p4">Random access</a></li><li><a href="#p5">RA-RNTI</a></li><li><a href="#p6">Temporary C-RNTI</a></li><li><a href="#p7">C-RNTI</a></li><li><a href="#p8">TPC-RNTI</a></li><li><a href="#p9">SPS C-RNTI</a></li></ol></div><div class="t-hi"><ol><li><a href="#p1">RNTI</a></li><li><a href="#p2">SI-RNTI</a></li><li><a href="#p3">P-RNTI</a></li><li><a href="#p4">रैंडम एक्सेस</a></li><li><a href="#p5">RA-RNTI</a></li><li><a href="#p6">अस्थायी C-RNTI</a></li><li><a href="#p7">C-RNTI</a></li><li><a href="#p8">TPC-RNTI</a></li><li><a href="#p9">SPS C-RNTI</a></li></ol></div></section>
+  <section class="box"><h2>The story in one minute</h2><p class="mut">Every thing in the story is a real part of the network. Keep this table handy; it is the whole chapter in a few lines.</p>
+  <div class="t-en"><div class="tw"><table class="map"><thead><tr><th>In the story</th><th>In the network</th></tr></thead><tbody><tr><td>Loudspeaker for everyone</td><td>SI-RNTI</td></tr><tr><td>Calling one name</td><td>P-RNTI</td></tr><tr><td>Gate and time</td><td>RA-RNTI</td></tr><tr><td>Visitor badge</td><td>temporary C-RNTI</td></tr><tr><td>Roll number</td><td>C-RNTI</td></tr><tr><td>Group instruction</td><td>TPC-RNTI</td></tr><tr><td>Daily instruction</td><td>SPS C-RNTI</td></tr></tbody></table></div></div>
+  <div class="t-hi"><div class="tw"><table class="map"><thead><tr><th>कहानी में</th><th>नेटवर्क में</th></tr></thead><tbody><tr><td>सबके लिए लाउडस्पीकर</td><td>SI-RNTI</td></tr><tr><td>एक नाम पुकारना</td><td>P-RNTI</td></tr><tr><td>गेट और समय</td><td>RA-RNTI</td></tr><tr><td>विज़िटर बैज</td><td>अस्थायी C-RNTI</td></tr><tr><td>रोल नंबर</td><td>C-RNTI</td></tr><tr><td>ग्रुप का निर्देश</td><td>TPC-RNTI</td></tr><tr><td>रोज़ का निर्देश</td><td>SPS C-RNTI</td></tr></tbody></table></div></div></section>
+  <h2 class="ph">Part by part</h2>
+  <section class="part" id="p1"><div class="pn">1</div><div class="pb"><div class="t-en"><div class="lab">The story</div><p class="sto">Aarav's school has ten thousand students and just one office. The office can't shout ten thousand names at once, so everybody answers to an ID.</p><div class="real"><div class="lab">Real name</div><h4>RNTI</h4><p class="sub">Radio Network Temporary Identifier</p><p>In telecom, the students are phones, the office is the tower, and these IDs are called RNTIs, short for Radio Network Temporary Identifiers.</p></div></div><div class="t-hi"><div class="lab">The story</div><p class="sto">आरव के स्कूल में दस हज़ार बच्चे हैं और ऑफ़िस सिर्फ़ एक। ऑफ़िस दस हज़ार नाम एक साथ नहीं पुकार सकता, इसलिए हर किसी की एक आईडी होती है।</p><div class="real"><div class="lab">Real name</div><h4>RNTI</h4><p class="sub">रेडियो नेटवर्क टेम्पररी आइडेंटिफ़ायर</p><p>टेलीकॉम में बच्चे फोन हैं, ऑफ़िस टावर है, और इन आईडी को RNTI कहते हैं, यानी रेडियो नेटवर्क टेम्पररी आइडेंटिफ़ायर।</p></div></div></div></section><section class="part" id="p2"><div class="pn">2</div><div class="pb"><div class="t-en"><div class="lab">The story</div><p class="sto">Every morning the loudspeaker crackles. Attention, everyone! All ten thousand students listen, because the message is for all of them.</p><div class="real"><div class="lab">Real name</div><h4>SI-RNTI</h4><p class="sub">One fixed shared ID: 0xFFFF</p><p>That is the system information broadcast. It uses one fixed ID that every phone knows in advance, called SI-RNTI. Its value is the same everywhere, hex FFFF.</p></div></div><div class="t-hi"><div class="lab">The story</div><p class="sto">हर सुबह लाउडस्पीकर चालू होता है। सब ध्यान दें! दस हज़ार बच्चे सुनते हैं, क्योंकि ये बात सबके लिए है।</p><div class="real"><div class="lab">Real name</div><h4>SI-RNTI</h4><p class="sub">सबके लिए एक तय आईडी: 0xFFFF</p><p>ये सिस्टम इन्फ़ॉर्मेशन ब्रॉडकास्ट है। इसमें एक तय आईडी इस्तेमाल होती है जो हर फोन पहले से जानता है, SI-RNTI। इसकी वैल्यू हर जगह एक ही रहती है, FFFF।</p></div></div></div></section><section class="part" id="p3"><div class="pn">3</div><div class="pb"><div class="t-en"><div class="lab">The story</div><p class="sto">Sometimes the loudspeaker calls one name. Everybody hears it, but only the student who is named walks to the office.</p><div class="real"><div class="lab">Real name</div><h4>P-RNTI</h4><p class="sub">Shared paging ID: everyone hears, one replies</p><p>That is paging. Every idle phone listens for a shared paging ID, called P-RNTI, and only the phone whose identity is inside the message replies.</p></div></div><div class="t-hi"><div class="lab">The story</div><p class="sto">कभी-कभी लाउडस्पीकर सिर्फ़ एक नाम पुकारता है। सब सुनते हैं, लेकिन जिसका नाम है वही बच्चा ऑफ़िस तक जाता है।</p><div class="real"><div class="lab">Real name</div><h4>P-RNTI</h4><p class="sub">साझा पेजिंग आईडी: सब सुनते हैं, एक जवाब देता है</p><p>इसे पेजिंग कहते हैं। हर आइडल फोन साझा पेजिंग आईडी, P-RNTI, सुनता है, और जिस फोन की पहचान मैसेज में होती है वही जवाब देता है।</p></div></div></div></section><section class="part" id="p4"><div class="pn">4</div><div class="pb"><div class="t-en"><div class="lab">The story</div><p class="sto">Now a new student reaches the gate with no ID at all. He can't say who he is, so he just waves at the gate, at a particular moment.</p><div class="real"><div class="lab">Real name</div><h4>Random access</h4><p class="sub">A preamble, and no ID yet</p><p>The phone has no C-RNTI yet, so it sends a short signal, the random access preamble, in a particular time and frequency slot.</p></div></div><div class="t-hi"><div class="lab">The story</div><p class="sto">अब एक नया बच्चा गेट पर पहुँचा है, जिसके पास अभी कोई आईडी नहीं है। वो बता नहीं सकता कि वो कौन है, तो बस एक ख़ास पल पर गेट से हाथ हिलाता है।</p><div class="real"><div class="lab">Real name</div><h4>रैंडम एक्सेस</h4><p class="sub">प्रीएम्बल, और अभी कोई आईडी नहीं</p><p>फोन के पास अभी C-RNTI नहीं है, इसलिए वो एक छोटा सिग्नल भेजता है, रैंडम एक्सेस प्रीएम्बल, एक ख़ास टाइम और फ्रीक्वेंसी स्लॉट में।</p></div></div></div></section><section class="part" id="p5"><div class="pn">5</div><div class="pb"><div class="t-en"><div class="lab">The story</div><p class="sto">The office replies to the gate number and the time he arrived. Aarav knows where and when he waved, so he knows the reply is for him.</p><div class="real"><div class="lab">Real name</div><h4>RA-RNTI</h4><p class="sub">Worked out from the slot the phone used</p><p>That reply is addressed to the RA-RNTI, which the phone works out from the slot it used: 1 + t_id + 10 x f_id. The reply also hands out a temporary C-RNTI.</p></div></div><div class="t-hi"><div class="lab">The story</div><p class="sto">ऑफ़िस जवाब देता है गेट नंबर और आने के समय के हिसाब से। आरव को पता है उसने कहाँ और कब हाथ हिलाया था, इसलिए वो समझ जाता है कि जवाब उसी के लिए है।</p><div class="real"><div class="lab">Real name</div><h4>RA-RNTI</h4><p class="sub">फोन ने जो स्लॉट इस्तेमाल किया उसी से निकलती है</p><p>वो जवाब RA-RNTI पर भेजा जाता है, जो फोन उसी स्लॉट से निकालता है जो उसने इस्तेमाल किया: 1 + t_id + 10 x f_id। जवाब में एक टेम्पररी C-RNTI भी मिलता है।</p></div></div></div></section><section class="part" id="p6"><div class="pn">6</div><div class="pb"><div class="t-en"><div class="lab">The story</div><p class="sto">He gets a temporary visitor badge. Another student waved at the same gate at the same moment and got the same badge, so the office calls out the winner's name. The other one tries again.</p><div class="real"><div class="lab">Real name</div><h4>Temporary C-RNTI</h4><p class="sub">Contention resolution: one winner</p><p>That is contention resolution. The phone sends its first message scrambled with the temporary C-RNTI, and message four repeats the winner's identity. The winner keeps the badge as its C-RNTI.</p></div></div><div class="t-hi"><div class="lab">The story</div><p class="sto">उसे एक अस्थायी विज़िटर बैज मिलता है। एक और बच्चे ने ठीक उसी पल उसी गेट से हाथ हिलाया और उसे भी वही बैज मिला, तो ऑफ़िस जीतने वाले का नाम पुकारता है। दूसरा फिर से कोशिश करता है।</p><div class="real"><div class="lab">Real name</div><h4>अस्थायी C-RNTI</h4><p class="sub">कॉन्टेंशन रेज़ोल्यूशन: एक विजेता</p><p>इसे कॉन्टेंशन रेज़ोल्यूशन कहते हैं। फोन अपना पहला मैसेज टेम्पररी C-RNTI से स्क्रैम्बल करके भेजता है, और मैसेज 4 में जीतने वाले की पहचान दोहराई जाती है। जीतने वाला वही बैज अपना C-RNTI रख लेता है।</p></div></div></div></section><section class="part" id="p7"><div class="pn">7</div><div class="pb"><div class="t-en"><div class="lab">The story</div><p class="sto">Once he is in, Aarav gets a roll number. From now on the teacher says, roll number twenty-four, desk five. Nobody else moves.</p><div class="real"><div class="lab">Real name</div><h4>C-RNTI</h4><p class="sub">The phone's own ID: schedules both directions</p><p>That is the C-RNTI, the phone's own ID in this cell. The tower uses it to schedule data in both directions, with a grant that says which resources to use.</p></div></div><div class="t-hi"><div class="lab">The story</div><p class="sto">अंदर आने के बाद आरव को रोल नंबर मिलता है। अब से टीचर कहती हैं, रोल नंबर चौबीस, डेस्क पाँच। और कोई नहीं हिलता।</p><div class="real"><div class="lab">Real name</div><h4>C-RNTI</h4><p class="sub">फोन की अपनी आईडी: दोनों दिशाओं की शेड्यूलिंग</p><p>ये C-RNTI है, इस सेल में फोन की अपनी आईडी। टावर इससे दोनों दिशाओं में डेटा शेड्यूल करता है, एक ग्रांट के साथ जो बताती है कि कौन से रिसोर्स इस्तेमाल करने हैं।</p></div></div></div></section><section class="part" id="p8"><div class="pn">8</div><div class="pb"><div class="t-en"><div class="lab">The story</div><p class="sto">Sometimes the teacher talks to a whole group. Class five B, volume down one step. Each student knows their own place in the group.</p><div class="real"><div class="lab">Real name</div><h4>TPC-RNTI</h4><p class="sub">A group ID for power control</p><p>That is a group ID for power control, called TPC-RNTI. One message reaches many phones, and each phone reads its own position in it.</p></div></div><div class="t-hi"><div class="lab">The story</div><p class="sto">कभी टीचर पूरे ग्रुप से बात करती हैं। क्लास पाँच बी, आवाज़ एक स्टेप कम। हर बच्चा जानता है कि ग्रुप में उसकी जगह कौन सी है।</p><div class="real"><div class="lab">Real name</div><h4>TPC-RNTI</h4><p class="sub">पावर कंट्रोल की ग्रुप आईडी</p><p>ये पावर कंट्रोल के लिए ग्रुप आईडी है, TPC-RNTI। एक मैसेज कई फोन तक पहुँचता है, और हर फोन उसमें अपनी पोज़िशन पढ़ता है।</p></div></div></div></section><section class="part" id="p9"><div class="pn">9</div><div class="pb"><div class="t-en"><div class="lab">The story</div><p class="sto">Some instructions repeat every day. Lunch at ten, table three. The teacher says it once, not every single morning.</p><div class="real"><div class="lab">Real name</div><h4>SPS C-RNTI</h4><p class="sub">Repeating resources, for example voice</p><p>That is semi-persistent scheduling, used for voice calls. The resources are granted once and repeat, with a separate SPS C-RNTI to start and stop them.</p></div></div><div class="t-hi"><div class="lab">The story</div><p class="sto">कुछ निर्देश रोज़ दोहराए जाते हैं। दस बजे लंच, टेबल तीन। टीचर इसे एक बार कहती हैं, हर सुबह नहीं।</p><div class="real"><div class="lab">Real name</div><h4>SPS C-RNTI</h4><p class="sub">दोहराए जाने वाले रिसोर्स, जैसे वॉइस</p><p>ये सेमी-पर्सिस्टेंट शेड्यूलिंग है, जो वॉइस कॉल में इस्तेमाल होती है। रिसोर्स एक बार दिए जाते हैं और दोहराए जाते हैं, और उन्हें शुरू और बंद करने के लिए अलग SPS C-RNTI होती है।</p></div></div></div></section>
+  <section class="box"><h2>The real message flow</h2><p class="mut">This is what actually travels between the boxes, in order. Each group is one round of the story.</p><div class="tw"><table class="flow"><thead><tr><th>Round</th><th>From</th><th>To</th><th>Message</th></tr></thead><tbody><tr><td>1</td><td>eNodeB (tower)</td><td>Phone</td><td><code>SI-RNTI (0xFFFF), then SIB</code></td></tr><tr><td>2</td><td>eNodeB (tower)</td><td>Phone</td><td><code>P-RNTI (0xFFFE), then Paging</code></td></tr><tr><td>3</td><td>Phone</td><td>eNodeB (tower)</td><td><code>PRACH preamble (no RNTI yet)</code></td></tr><tr><td>4</td><td>eNodeB (tower)</td><td>Phone</td><td><code>RA-RNTI, then RAR + temp C-RNTI</code></td></tr><tr><td>5</td><td>Phone</td><td>eNodeB (tower)</td><td><code>Msg3 scrambled with temp C-RNTI</code></td></tr><tr><td>5</td><td>eNodeB (tower)</td><td>Phone</td><td><code>Msg4 + temp C-RNTI (the winner)</code></td></tr><tr><td>6</td><td>eNodeB (tower)</td><td>Phone</td><td><code>DL grant (C-RNTI)</code></td></tr><tr><td>6</td><td>eNodeB (tower)</td><td>Phone</td><td><code>UL grant, DCI 0 (C-RNTI)</code></td></tr><tr><td>7</td><td>eNodeB (tower)</td><td>Phone</td><td><code>DCI 3/3A (TPC-RNTI, a group)</code></td></tr><tr><td>8</td><td>eNodeB (tower)</td><td>Phone</td><td><code>SPS activation (SPS C-RNTI)</code></td></tr></tbody></table></div></section>
+  <section class="box try"><h2>Try it yourself</h2><p class="mut">Pause, step and scrub the same flow in an interactive animation.</p><a class="btn" href="../animations/rnti-explained.html"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg> Open the animation</a></section>
+  <nav class="pn2"><a class="nx p" href="riya.html"><small>Previous stop &middot; 1</small>What your phone does the moment you switch it on</a><a class="nx n" href="mac.html"><small>Next stop &middot; 3</small>How does your phone pack data before sending it?</a></nav></div>
+<script>
+(function(){var h=document.documentElement,k='tj-lang',s=null;try{s=localStorage.getItem(k)}catch(e){}
+function set(l){h.setAttribute('data-lang',l);h.lang=l==='hi'?'hi':'en';try{localStorage.setItem(k,l)}catch(e){}document.querySelectorAll('[data-vid]').forEach(function(a){var id=a.getAttribute('data-'+l);if(id){var f=a.querySelector('iframe');if(f){f.src='https://www.youtube-nocookie.com/embed/'+id}}});}
+document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){set(b.dataset.l)})});if(s==='hi')set('hi');})();
+</script>
+</body></html>

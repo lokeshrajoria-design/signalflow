@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Why 5G points a beam at your phone | Telecom Stories</title>
+<meta name="description" content="How a 5G tower finds your phone and keeps a beam on it.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* SignalFlow player. Layout: masthead, then one wide player (diagram left, plain-English caption right). */
+:root {
+  --bg: #f2f4f3;
+  --surface: #ffffff;
+  --fg: #11201e;
+  --muted: #5b6b68;
+  --line: #d3dcd9;
+  --teal: #0b8a79;
+  --amber: #c9650a;
+  --violet: #6a4fc4;
+  --on-accent: #ffffff;
+  --active-bg: rgba(11, 138, 121, .10);
+  --font-display: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d1716; --surface: #142321; --fg: #e5efed; --muted: #92a6a2; --line: #26403c;
+    --teal: #3cc7b1; --amber: #f0a04b; --violet: #a493f0; --on-accent: #06201b; --active-bg: rgba(60, 199, 177, .13);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0d1716; --surface: #142321; --fg: #e5efed; --muted: #92a6a2; --line: #26403c;
+  --teal: #3cc7b1; --amber: #f0a04b; --violet: #a493f0; --on-accent: #06201b; --active-bg: rgba(60, 199, 177, .13);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 15px; line-height: 1.55;
+  padding-block: 28px 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 1080px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; }
+.mast { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 8px 24px; border-bottom: 1px solid var(--line); padding-bottom: 16px; }
+.mast h1 { font-size: clamp(24px, 3.4vw, 32px); line-height: 1.1; letter-spacing: -.01em; }
+.mast p { margin: 4px 0 0; color: var(--muted); }
+.back { font-size: 13px; color: var(--teal); text-decoration: none; padding: 6px 0; }
+.back:hover { text-decoration: underline; }
+.eyebrow { font-family: var(--font-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+
+.player { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.player-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; padding: 16px 18px 0; }
+.player-head h2 { font-size: clamp(20px, 2.6vw, 26px); }
+.stage { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); }
+.diagram { min-width: 0; padding: 8px 6px 0 10px; }
+.diagram svg { display: block; width: 100%; height: auto; }
+.side { min-width: 0; padding: 18px 20px; border-left: 1px solid var(--line); display: flex; flex-direction: column; gap: 12px; }
+.chip { align-self: flex-start; font-family: var(--font-mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; padding: 3px 8px; border-radius: 4px; border: 1px solid currentColor; }
+.side h3 { font-size: 20px; line-height: 1.2; }
+.side p { margin: 0; }
+.msg { font-family: var(--font-mono); font-size: 12.5px; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; overflow-wrap: anywhere; }
+.spec { font-size: 12.5px; color: var(--muted); }
+.spec code { font-family: var(--font-mono); color: var(--fg); }
+.study { font-size: 12.5px; border: 1px dashed var(--amber); color: var(--amber); border-radius: 6px; padding: 6px 10px; }
+
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 12px 18px 16px; border-top: 1px solid var(--line); }
+.btns { display: flex; gap: 6px; }
+button, select {
+  font: inherit; font-size: 13px; color: var(--fg); background: var(--bg); border: 1px solid var(--line);
+  border-radius: 6px; min-height: 36px; padding: 0 12px; cursor: pointer;
+}
+button:hover, select:hover { border-color: var(--teal); }
+button:focus-visible, select:focus-visible, input[type=range]:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+button.main { background: var(--teal); border-color: var(--teal); color: var(--on-accent); min-width: 84px; font-weight: 600; }
+.scrub { flex: 1 1 240px; min-width: 0; display: flex; align-items: center; gap: 10px; }
+input[type=range] { flex: 1; min-width: 0; accent-color: var(--teal); }
+.time { font-family: var(--font-mono); font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tag { font-family: var(--font-mono); font-size: 11px; color: var(--muted); }
+
+.lane { stroke: var(--line); stroke-width: 1.5; stroke-dasharray: 3 5; }
+.node rect { fill: var(--bg); stroke: var(--line); }
+.node text { font-family: var(--font-display); font-weight: 700; font-size: 13px; fill: var(--fg); text-anchor: middle; }
+.node .sub { font-family: var(--font-mono); font-weight: 400; font-size: 9.5px; fill: var(--muted); }
+.band { fill: var(--active-bg); }
+.arrow { stroke-width: 2.2; fill: none; stroke-linecap: round; }
+.lbl { font-family: var(--font-mono); font-size: 10.5px; text-anchor: middle; fill: var(--fg); }
+.num { font-family: var(--font-mono); font-size: 9.5px; fill: var(--muted); text-anchor: end; }
+
+@media (max-width: 760px) {
+  .stage { grid-template-columns: 1fr; }
+  .side { border-left: 0; border-top: 1px solid var(--line); }
+}
+
+.j-wrap{max-width:1040px;margin:0 auto;padding:20px 18px 60px;display:flex;flex-direction:column;gap:22px}
+.j-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px}
+.j-top a{color:var(--teal);text-decoration:none;font-weight:600}
+.lang{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.lang button{all:unset;cursor:pointer;padding:6px 14px;font-size:13px;font-weight:600;color:var(--muted)}
+html[data-lang=en] .lang .en,html[data-lang=hi] .lang .hi{background:var(--teal);color:var(--on-accent)}
+.t-hi{display:none}html[data-lang=hi] .t-hi{display:revert}html[data-lang=hi] .t-en{display:none}
+.zone-past{--z:#c9650a;--zt:rgba(201,101,10,.10)}.zone-present{--z:var(--teal);--zt:rgba(11,138,121,.10)}.zone-future{--z:#7b61e0;--zt:rgba(123,97,224,.10)}
+@media (prefers-color-scheme:dark){.zone-past{--z:#f0a04b;--zt:rgba(240,160,75,.10)}.zone-present{--z:#3cc7b1;--zt:rgba(60,199,177,.10)}.zone-future{--z:#a493f0;--zt:rgba(164,147,240,.10)}}
+:root[data-theme=dark] .zone-past{--z:#f0a04b;--zt:rgba(240,160,75,.10)}:root[data-theme=dark] .zone-present{--z:#3cc7b1;--zt:rgba(60,199,177,.10)}:root[data-theme=dark] .zone-future{--z:#a493f0;--zt:rgba(164,147,240,.10)}
+.ch-head{display:flex;flex-direction:column;gap:8px}.stopbadge{font-family:var(--font-mono);font-size:12px;color:var(--z);border:1px solid var(--z);border-radius:999px;padding:3px 12px;align-self:flex-start;background:var(--zt)}.stopbadge b{font-weight:600}
+.ch-head h1{font-size:clamp(28px,5vw,44px);line-height:1.08;letter-spacing:-.02em;margin:0}.lead{font-size:18px;color:var(--muted);margin:0;max-width:62ch}
+.video{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000;border:1px solid var(--line)}.video.poster img{width:100%;height:100%;object-fit:cover;filter:brightness(.55)}.soonlab{position:absolute;inset:auto 0 0 0;padding:14px 18px;font-weight:600;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.8))}.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.vl{font-size:13px;margin:-8px 0 0}.vl a{color:var(--teal)}
+.mut{color:var(--muted);margin:0 0 10px}.box{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 22px}.box h2,.ph{font-size:22px;margin:0 0 8px;font-family:var(--font-display)}.ph{margin-top:6px}
+.call{border-left:6px solid var(--z);background:var(--zt);border-radius:10px;padding:12px 16px}.call b{font-family:var(--font-mono);font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--z)}.call p{margin:4px 0 0}.call.warn{--z:var(--amber);--zt:rgba(201,101,10,.10)}
+.inchap ol{margin:0;padding-left:22px;columns:2 260px;column-gap:28px}.inchap li{margin:3px 0;break-inside:avoid}.inchap a{color:inherit;text-decoration:none;border-bottom:1px dotted var(--muted)}.inchap a:hover{color:var(--z)}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14.5px}th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.map td:first-child{font-weight:600;width:42%}.map tbody tr:nth-child(odd){background:var(--zt)}.flow code{font-family:var(--font-mono);font-size:13px}.flow td:first-child{font-family:var(--font-mono);color:var(--z)}
+.part{display:grid;grid-template-columns:48px 1fr;gap:14px;align-items:start}.pn{width:44px;height:44px;border-radius:50%;background:var(--z);color:var(--on-accent,#fff);display:grid;place-items:center;font-family:var(--font-display);font-weight:700;font-size:19px}
+.pb{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 20px;min-width:0}.lab{font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:4px}
+.sto{font-size:17px;line-height:1.55;margin:0 0 12px}.real{border-left:6px solid var(--z);background:var(--zt);border-radius:10px;padding:10px 16px}.real h4{margin:0 0 2px;font-size:17px;font-family:var(--font-display)}.real .sub{color:var(--z);font-weight:600;margin:0 0 6px;font-size:14px}.real p{margin:0 0 4px}
+.btn{display:inline-flex;gap:8px;align-items:center;background:var(--teal);color:var(--on-accent);text-decoration:none;font-weight:600;border-radius:999px;padding:10px 20px}.try .btn{margin-top:4px}
+.pn2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.nx{display:block;text-decoration:none;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 18px;font-weight:600}.nx:hover{border-color:var(--z)}.nx small{display:block;font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--z);margin-bottom:4px}.nx.n{text-align:right}
+@media(max-width:600px){.part{grid-template-columns:1fr}.pn{width:36px;height:36px;font-size:16px}.pn2{grid-template-columns:1fr}.nx.n{text-align:left}}
+</style>
+</head>
+<body>
+<div class="j-wrap zone-present">
+  <div class="j-top"><a href="../index.html">&larr; Journey map</a><div class="lang" role="group" aria-label="Language"><button class="en" data-l="en">English</button><button class="hi" data-l="hi">हिन्दी</button></div></div>
+  <header class="ch-head"><div class="stopbadge"><b>Stop 9</b> of 12 &middot; presentG &middot; 5G</div>
+  <h1>Why 5G points a beam at your phone</h1><p class="lead">How a 5G tower finds your phone and keeps a beam on it.</p></header>
+  <div class="video poster"><img src="../assets/thumbs/R1PK9NsdRAI.jpg" alt=""><span class="soonlab">Video premieres soon on YouTube</span></div>
+  <p class="mut vl">The video is scheduled. The full written chapter is below, so you can start reading now.</p>
+  
+  <section class="box inchap"><h2>In this chapter</h2><div class="t-en"><ol><li><a href="#p1">Beam management</a></li><li><a href="#p2">SSB beam sweep</a></li><li><a href="#p3">Best SSB</a></li><li><a href="#p4">Random access on the best beam</a></li><li><a href="#p5">CSI-RS beam refinement (P2)</a></li><li><a href="#p6">Phone receive beam (P3)</a></li><li><a href="#p7">Beam switching</a></li><li><a href="#p8">Beam failure detection</a></li><li><a href="#p9">Beam failure recovery</a></li><li><a href="#p10">Beam management</a></li></ol></div><div class="t-hi"><ol><li><a href="#p1">बीम मैनेजमेंट</a></li><li><a href="#p2">SSB बीम स्वीप</a></li><li><a href="#p3">सबसे अच्छा SSB</a></li><li><a href="#p4">सबसे अच्छे बीम पर रैंडम एक्सेस</a></li><li><a href="#p5">CSI-RS बीम रिफ़ाइनमेंट (P2)</a></li><li><a href="#p6">फोन का रिसीव बीम (P3)</a></li><li><a href="#p7">बीम स्विचिंग</a></li><li><a href="#p8">बीम फ़ेल्योर डिटेक्शन</a></li><li><a href="#p9">बीम फ़ेल्योर रिकवरी</a></li><li><a href="#p10">बीम मैनेजमेंट</a></li></ol></div></section>
+  <section class="box"><h2>The story in one minute</h2><p class="mut">Every thing in the story is a real part of the network. Keep this table handy; it is the whole chapter in a few lines.</p>
+  <div class="t-en"><div class="tw"><table class="map"><thead><tr><th>In the story</th><th>In the network</th></tr></thead><tbody><tr><td>Follow-spot light</td><td>beam</td></tr><tr><td>Sweep across the hall</td><td>SSB beam sweep</td></tr><tr><td>Waving from the best spot</td><td>random access on that beam</td></tr><tr><td>Narrowing the light</td><td>CSI-RS and the beam report</td></tr><tr><td>Light follows her</td><td>beam switching</td></tr><tr><td>Light finds her again</td><td>beam failure recovery</td></tr></tbody></table></div></div>
+  <div class="t-hi"><div class="tw"><table class="map"><thead><tr><th>कहानी में</th><th>नेटवर्क में</th></tr></thead><tbody><tr><td>फॉलो-स्पॉट की रोशनी</td><td>बीम</td></tr><tr><td>हॉल में रोशनी घुमाना</td><td>SSB बीम स्वीप</td></tr><tr><td>सबसे अच्छी जगह से हाथ हिलाना</td><td>उसी बीम पर रैंडम एक्सेस</td></tr><tr><td>रोशनी को पतला करना</td><td>CSI-RS और बीम रिपोर्ट</td></tr><tr><td>रोशनी साथ चलती है</td><td>बीम स्विचिंग</td></tr><tr><td>रोशनी फिर ढूँढ लेती है</td><td>बीम फ़ेल्योर रिकवरी</td></tr></tbody></table></div></div></section>
+  <h2 class="ph">Part by part</h2>
+  <section class="part" id="p1"><div class="pn">1</div><div class="pb"><div class="t-en"><div class="lab">The story</div><p class="sto">Riya is on a dark stage, and an operator holds a follow-spot. A wide, soft light reaches everywhere but is too dim to see anything from far away. A narrow, bright light is strong, but it has to be aimed at her.</p><div class="real"><div class="lab">Real name</div><h4>Beam management</h4><p class="sub">Keeping a narrow beam pointed at the phone</p><p>5G uses narrow beams, especially on high frequencies, because a narrow beam is much stronger at a distance. The price is that the beam has to be pointed at the phone. Managing that is called beam management.</p></div></div><div class="t-hi"><div class="lab">The story</div><p class="sto">रिया एक अँधेरे स्टेज पर है, और एक ऑपरेटर के हाथ में फॉलो-स्पॉट है। चौड़ी, हल्की रोशनी हर जगह पहुँचती है, पर इतनी धुँधली कि दूर से कुछ दिखता नहीं। पतली, तेज़ रोशनी ताक़तवर होती है, पर उसे सही जगह पर डालना पड़ता है।</p><div class="real"><div class="lab">Real name</div><h4>बीम मैनेजमेंट</h4><p class="sub">पतले बीम को फोन की तरफ़ बनाए रखना</p><p>5G में पतले बीम इस्तेमाल होते हैं, ख़ासकर ऊँची फ़्रीक्वेंसी पर, क्योंकि दूर तक पतला बीम कहीं ज़्यादा ताक़तवर होता है। क़ीमत ये है कि बीम को फोन की तरफ़ घुमाए रखना पड़ता है। इसी को बीम मैनेजमेंट कहते हैं।</p></div></div></div></section><section class="part" id="p2"><div class="pn">2</div><div class="pb"><div class="t-en"><div class="lab">The story</div><p class="sto">The operator doesn't know where Riya is yet. So he sweeps the light across the hall, one spot after another, and each spot has a number.</p><div class="real"><div class="lab">Real name</div><h4>SSB beam sweep</h4><p class="sub">The same signal sent in many directions, each with an index</p><p>This is the SSB beam sweep. The gNB sends the synchronization signal block in a different direction each time, and each direction has an index.</p></div></div><div class="t-hi"><div class="lab">The story</div><p class="sto">ऑपरेटर को अभी पता नहीं कि रिया कहाँ है। इसलिए वो रोशनी को पूरे हॉल में घुमाता है, एक जगह के बाद दूसरी जगह, और हर जगह का एक नंबर है।</p><div class="real"><div class="lab">Real name</div><h4>SSB बीम स्वीप</h4><p class="sub">एक ही सिग्नल कई दिशाओं में, हर दिशा का अपना इंडेक्स</p><p>ये SSB बीम स्वीप है। gNB हर बार सिंक्रोनाइज़ेशन सिग्नल ब्लॉक को अलग दिशा में भेजता है, और हर दिशा का एक इंडेक्स होता है।</p></div></div></div></section><section class="part" id="p3"><div class="pn">3</div><div class="pb"><div class="t-en"><div class="lab">The story</div><p class="sto">Riya sees the light was brightest at one spot, the third one. She remembers that number.</p><div class="real"><div class="lab">Real name</div><h4>Best SSB</h4><p class="sub">The phone measures each beam and remembers the strongest</p><p>The phone measures every SSB and picks the strongest one. It is the best beam for that phone.</p></div></div><div class="t-hi"><div class="lab">The story</div><p class="sto">रिया देखती है कि रोशनी एक जगह सबसे तेज़ थी, तीसरी वाली। वो वो नंबर याद रख लेती है।</p><div class="real"><div class="lab">Real name</div><h4>सबसे अच्छा SSB</h4><p class="sub">फोन हर बीम नापता है और सबसे मज़बूत याद रखता है</p><p>फोन हर SSB को नापता है और सबसे मज़बूत वाला चुनता है। उस फोन के लिए वही सबसे अच्छा बीम है।</p></div></div></div></section><section class="part" id="p4"><div class="pn">4</div><div class="pb"><div class="t-en"><div class="lab">The story</div><p class="sto">Now she has to tell the operator, without a microphone. She waves from the spot that matches number three. The operator sees where the wave came from, and now he knows her best spot.</p><div class="real"><div class="lab">Real name</div><h4>Random access on the best beam</h4><p class="sub">The PRACH slot tells the gNB which beam the phone heard best</p><p>This is random access. The phone sends its preamble in the PRACH slot linked to its best SSB, so the gNB learns the best beam without a message that says so.</p></div></div><div class="t-hi"><div class="lab">The story</div><p class="sto">अब उसे ऑपरेटर को बताना है, बिना माइक के। वो तीन नंबर वाली जगह से हाथ हिलाती है। ऑपरेटर देख लेता है कि हाथ किस तरफ़ से हिला, और अब उसे रिया की सबसे अच्छी जगह पता है।</p><div class="real"><div class="lab">Real name</div><h4>सबसे अच्छे बीम पर रैंडम एक्सेस</h4><p class="sub">PRACH स्लॉट बताता है कि फोन को कौन सा बीम सबसे अच्छा सुनाई दिया</p><p>ये रैंडम एक्सेस है। फोन अपना प्रीएम्बल उस PRACH स्लॉट में भेजता है जो उसके सबसे अच्छे SSB से जुड़ा है, इसलिए gNB को बिना किसी मैसेज के सबसे अच्छा बीम पता चल जाता है।</p></div></div></div></section><section class="part" id="p5"><div class="pn">5</div><div class="pb"><div class="t-en"><div class="lab">The story</div><p class="sto">The operator narrows the light and tries a few slightly different angles around her. Riya says which one is best.</p><div class="real"><div class="lab">Real name</div><h4>CSI-RS beam refinement (P2)</h4><p class="sub">Narrower beams, and a report of the best one</p><p>This is beam refinement, called P2. The gNB sends narrower CSI-RS beams, and the phone reports the best one in a beam report with its signal strength.</p></div></div><div class="t-hi"><div class="lab">The story</div><p class="sto">ऑपरेटर रोशनी को पतला करता है और उसके आस-पास थोड़े अलग-अलग कोण आज़माता है। रिया बताती है कि कौन सा सबसे अच्छा है।</p><div class="real"><div class="lab">Real name</div><h4>CSI-RS बीम रिफ़ाइनमेंट (P2)</h4><p class="sub">और पतले बीम, और सबसे अच्छे की रिपोर्ट</p><p>ये बीम रिफ़ाइनमेंट है, जिसे P2 कहते हैं। gNB पतले CSI-RS बीम भेजता है, और फोन सबसे अच्छे वाले को सिग्नल की ताक़त के साथ बीम रिपोर्ट में बताता है।</p></div></div></div></section><section class="part" id="p6"><div class="pn">6</div><div class="pb"><div class="t-en"><div class="lab">The story</div><p class="sto">Riya turns her face a little to catch the light best. The operator holds the same light steady while she does.</p><div class="real"><div class="lab">Real name</div><h4>Phone receive beam (P3)</h4><p class="sub">The phone also aims its own antenna</p><p>This is called P3. The gNB repeats the same beam while the phone tries its own receive beams and keeps the best one.</p></div></div><div class="t-hi"><div class="lab">The story</div><p class="sto">रिया रोशनी को सबसे अच्छी तरह पकड़ने के लिए अपना चेहरा थोड़ा घुमाती है। जब तक वो ऐसा करती है, ऑपरेटर रोशनी को एक जगह स्थिर रखता है।</p><div class="real"><div class="lab">Real name</div><h4>फोन का रिसीव बीम (P3)</h4><p class="sub">फोन भी अपना एंटीना घुमाता है</p><p>इसे P3 कहते हैं। gNB वही बीम दोहराता रहता है, और फोन अपने रिसीव बीम आज़माकर सबसे अच्छा रख लेता है।</p></div></div></div></section><section class="part" id="p7"><div class="pn">7</div><div class="pb"><div class="t-en"><div class="lab">The story</div><p class="sto">Riya walks across the stage, and the operator moves the light with her. He just tells her, I'm moving to the next spot now.</p><div class="real"><div class="lab">Real name</div><h4>Beam switching</h4><p class="sub">A beam indication moves the beam with the phone</p><p>This is beam switching. The network sends a beam indication, in a MAC control element or in a downlink control message, and the phone applies the new beam.</p></div></div><div class="t-hi"><div class="lab">The story</div><p class="sto">रिया स्टेज पर चलती है, और ऑपरेटर रोशनी को उसके साथ घुमाता है। वो बस उसे बता देता है, मैं अब अगली जगह जा रहा हूँ।</p><div class="real"><div class="lab">Real name</div><h4>बीम स्विचिंग</h4><p class="sub">बीम इंडिकेशन से बीम फोन के साथ चलता है</p><p>ये बीम स्विचिंग है। नेटवर्क एक बीम इंडिकेशन भेजता है, एक MAC कंट्रोल एलिमेंट में या डाउनलिंक कंट्रोल मैसेज में, और फोन नया बीम लगा लेता है।</p></div></div></div></section><section class="part" id="p8"><div class="pn">8</div><div class="pb"><div class="t-en"><div class="lab">The story</div><p class="sto">Then a pillar gets between the light and Riya. The light is still there, but she can't see it. She doesn't panic yet. She counts how many times it goes missing.</p><div class="real"><div class="lab">Real name</div><h4>Beam failure detection</h4><p class="sub">The phone counts missed beams before it declares a failure</p><p>This is beam failure detection. The phone counts beam failure instances, and only declares failure when too many happen within a timer.</p></div></div><div class="t-hi"><div class="lab">The story</div><p class="sto">फिर एक खंभा रोशनी और रिया के बीच आ जाता है। रोशनी वहीं है, पर वो उसे देख नहीं पाती। वो अभी घबराती नहीं। वो गिनती है कि रोशनी कितनी बार खोई।</p><div class="real"><div class="lab">Real name</div><h4>बीम फ़ेल्योर डिटेक्शन</h4><p class="sub">फ़ेल्योर घोषित करने से पहले फोन चूके हुए बीम गिनता है</p><p>ये बीम फ़ेल्योर डिटेक्शन है। फोन बीम फ़ेल्योर इंस्टेंस गिनता है, और तभी फ़ेल्योर घोषित करता है जब एक टाइमर के अंदर बहुत ज़्यादा हो जाएँ।</p></div></div></div></section><section class="part" id="p9"><div class="pn">9</div><div class="pb"><div class="t-en"><div class="lab">The story</div><p class="sto">Too many misses. Riya steps out to a clear spot and waves. The operator spots her and the light finds her again.</p><div class="real"><div class="lab">Real name</div><h4>Beam failure recovery</h4><p class="sub">A new beam is found with a preamble tied to it</p><p>This is beam failure recovery. The phone picks a new candidate beam and sends a random access preamble tied to it. The gNB answers on that beam.</p></div></div><div class="t-hi"><div class="lab">The story</div><p class="sto">बहुत बार चूक गई। रिया एक खुली जगह पर जाकर हाथ हिलाती है। ऑपरेटर उसे देख लेता है और रोशनी उसे फिर ढूँढ लेती है।</p><div class="real"><div class="lab">Real name</div><h4>बीम फ़ेल्योर रिकवरी</h4><p class="sub">उससे जुड़े प्रीएम्बल से नया बीम मिल जाता है</p><p>ये बीम फ़ेल्योर रिकवरी है। फोन एक नया उम्मीदवार बीम चुनता है और उससे जुड़ा रैंडम एक्सेस प्रीएम्बल भेजता है। gNB उसी बीम पर जवाब देता है।</p></div></div></div></section><section class="part" id="p10"><div class="pn">10</div><div class="pb"><div class="t-en"><div class="lab">The story</div><p class="sto">The light follows Riya again, narrow and bright. That is why her song reaches the back row so clearly.</p><div class="real"><div class="lab">Real name</div><h4>Beam management</h4><p class="sub">Find, refine, follow, recover</p><p>Narrow beams give the signal strength 5G needs. Beam management keeps them on target: find, refine, follow and recover.</p></div></div><div class="t-hi"><div class="lab">The story</div><p class="sto">रोशनी फिर रिया के साथ चलती है, पतली और तेज़। इसी वजह से उसका गाना पीछे की क़तार तक साफ़ पहुँचता है।</p><div class="real"><div class="lab">Real name</div><h4>बीम मैनेजमेंट</h4><p class="sub">ढूँढना, निखारना, साथ चलना, वापस पाना</p><p>पतले बीम से 5G को वो सिग्नल ताक़त मिलती है जो उसे चाहिए। बीम मैनेजमेंट उन्हें निशाने पर रखता है: ढूँढना, निखारना, साथ चलना और वापस पाना।</p></div></div></div></section>
+  <section class="box"><h2>The real message flow</h2><p class="mut">This is what actually travels between the boxes, in order. Each group is one round of the story.</p><div class="tw"><table class="flow"><thead><tr><th>Round</th><th>From</th><th>To</th><th>Message</th></tr></thead><tbody><tr><td>1</td><td>gNB (tower)</td><td>Phone</td><td><code>SSB burst (one beam per direction)</code></td></tr><tr><td>3</td><td>Phone</td><td>gNB (tower)</td><td><code>PRACH preamble (slot tied to best SSB)</code></td></tr><tr><td>3</td><td>gNB (tower)</td><td>Phone</td><td><code>RA Response</code></td></tr><tr><td>4</td><td>gNB (tower)</td><td>Phone</td><td><code>CSI-RS (narrower beams)</code></td></tr><tr><td>4</td><td>Phone</td><td>gNB (tower)</td><td><code>CSI report: CRI + L1-RSRP</code></td></tr><tr><td>5</td><td>gNB (tower)</td><td>Phone</td><td><code>CSI-RS (same beam repeated)</code></td></tr><tr><td>6</td><td>gNB (tower)</td><td>Phone</td><td><code>MAC CE: beam indication (TCI state)</code></td></tr><tr><td>6</td><td>Phone</td><td>gNB (tower)</td><td><code>HARQ-ACK</code></td></tr><tr><td>8</td><td>Phone</td><td>gNB (tower)</td><td><code>BFR: PRACH tied to a candidate beam</code></td></tr><tr><td>8</td><td>gNB (tower)</td><td>Phone</td><td><code>PDCCH response on that beam</code></td></tr><tr><td>9</td><td>gNB (tower)</td><td>Phone</td><td><code>Data on the narrow beam (PDSCH)</code></td></tr></tbody></table></div></section>
+  
+  <nav class="pn2"><a class="nx p" href="rach.html"><small>Previous stop &middot; 8</small>How does your phone say hello to a 5G tower for the first time?</a><a class="nx n" href="slices.html"><small>Next stop &middot; 10</small>How can one 5G network be a bus lane and an ambulance lane?</a></nav></div>
+<script>
+(function(){var h=document.documentElement,k='tj-lang',s=null;try{s=localStorage.getItem(k)}catch(e){}
+function set(l){h.setAttribute('data-lang',l);h.lang=l==='hi'?'hi':'en';try{localStorage.setItem(k,l)}catch(e){}document.querySelectorAll('[data-vid]').forEach(function(a){var id=a.getAttribute('data-'+l);if(id){var f=a.querySelector('iframe');if(f){f.src='https://www.youtube-nocookie.com/embed/'+id}}});}
+document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){set(b.dataset.l)})});if(s==='hi')set('hi');})();
+</script>
+</body></html>

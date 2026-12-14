@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How does your phone say hello to a 5G tower for the first time? | Telecom Stories</title>
+<meta name="description" content="How a phone gets a tower's attention the first time, with a knock and a reply.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* SignalFlow player. Layout: masthead, then one wide player (diagram left, plain-English caption right). */
+:root {
+  --bg: #f2f4f3;
+  --surface: #ffffff;
+  --fg: #11201e;
+  --muted: #5b6b68;
+  --line: #d3dcd9;
+  --teal: #0b8a79;
+  --amber: #c9650a;
+  --violet: #6a4fc4;
+  --on-accent: #ffffff;
+  --active-bg: rgba(11, 138, 121, .10);
+  --font-display: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d1716; --surface: #142321; --fg: #e5efed; --muted: #92a6a2; --line: #26403c;
+    --teal: #3cc7b1; --amber: #f0a04b; --violet: #a493f0; --on-accent: #06201b; --active-bg: rgba(60, 199, 177, .13);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0d1716; --surface: #142321; --fg: #e5efed; --muted: #92a6a2; --line: #26403c;
+  --teal: #3cc7b1; --amber: #f0a04b; --violet: #a493f0; --on-accent: #06201b; --active-bg: rgba(60, 199, 177, .13);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 15px; line-height: 1.55;
+  padding-block: 28px 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 1080px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; }
+.mast { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 8px 24px; border-bottom: 1px solid var(--line); padding-bottom: 16px; }
+.mast h1 { font-size: clamp(24px, 3.4vw, 32px); line-height: 1.1; letter-spacing: -.01em; }
+.mast p { margin: 4px 0 0; color: var(--muted); }
+.back { font-size: 13px; color: var(--teal); text-decoration: none; padding: 6px 0; }
+.back:hover { text-decoration: underline; }
+.eyebrow { font-family: var(--font-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+
+.player { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.player-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; padding: 16px 18px 0; }
+.player-head h2 { font-size: clamp(20px, 2.6vw, 26px); }
+.stage { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); }
+.diagram { min-width: 0; padding: 8px 6px 0 10px; }
+.diagram svg { display: block; width: 100%; height: auto; }
+.side { min-width: 0; padding: 18px 20px; border-left: 1px solid var(--line); display: flex; flex-direction: column; gap: 12px; }
+.chip { align-self: flex-start; font-family: var(--font-mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; padding: 3px 8px; border-radius: 4px; border: 1px solid currentColor; }
+.side h3 { font-size: 20px; line-height: 1.2; }
+.side p { margin: 0; }
+.msg { font-family: var(--font-mono); font-size: 12.5px; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; overflow-wrap: anywhere; }
+.spec { font-size: 12.5px; color: var(--muted); }
+.spec code { font-family: var(--font-mono); color: var(--fg); }
+.study { font-size: 12.5px; border: 1px dashed var(--amber); color: var(--amber); border-radius: 6px; padding: 6px 10px; }
+
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 12px 18px 16px; border-top: 1px solid var(--line); }
+.btns { display: flex; gap: 6px; }
+button, select {
+  font: inherit; font-size: 13px; color: var(--fg); background: var(--bg); border: 1px solid var(--line);
+  border-radius: 6px; min-height: 36px; padding: 0 12px; cursor: pointer;
+}
+button:hover, select:hover { border-color: var(--teal); }
+button:focus-visible, select:focus-visible, input[type=range]:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+button.main { background: var(--teal); border-color: var(--teal); color: var(--on-accent); min-width: 84px; font-weight: 600; }
+.scrub { flex: 1 1 240px; min-width: 0; display: flex; align-items: center; gap: 10px; }
+input[type=range] { flex: 1; min-width: 0; accent-color: var(--teal); }
+.time { font-family: var(--font-mono); font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tag { font-family: var(--font-mono); font-size: 11px; color: var(--muted); }
+
+.lane { stroke: var(--line); stroke-width: 1.5; stroke-dasharray: 3 5; }
+.node rect { fill: var(--bg); stroke: var(--line); }
+.node text { font-family: var(--font-display); font-weight: 700; font-size: 13px; fill: var(--fg); text-anchor: middle; }
+.node .sub { font-family: var(--font-mono); font-weight: 400; font-size: 9.5px; fill: var(--muted); }
+.band { fill: var(--active-bg); }
+.arrow { stroke-width: 2.2; fill: none; stroke-linecap: round; }
+.lbl { font-family: var(--font-mono); font-size: 10.5px; text-anchor: middle; fill: var(--fg); }
+.num { font-family: var(--font-mono); font-size: 9.5px; fill: var(--muted); text-anchor: end; }
+
+@media (max-width: 760px) {
+  .stage { grid-template-columns: 1fr; }
+  .side { border-left: 0; border-top: 1px solid var(--line); }
+}
+
+.j-wrap{max-width:1040px;margin:0 auto;padding:20px 18px 60px;display:flex;flex-direction:column;gap:22px}
+.j-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px}
+.j-top a{color:var(--teal);text-decoration:none;font-weight:600}
+.lang{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.lang button{all:unset;cursor:pointer;padding:6px 14px;font-size:13px;font-weight:600;color:var(--muted)}
+html[data-lang=en] .lang .en,html[data-lang=hi] .lang .hi{background:var(--teal);color:var(--on-accent)}
+.t-hi{display:none}html[data-lang=hi] .t-hi{display:revert}html[data-lang=hi] .t-en{display:none}
+.zone-past{--z:#c9650a;--zt:rgba(201,101,10,.10)}.zone-present{--z:var(--teal);--zt:rgba(11,138,121,.10)}.zone-future{--z:#7b61e0;--zt:rgba(123,97,224,.10)}
+@media (prefers-color-scheme:dark){.zone-past{--z:#f0a04b;--zt:rgba(240,160,75,.10)}.zone-present{--z:#3cc7b1;--zt:rgba(60,199,177,.10)}.zone-future{--z:#a493f0;--zt:rgba(164,147,240,.10)}}
+:root[data-theme=dark] .zone-past{--z:#f0a04b;--zt:rgba(240,160,75,.10)}:root[data-theme=dark] .zone-present{--z:#3cc7b1;--zt:rgba(60,199,177,.10)}:root[data-theme=dark] .zone-future{--z:#a493f0;--zt:rgba(164,147,240,.10)}
+.ch-head{display:flex;flex-direction:column;gap:8px}.stopbadge{font-family:var(--font-mono);font-size:12px;color:var(--z);border:1px solid var(--z);border-radius:999px;padding:3px 12px;align-self:flex-start;background:var(--zt)}.stopbadge b{font-weight:600}
+.ch-head h1{font-size:clamp(28px,5vw,44px);line-height:1.08;letter-spacing:-.02em;margin:0}.lead{font-size:18px;color:var(--muted);margin:0;max-width:62ch}
+.video{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000;border:1px solid var(--line)}.video.poster img{width:100%;height:100%;object-fit:cover;filter:brightness(.55)}.soonlab{position:absolute;inset:auto 0 0 0;padding:14px 18px;font-weight:600;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.8))}.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.vl{font-size:13px;margin:-8px 0 0}.vl a{color:var(--teal)}
+.mut{color:var(--muted);margin:0 0 10px}.box{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 22px}.box h2,.ph{font-size:22px;margin:0 0 8px;font-family:var(--font-display)}.ph{margin-top:6px}
+.call{border-left:6px solid var(--z);background:var(--zt);border-radius:10px;padding:12px 16px}.call b{font-family:var(--font-mono);font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--z)}.call p{margin:4px 0 0}.call.warn{--z:var(--amber);--zt:rgba(201,101,10,.10)}
+.inchap ol{margin:0;padding-left:22px;columns:2 260px;column-gap:28px}.inchap li{margin:3px 0;break-inside:avoid}.inchap a{color:inherit;text-decoration:none;border-bottom:1px dotted var(--muted)}.inchap a:hover{color:var(--z)}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14.5px}th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.map td:first-child{font-weight:600;width:42%}.map tbody tr:nth-child(odd){background:var(--zt)}.flow code{font-family:var(--font-mono);font-size:13px}.flow td:first-child{font-family:var(--font-mono);color:var(--z)}
+.part{display:grid;grid-template-columns:48px 1fr;gap:14px;align-items:start}.pn{width:44px;height:44px;border-radius:50%;background:var(--z);color:var(--on-accent,#fff);display:grid;place-items:center;font-family:var(--font-display);font-weight:700;font-size:19px}
+.pb{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 20px;min-width:0}.lab{font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:4px}
+.sto{font-size:17px;line-height:1.55;margin:0 0 12px}.real{border-left:6px solid var(--z);background:var(--zt);border-radius:10px;padding:10px 16px}.real h4{margin:0 0 2px;font-size:17px;font-family:var(--font-display)}.real .sub{color:var(--z);font-weight:600;margin:0 0 6px;font-size:14px}.real p{margin:0 0 4px}
+.btn{display:inline-flex;gap:8px;align-items:center;background:var(--teal);color:var(--on-accent);text-decoration:none;font-weight:600;border-radius:999px;padding:10px 20px}.try .btn{margin-top:4px}
+.pn2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.nx{display:block;text-decoration:none;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 18px;font-weight:600}.nx:hover{border-color:var(--z)}.nx small{display:block;font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--z);margin-bottom:4px}.nx.n{text-align:right}
+@media(max-width:600px){.part{grid-template-columns:1fr}.pn{width:36px;height:36px;font-size:16px}.pn2{grid-template-columns:1fr}.nx.n{text-align:left}}
+</style>
+</head>
+<body>
+<div class="j-wrap zone-present">
+  <div class="j-top"><a href="../index.html">&larr; Journey map</a><div class="lang" role="group" aria-label="Language"><button class="en" data-l="en">English</button><button class="hi" data-l="hi">हिन्दी</button></div></div>
+  <header class="ch-head"><div class="stopbadge"><b>Stop 8</b> of 12 &middot; presentG &middot; 5G</div>
+  <h1>How does your phone say hello to a 5G tower for the first time?</h1><p class="lead">How a phone gets a tower's attention the first time, with a knock and a reply.</p></header>
+  <div class="video poster"><img src="../assets/thumbs/Gcl-aE7gjBY.jpg" alt=""><span class="soonlab">Video premieres soon on YouTube</span></div>
+  <p class="mut vl">The video is scheduled. The full written chapter is below, so you can start reading now.</p>
+  
+  <section class="box inchap"><h2>In this chapter</h2><div class="t-en"><ol><li><a href="#p1">Random access</a></li><li><a href="#p2">System information (SIB1)</a></li><li><a href="#p3">Message 1: preamble</a></li><li><a href="#p4">Power ramping</a></li><li><a href="#p5">Message 2: random access response</a></li><li><a href="#p6">Contention</a></li><li><a href="#p7">Message 3: RRC setup request</a></li><li><a href="#p8">Message 4: contention resolution</a></li><li><a href="#p9">Contention-free random access</a></li></ol></div><div class="t-hi"><ol><li><a href="#p1">रैंडम एक्सेस</a></li><li><a href="#p2">सिस्टम इन्फॉर्मेशन (SIB1)</a></li><li><a href="#p3">मैसेज 1: प्रीएम्बल</a></li><li><a href="#p4">पावर रैम्पिंग</a></li><li><a href="#p5">मैसेज 2: रैंडम एक्सेस रिस्पॉन्स</a></li><li><a href="#p6">कंटेंशन</a></li><li><a href="#p7">मैसेज 3: RRC सेटअप रिक्वेस्ट</a></li><li><a href="#p8">मैसेज 4: कंटेंशन रेज़ोल्यूशन</a></li><li><a href="#p9">कंटेंशन-फ्री रैंडम एक्सेस</a></li></ol></div></section>
+  <section class="box"><h2>The story in one minute</h2><p class="mut">Every thing in the story is a real part of the network. Keep this table handy; it is the whole chapter in a few lines.</p>
+  <div class="t-en"><div class="tw"><table class="map"><thead><tr><th>In the story</th><th>In the network</th></tr></thead><tbody><tr><td>Doorman</td><td>gNB (the tower)</td></tr><tr><td>Notice on the wall</td><td>SIB1 (system information)</td></tr><tr><td>Knock pattern</td><td>preamble on the PRACH</td></tr><tr><td>Knocking louder</td><td>power ramping</td></tr><tr><td>Doorman's three answers</td><td>random access response</td></tr><tr><td>Repeating the name</td><td>contention resolution</td></tr><tr><td>Private key card</td><td>contention-free random access</td></tr></tbody></table></div></div>
+  <div class="t-hi"><div class="tw"><table class="map"><thead><tr><th>कहानी में</th><th>नेटवर्क में</th></tr></thead><tbody><tr><td>दरबान</td><td>gNB (टावर)</td></tr><tr><td>दीवार का नोटिस</td><td>SIB1 (सिस्टम इन्फॉर्मेशन)</td></tr><tr><td>दस्तक का तरीका</td><td>PRACH पर प्रीएम्बल</td></tr><tr><td>ज़ोर से दस्तक</td><td>पावर रैम्पिंग</td></tr><tr><td>दरबान के तीन जवाब</td><td>रैंडम एक्सेस रिस्पॉन्स</td></tr><tr><td>नाम दोहराना</td><td>कंटेंशन रेज़ोल्यूशन</td></tr><tr><td>पर्सनल चाबी कार्ड</td><td>कंटेंशन-फ्री रैंडम एक्सेस</td></tr></tbody></table></div></div></section>
+  <h2 class="ph">Part by part</h2>
+  <section class="part" id="p1"><div class="pn">1</div><div class="pb"><div class="t-en"><div class="lab">The story</div><p class="sto">Riya reaches a big apartment building late at night. The doorman has never met her, and he can't talk to her until she gets his attention. There's no bell, and other people are arriving too.</p><div class="real"><div class="lab">Real name</div><h4>Random access</h4><p class="sub">The phone's first call for attention to a cell</p><p>A phone that has no radio link yet can't just send a message. It starts with random access: a short, simple call for attention that the gNB can hear.</p></div></div><div class="t-hi"><div class="lab">The story</div><p class="sto">रिया देर रात एक बड़ी बिल्डिंग पर पहुँचती है। दरबान उसे जानता नहीं, और जब तक रिया उसका ध्यान नहीं खींचती, वो उससे बात नहीं कर सकता। कोई घंटी नहीं है, और दूसरे लोग भी आ रहे हैं।</p><div class="real"><div class="lab">Real name</div><h4>रैंडम एक्सेस</h4><p class="sub">सेल को फोन की पहली पुकार</p><p>जिस फोन का अभी कोई रेडियो लिंक नहीं बना, वो सीधे मैसेज नहीं भेज सकता। वो रैंडम एक्सेस से शुरू करता है: ध्यान खींचने की एक छोटी, सीधी पुकार, जो gNB सुन सके।</p></div></div></div></section><section class="part" id="p2"><div class="pn">2</div><div class="pb"><div class="t-en"><div class="lab">The story</div><p class="sto">A notice on the wall says: knock here, at these times, in one of sixty-four knock patterns. Riya reads it before she does anything.</p><div class="real"><div class="lab">Real name</div><h4>System information (SIB1)</h4><p class="sub">Where and when to knock, and which patterns exist</p><p>The cell broadcasts this in its system information, in SIB1. It says where and when the PRACH slots are, and which preambles are on offer, up to 64.</p></div></div><div class="t-hi"><div class="lab">The story</div><p class="sto">दीवार पर एक नोटिस लगा है: यहाँ दस्तक दीजिए, इन समयों पर, चौंसठ तरीकों में से किसी एक से। रिया कुछ भी करने से पहले उसे पढ़ती है।</p><div class="real"><div class="lab">Real name</div><h4>सिस्टम इन्फॉर्मेशन (SIB1)</h4><p class="sub">कहाँ और कब दस्तक देनी है, और कौन से तरीके हैं</p><p>सेल ये बात अपनी सिस्टम इन्फॉर्मेशन में, यानी SIB1 में बताता है। उसमें लिखा होता है कि PRACH के स्लॉट कहाँ और कब हैं, और कौन से प्रीएम्बल मिलेंगे, ज़्यादा से ज़्यादा 64।</p></div></div></div></section><section class="part" id="p3"><div class="pn">3</div><div class="pb"><div class="t-en"><div class="lab">The story</div><p class="sto">Riya picks one pattern at random, number seventeen, and knocks it in the next time slot.</p><div class="real"><div class="lab">Real name</div><h4>Message 1: preamble</h4><p class="sub">A random pattern sent in a PRACH slot</p><p>This is message one, the random access preamble, sent on the PRACH. The phone picks the preamble at random from the list.</p></div></div><div class="t-hi"><div class="lab">The story</div><p class="sto">रिया एक तरीका अपनी मर्ज़ी से चुनती है, नंबर सत्रह, और अगले टाइम स्लॉट में वही दस्तक देती है।</p><div class="real"><div class="lab">Real name</div><h4>मैसेज 1: प्रीएम्बल</h4><p class="sub">PRACH स्लॉट में भेजा गया एक चुना हुआ तरीका</p><p>ये है मैसेज 1, रैंडम एक्सेस प्रीएम्बल, जो PRACH पर भेजा जाता है। फोन लिस्ट में से प्रीएम्बल अपनी मर्ज़ी से चुनता है।</p></div></div></div></section><section class="part" id="p4"><div class="pn">4</div><div class="pb"><div class="t-en"><div class="lab">The story</div><p class="sto">Nobody answers. Riya waits a moment, then knocks again, a little louder.</p><div class="real"><div class="lab">Real name</div><h4>Power ramping</h4><p class="sub">Retry with a little more power each time</p><p>If there's no reply, the phone sends the preamble again with more power. This is called power ramping, and the number of tries is limited.</p></div></div><div class="t-hi"><div class="lab">The story</div><p class="sto">कोई जवाब नहीं आता। रिया थोड़ा रुकती है, फिर थोड़ा ज़ोर से दोबारा दस्तक देती है।</p><div class="real"><div class="lab">Real name</div><h4>पावर रैम्पिंग</h4><p class="sub">हर बार थोड़ी ज़्यादा पावर से दोबारा कोशिश</p><p>जवाब न मिले, तो फोन वही प्रीएम्बल थोड़ी ज़्यादा पावर से फिर भेजता है। इसे पावर रैम्पिंग कहते हैं, और कोशिशों की गिनती तय होती है।</p></div></div></div></section><section class="part" id="p5"><div class="pn">5</div><div class="pb"><div class="t-en"><div class="lab">The story</div><p class="sto">The doorman hears pattern seventeen and answers with three things. Come to the desk. Here's your visitor number for tonight. And speak a little earlier than you think, because your voice takes time to reach me.</p><div class="real"><div class="lab">Real name</div><h4>Message 2: random access response</h4><p class="sub">Temporary ID, timing advance, and a slot to speak in</p><p>This is message two, the random access response. It carries a temporary C-RNTI, the timing advance, and an uplink grant that says when and where to send the next message.</p></div></div><div class="t-hi"><div class="lab">The story</div><p class="sto">दरबान को सत्रह नंबर की दस्तक सुनाई देती है, और वो तीन बातों के साथ जवाब देता है। डेस्क पर आइए। ये रहा आज रात का आपका विज़िटर नंबर। और अपनी आवाज़ थोड़ा पहले बोलिए, क्योंकि आपकी आवाज़ मुझ तक पहुँचने में वक़्त लेती है।</p><div class="real"><div class="lab">Real name</div><h4>मैसेज 2: रैंडम एक्सेस रिस्पॉन्स</h4><p class="sub">अस्थायी ID, टाइमिंग एडवांस, और बोलने का स्लॉट</p><p>ये है मैसेज 2, रैंडम एक्सेस रिस्पॉन्स। इसमें होता है एक अस्थायी C-RNTI, टाइमिंग एडवांस, और एक अपलिंक ग्रांट, जो बताता है कि अगला मैसेज कब और कहाँ भेजना है।</p></div></div></div></section><section class="part" id="p6"><div class="pn">6</div><div class="pb"><div class="t-en"><div class="lab">The story</div><p class="sto">But a man called Sam knocked the very same pattern at the very same moment. Both of them think the answer is for them, and both walk up to the desk.</p><div class="real"><div class="lab">Real name</div><h4>Contention</h4><p class="sub">Two phones, the same preamble, the same slot</p><p>This is a collision. Two phones picked the same preamble in the same slot, so both use the same uplink grant. This kind of random access is called contention-based.</p></div></div><div class="t-hi"><div class="lab">The story</div><p class="sto">लेकिन सैम नाम के एक आदमी ने ठीक उसी पल वही दस्तक दी थी। दोनों को लगता है कि जवाब उन्हीं के लिए है, और दोनों डेस्क तक पहुँच जाते हैं।</p><div class="real"><div class="lab">Real name</div><h4>कंटेंशन</h4><p class="sub">दो फोन, एक ही प्रीएम्बल, एक ही स्लॉट</p><p>ये है कॉलिज़न। दो फोन ने एक ही स्लॉट में एक ही प्रीएम्बल चुन लिया, इसलिए दोनों एक ही अपलिंक ग्रांट इस्तेमाल करते हैं। इस तरह के रैंडम एक्सेस को कंटेंशन-बेस्ड कहते हैं।</p></div></div></div></section><section class="part" id="p7"><div class="pn">7</div><div class="pb"><div class="t-en"><div class="lab">The story</div><p class="sto">At the desk, each of them says who they are. Riya gives her name and her flat number. Sam speaks at the same moment. The doorman manages to hear only Riya.</p><div class="real"><div class="lab">Real name</div><h4>Message 3: RRC setup request</h4><p class="sub">The phone says who it is, on the granted resource</p><p>This is message three. The phone sends its identity, for example an RRC setup request, on the granted resource. The gNB may be able to decode only one of the two.</p></div></div><div class="t-hi"><div class="lab">The story</div><p class="sto">डेस्क पर दोनों अपना परिचय देते हैं। रिया अपना नाम और फ़्लैट नंबर बताती है। सैम उसी पल बोलता है। दरबान को सिर्फ़ रिया की बात साफ़ सुनाई देती है।</p><div class="real"><div class="lab">Real name</div><h4>मैसेज 3: RRC सेटअप रिक्वेस्ट</h4><p class="sub">फोन बताता है कि वो कौन है, मिले हुए रिसोर्स पर</p><p>ये है मैसेज 3। फोन अपनी पहचान भेजता है, जैसे RRC सेटअप रिक्वेस्ट, मिले हुए रिसोर्स पर। gNB शायद दोनों में से सिर्फ़ एक को डिकोड कर पाए।</p></div></div></div></section><section class="part" id="p8"><div class="pn">8</div><div class="pb"><div class="t-en"><div class="lab">The story</div><p class="sto">The doorman repeats the name he heard. &quot;Riya, you're in.&quot; Riya recognises her own name and walks in. Sam hears someone else's name, steps back, and knocks again later.</p><div class="real"><div class="lab">Real name</div><h4>Message 4: contention resolution</h4><p class="sub">The tower repeats the ID, so only one phone stays</p><p>This is message four, contention resolution. The gNB echoes the identity it received. The phone that recognises its own identity carries on. The other one starts over.</p></div></div><div class="t-hi"><div class="lab">The story</div><p class="sto">दरबान जो नाम सुना था, उसे दोहराता है। &quot;रिया, आप अंदर आइए।&quot; रिया को अपना नाम पहचान में आता है और वो अंदर चली जाती है। सैम किसी और का नाम सुनता है, पीछे हट जाता है, और बाद में फिर दस्तक देगा।</p><div class="real"><div class="lab">Real name</div><h4>मैसेज 4: कंटेंशन रेज़ोल्यूशन</h4><p class="sub">टावर ID दोहराता है, इसलिए सिर्फ़ एक फोन रुकता है</p><p>ये है मैसेज 4, कंटेंशन रेज़ोल्यूशन। gNB वही पहचान लौटा देता है जो उसे मिली थी। जिस फोन को अपनी पहचान दिखे, वो आगे बढ़ता है। दूसरा फिर से शुरू करता है।</p></div></div></div></section><section class="part" id="p9"><div class="pn">9</div><div class="pb"><div class="t-en"><div class="lab">The story</div><p class="sto">Sometimes the doorman already knows Riya is coming, because she's moving over from the next building. Then he hands her a private key card in advance, and she skips the crowd. No knocking contest, no collision.</p><div class="real"><div class="lab">Real name</div><h4>Contention-free random access</h4><p class="sub">A dedicated preamble, so no collision</p><p>This is contention-free random access. During a handover the network gives the phone its own dedicated preamble, so nobody else can pick the same one.</p></div></div><div class="t-hi"><div class="lab">The story</div><p class="sto">कभी-कभी दरबान को पहले से पता होता है कि रिया आ रही है, क्योंकि वो बगल की बिल्डिंग से यहाँ आ रही है। तब वो उसे पहले ही एक पर्सनल चाबी कार्ड दे देता है, और रिया भीड़ से बच जाती है। न दस्तक की होड़, न टक्कर।</p><div class="real"><div class="lab">Real name</div><h4>कंटेंशन-फ्री रैंडम एक्सेस</h4><p class="sub">डेडिकेटेड प्रीएम्बल, इसलिए कोई टक्कर नहीं</p><p>ये है कंटेंशन-फ्री रैंडम एक्सेस। हैंडओवर के दौरान नेटवर्क फोन को उसका अपना डेडिकेटेड प्रीएम्बल दे देता है, इसलिए कोई और वही नहीं चुन सकता।</p></div></div></div></section>
+  
+  
+  <nav class="pn2"><a class="nx p" href="5g.html"><small>Previous stop &middot; 7</small>What your 5G phone does when you land in a new country</a><a class="nx n" href="beams.html"><small>Next stop &middot; 9</small>Why 5G points a beam at your phone</a></nav></div>
+<script>
+(function(){var h=document.documentElement,k='tj-lang',s=null;try{s=localStorage.getItem(k)}catch(e){}
+function set(l){h.setAttribute('data-lang',l);h.lang=l==='hi'?'hi':'en';try{localStorage.setItem(k,l)}catch(e){}document.querySelectorAll('[data-vid]').forEach(function(a){var id=a.getAttribute('data-'+l);if(id){var f=a.querySelector('iframe');if(f){f.src='https://www.youtube-nocookie.com/embed/'+id}}});}
+document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){set(b.dataset.l)})});if(s==='hi')set('hi');})();
+</script>
+</body></html>

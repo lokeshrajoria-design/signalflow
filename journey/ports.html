@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Your phone says 4 antenna ports. Does the tower have 4 antennas? | Telecom Stories</title>
+<meta name="description" content="Why antenna ports and physical antennas are not the same thing.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* SignalFlow player. Layout: masthead, then one wide player (diagram left, plain-English caption right). */
+:root {
+  --bg: #f2f4f3;
+  --surface: #ffffff;
+  --fg: #11201e;
+  --muted: #5b6b68;
+  --line: #d3dcd9;
+  --teal: #0b8a79;
+  --amber: #c9650a;
+  --violet: #6a4fc4;
+  --on-accent: #ffffff;
+  --active-bg: rgba(11, 138, 121, .10);
+  --font-display: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d1716; --surface: #142321; --fg: #e5efed; --muted: #92a6a2; --line: #26403c;
+    --teal: #3cc7b1; --amber: #f0a04b; --violet: #a493f0; --on-accent: #06201b; --active-bg: rgba(60, 199, 177, .13);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0d1716; --surface: #142321; --fg: #e5efed; --muted: #92a6a2; --line: #26403c;
+  --teal: #3cc7b1; --amber: #f0a04b; --violet: #a493f0; --on-accent: #06201b; --active-bg: rgba(60, 199, 177, .13);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 15px; line-height: 1.55;
+  padding-block: 28px 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 1080px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; }
+.mast { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 8px 24px; border-bottom: 1px solid var(--line); padding-bottom: 16px; }
+.mast h1 { font-size: clamp(24px, 3.4vw, 32px); line-height: 1.1; letter-spacing: -.01em; }
+.mast p { margin: 4px 0 0; color: var(--muted); }
+.back { font-size: 13px; color: var(--teal); text-decoration: none; padding: 6px 0; }
+.back:hover { text-decoration: underline; }
+.eyebrow { font-family: var(--font-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+
+.player { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.player-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; padding: 16px 18px 0; }
+.player-head h2 { font-size: clamp(20px, 2.6vw, 26px); }
+.stage { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); }
+.diagram { min-width: 0; padding: 8px 6px 0 10px; }
+.diagram svg { display: block; width: 100%; height: auto; }
+.side { min-width: 0; padding: 18px 20px; border-left: 1px solid var(--line); display: flex; flex-direction: column; gap: 12px; }
+.chip { align-self: flex-start; font-family: var(--font-mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; padding: 3px 8px; border-radius: 4px; border: 1px solid currentColor; }
+.side h3 { font-size: 20px; line-height: 1.2; }
+.side p { margin: 0; }
+.msg { font-family: var(--font-mono); font-size: 12.5px; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; overflow-wrap: anywhere; }
+.spec { font-size: 12.5px; color: var(--muted); }
+.spec code { font-family: var(--font-mono); color: var(--fg); }
+.study { font-size: 12.5px; border: 1px dashed var(--amber); color: var(--amber); border-radius: 6px; padding: 6px 10px; }
+
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 12px 18px 16px; border-top: 1px solid var(--line); }
+.btns { display: flex; gap: 6px; }
+button, select {
+  font: inherit; font-size: 13px; color: var(--fg); background: var(--bg); border: 1px solid var(--line);
+  border-radius: 6px; min-height: 36px; padding: 0 12px; cursor: pointer;
+}
+button:hover, select:hover { border-color: var(--teal); }
+button:focus-visible, select:focus-visible, input[type=range]:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+button.main { background: var(--teal); border-color: var(--teal); color: var(--on-accent); min-width: 84px; font-weight: 600; }
+.scrub { flex: 1 1 240px; min-width: 0; display: flex; align-items: center; gap: 10px; }
+input[type=range] { flex: 1; min-width: 0; accent-color: var(--teal); }
+.time { font-family: var(--font-mono); font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tag { font-family: var(--font-mono); font-size: 11px; color: var(--muted); }
+
+.lane { stroke: var(--line); stroke-width: 1.5; stroke-dasharray: 3 5; }
+.node rect { fill: var(--bg); stroke: var(--line); }
+.node text { font-family: var(--font-display); font-weight: 700; font-size: 13px; fill: var(--fg); text-anchor: middle; }
+.node .sub { font-family: var(--font-mono); font-weight: 400; font-size: 9.5px; fill: var(--muted); }
+.band { fill: var(--active-bg); }
+.arrow { stroke-width: 2.2; fill: none; stroke-linecap: round; }
+.lbl { font-family: var(--font-mono); font-size: 10.5px; text-anchor: middle; fill: var(--fg); }
+.num { font-family: var(--font-mono); font-size: 9.5px; fill: var(--muted); text-anchor: end; }
+
+@media (max-width: 760px) {
+  .stage { grid-template-columns: 1fr; }
+  .side { border-left: 0; border-top: 1px solid var(--line); }
+}
+
+.j-wrap{max-width:1040px;margin:0 auto;padding:20px 18px 60px;display:flex;flex-direction:column;gap:22px}
+.j-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px}
+.j-top a{color:var(--teal);text-decoration:none;font-weight:600}
+.lang{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.lang button{all:unset;cursor:pointer;padding:6px 14px;font-size:13px;font-weight:600;color:var(--muted)}
+html[data-lang=en] .lang .en,html[data-lang=hi] .lang .hi{background:var(--teal);color:var(--on-accent)}
+.t-hi{display:none}html[data-lang=hi] .t-hi{display:revert}html[data-lang=hi] .t-en{display:none}
+.zone-past{--z:#c9650a;--zt:rgba(201,101,10,.10)}.zone-present{--z:var(--teal);--zt:rgba(11,138,121,.10)}.zone-future{--z:#7b61e0;--zt:rgba(123,97,224,.10)}
+@media (prefers-color-scheme:dark){.zone-past{--z:#f0a04b;--zt:rgba(240,160,75,.10)}.zone-present{--z:#3cc7b1;--zt:rgba(60,199,177,.10)}.zone-future{--z:#a493f0;--zt:rgba(164,147,240,.10)}}
+:root[data-theme=dark] .zone-past{--z:#f0a04b;--zt:rgba(240,160,75,.10)}:root[data-theme=dark] .zone-present{--z:#3cc7b1;--zt:rgba(60,199,177,.10)}:root[data-theme=dark] .zone-future{--z:#a493f0;--zt:rgba(164,147,240,.10)}
+.ch-head{display:flex;flex-direction:column;gap:8px}.stopbadge{font-family:var(--font-mono);font-size:12px;color:var(--z);border:1px solid var(--z);border-radius:999px;padding:3px 12px;align-self:flex-start;background:var(--zt)}.stopbadge b{font-weight:600}
+.ch-head h1{font-size:clamp(28px,5vw,44px);line-height:1.08;letter-spacing:-.02em;margin:0}.lead{font-size:18px;color:var(--muted);margin:0;max-width:62ch}
+.video{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000;border:1px solid var(--line)}.video.poster img{width:100%;height:100%;object-fit:cover;filter:brightness(.55)}.soonlab{position:absolute;inset:auto 0 0 0;padding:14px 18px;font-weight:600;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.8))}.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.vl{font-size:13px;margin:-8px 0 0}.vl a{color:var(--teal)}
+.mut{color:var(--muted);margin:0 0 10px}.box{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 22px}.box h2,.ph{font-size:22px;margin:0 0 8px;font-family:var(--font-display)}.ph{margin-top:6px}
+.call{border-left:6px solid var(--z);background:var(--zt);border-radius:10px;padding:12px 16px}.call b{font-family:var(--font-mono);font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--z)}.call p{margin:4px 0 0}.call.warn{--z:var(--amber);--zt:rgba(201,101,10,.10)}
+.inchap ol{margin:0;padding-left:22px;columns:2 260px;column-gap:28px}.inchap li{margin:3px 0;break-inside:avoid}.inchap a{color:inherit;text-decoration:none;border-bottom:1px dotted var(--muted)}.inchap a:hover{color:var(--z)}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14.5px}th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.map td:first-child{font-weight:600;width:42%}.map tbody tr:nth-child(odd){background:var(--zt)}.flow code{font-family:var(--font-mono);font-size:13px}.flow td:first-child{font-family:var(--font-mono);color:var(--z)}
+.part{display:grid;grid-template-columns:48px 1fr;gap:14px;align-items:start}.pn{width:44px;height:44px;border-radius:50%;background:var(--z);color:var(--on-accent,#fff);display:grid;place-items:center;font-family:var(--font-display);font-weight:700;font-size:19px}
+.pb{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 20px;min-width:0}.lab{font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:4px}
+.sto{font-size:17px;line-height:1.55;margin:0 0 12px}.real{border-left:6px solid var(--z);background:var(--zt);border-radius:10px;padding:10px 16px}.real h4{margin:0 0 2px;font-size:17px;font-family:var(--font-display)}.real .sub{color:var(--z);font-weight:600;margin:0 0 6px;font-size:14px}.real p{margin:0 0 4px}
+.btn{display:inline-flex;gap:8px;align-items:center;background:var(--teal);color:var(--on-accent);text-decoration:none;font-weight:600;border-radius:999px;padding:10px 20px}.try .btn{margin-top:4px}
+.pn2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.nx{display:block;text-decoration:none;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 18px;font-weight:600}.nx:hover{border-color:var(--z)}.nx small{display:block;font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--z);margin-bottom:4px}.nx.n{text-align:right}
+@media(max-width:600px){.part{grid-template-columns:1fr}.pn{width:36px;height:36px;font-size:16px}.pn2{grid-template-columns:1fr}.nx.n{text-align:left}}
+</style>
+</head>
+<body>
+<div class="j-wrap zone-past">
+  <div class="j-top"><a href="../index.html">&larr; Journey map</a><div class="lang" role="group" aria-label="Language"><button class="en" data-l="en">English</button><button class="hi" data-l="hi">हिन्दी</button></div></div>
+  <header class="ch-head"><div class="stopbadge"><b>Stop 4</b> of 12 &middot; pastG &middot; 4G</div>
+  <h1>Your phone says 4 antenna ports. Does the tower have 4 antennas?</h1><p class="lead">Why antenna ports and physical antennas are not the same thing.</p></header>
+  <div class="video poster"><img src="../assets/thumbs/PFDGlnOnZl4.jpg" alt=""><span class="soonlab">Video premieres soon on YouTube</span></div>
+  <p class="mut vl">The video is scheduled. The full written chapter is below, so you can start reading now.</p>
+  
+  <section class="box inchap"><h2>In this chapter</h2><div class="t-en"><ol><li><a href="#p1">Antenna port is not an antenna</a></li><li><a href="#p2">Antenna port</a></li><li><a href="#p3">Reference signal</a></li><li><a href="#p4">Antenna mapping</a></li><li><a href="#p5">One port, many antennas</a></li><li><a href="#p6">Layers and precoding</a></li><li><a href="#p7">CSI feedback</a></li><li><a href="#p8">Three different counts</a></li><li><a href="#p9">Port numbers</a></li></ol></div><div class="t-hi"><ol><li><a href="#p1">एंटीना पोर्ट एंटीना नहीं है</a></li><li><a href="#p2">एंटीना पोर्ट</a></li><li><a href="#p3">रेफ़रेंस सिग्नल</a></li><li><a href="#p4">एंटीना मैपिंग</a></li><li><a href="#p5">एक पोर्ट, कई एंटीना</a></li><li><a href="#p6">लेयर और प्रीकोडिंग</a></li><li><a href="#p7">CSI फ़ीडबैक</a></li><li><a href="#p8">तीन अलग गिनतियाँ</a></li><li><a href="#p9">पोर्ट नंबर</a></li></ol></div></section>
+  <section class="box"><h2>The story in one minute</h2><p class="mut">Every thing in the story is a real part of the network. Keep this table handy; it is the whole chapter in a few lines.</p>
+  <div class="t-en"><div class="tw"><table class="map"><thead><tr><th>In the story</th><th>In the network</th></tr></thead><tbody><tr><td>Songs</td><td>layers (data streams)</td></tr><tr><td>Choir parts</td><td>antenna ports</td></tr><tr><td>Quiet signature note</td><td>reference signal</td></tr><tr><td>Sound desk</td><td>precoding and antenna mapping</td></tr><tr><td>Speakers on the wall</td><td>physical antennas</td></tr><tr><td>Riya's whisper</td><td>CSI feedback (RI, PMI, CQI)</td></tr></tbody></table></div></div>
+  <div class="t-hi"><div class="tw"><table class="map"><thead><tr><th>कहानी में</th><th>नेटवर्क में</th></tr></thead><tbody><tr><td>गाने</td><td>लेयर (डेटा स्ट्रीम)</td></tr><tr><td>कोरस के हिस्से</td><td>एंटीना पोर्ट</td></tr><tr><td>धीमा सिग्नेचर सुर</td><td>रेफ़रेंस सिग्नल</td></tr><tr><td>साउंड डेस्क</td><td>प्रीकोडिंग और एंटीना मैपिंग</td></tr><tr><td>दीवार के स्पीकर</td><td>असली एंटीना</td></tr><tr><td>रिया की फुसफुसाहट</td><td>CSI फ़ीडबैक (RI, PMI, CQI)</td></tr></tbody></table></div></div></section>
+  <h2 class="ph">Part by part</h2>
+  <section class="part" id="p1"><div class="pn">1</div><div class="pb"><div class="t-en"><div class="lab">The story</div><p class="sto">Riya reads her phone's technical screen. It says four antenna ports. Then she looks at the tower. Its flat panel has dozens of small antennas. So how many does it have, four or thirty-two?</p><div class="real"><div class="lab">Real name</div><h4>Antenna port is not an antenna</h4><p class="sub">A logical channel, not a piece of metal</p><p>Both are true. An antenna port is not a physical antenna. A port is a logical channel, and the number of ports and the number of antennas can be different.</p></div></div><div class="t-hi"><div class="lab">The story</div><p class="sto">रिया अपने फोन की टेक्निकल स्क्रीन पढ़ती है। उसमें लिखा है चार एंटीना पोर्ट। फिर वो टावर को देखती है। उसके फ़्लैट पैनल पर दर्जनों छोटे एंटीना हैं। तो असल में कितने हैं, चार या बत्तीस?</p><div class="real"><div class="lab">Real name</div><h4>एंटीना पोर्ट एंटीना नहीं है</h4><p class="sub">एक लॉजिकल चैनल, धातु का कोई टुकड़ा नहीं</p><p>दोनों बातें सही हैं। एंटीना पोर्ट कोई असली एंटीना नहीं होता। पोर्ट एक लॉजिकल चैनल है, और पोर्ट की गिनती और एंटीना की गिनती अलग-अलग हो सकती हैं।</p></div></div></div></section><section class="part" id="p2"><div class="pn">2</div><div class="pb"><div class="t-en"><div class="lab">The story</div><p class="sto">Think of a choir with four parts, one, two, three and four. Riya, in the audience, doesn't see who is standing where. She only hears the four parts, and she can tell them apart.</p><div class="real"><div class="lab">Real name</div><h4>Antenna port</h4><p class="sub">A channel the phone can tell apart from the others</p><p>An antenna port is something the phone can tell apart from the others. If the phone can measure it separately, it counts as one port.</p></div></div><div class="t-hi"><div class="lab">The story</div><p class="sto">एक कोरस सोचिए जिसमें चार हिस्से हैं, एक, दो, तीन और चार। दर्शकों में बैठी रिया को ये नहीं दिखता कि कौन कहाँ खड़ा है। वो सिर्फ़ चारों हिस्से सुनती है, और उन्हें अलग-अलग पहचान लेती है।</p><div class="real"><div class="lab">Real name</div><h4>एंटीना पोर्ट</h4><p class="sub">ऐसा चैनल जिसे फोन बाकी से अलग पहचान सके</p><p>एंटीना पोर्ट वो चीज़ है जिसे फोन बाकी से अलग पहचान सके। अगर फोन उसे अलग से नाप सकता है, तो वो एक पोर्ट गिना जाता है।</p></div></div></div></section><section class="part" id="p3"><div class="pn">3</div><div class="pb"><div class="t-en"><div class="lab">The story</div><p class="sto">How does Riya tell the parts apart? Each part hums its own quiet signature note, one that only that part uses. She listens for the notes and learns what each part sounds like by the time it reaches her.</p><div class="real"><div class="lab">Real name</div><h4>Reference signal</h4><p class="sub">A known signal per port, so the phone can measure it</p><p>The signature note is a reference signal. In LTE the cell reference signal is sent for each port. In 5G NR the phone uses the CSI reference signal and the demodulation reference signal.</p></div></div><div class="t-hi"><div class="lab">The story</div><p class="sto">रिया हिस्सों को अलग कैसे पहचानती है? हर हिस्सा पहले अपना एक धीमा सिग्नेचर सुर गुनगुनाता है, जो सिर्फ़ उसी हिस्से का होता है। वो उन सुरों को सुनती है, और समझ लेती है कि उस तक पहुँचते-पहुँचते हर हिस्सा कैसा सुनाई देता है।</p><div class="real"><div class="lab">Real name</div><h4>रेफ़रेंस सिग्नल</h4><p class="sub">हर पोर्ट का एक जाना-पहचाना सिग्नल, ताकि फोन नाप सके</p><p>सिग्नेचर सुर है रेफ़रेंस सिग्नल। LTE में हर पोर्ट के लिए सेल रेफ़रेंस सिग्नल भेजा जाता है। 5G NR में फोन CSI रेफ़रेंस सिग्नल और डिमॉड्यूलेशन रेफ़रेंस सिग्नल इस्तेमाल करता है।</p></div></div></div></section><section class="part" id="p4"><div class="pn">4</div><div class="pb"><div class="t-en"><div class="lab">The story</div><p class="sto">Behind the choir sits a sound desk. It takes each part and spreads it over many speakers on the wall, with its own mix of volume and timing for every speaker.</p><div class="real"><div class="lab">Real name</div><h4>Antenna mapping</h4><p class="sub">One port spread over many antennas, with weights</p><p>The tower maps each port onto many physical antennas, with its own weights. This is antenna mapping, sometimes called virtualization. How it is done is up to the manufacturer.</p></div></div><div class="t-hi"><div class="lab">The story</div><p class="sto">कोरस के पीछे एक साउंड डेस्क रखा है। वो हर हिस्से को लेकर दीवार के कई स्पीकरों पर फैला देता है, और हर स्पीकर के लिए आवाज़ और टाइमिंग का अपना अलग मिक्स रखता है।</p><div class="real"><div class="lab">Real name</div><h4>एंटीना मैपिंग</h4><p class="sub">एक पोर्ट कई एंटीना पर, वेट के साथ</p><p>टावर हर पोर्ट को कई असली एंटीना पर फैलाता है, अपने वेट के साथ। इसे एंटीना मैपिंग कहते हैं, कभी-कभी वर्चुअलाइज़ेशन भी। ये कैसे होगा, ये निर्माता कंपनी तय करती है।</p></div></div></div></section><section class="part" id="p5"><div class="pn">5</div><div class="pb"><div class="t-en"><div class="lab">The story</div><p class="sto">From Riya's seat, part one sounds like one clean voice. She can't tell which speakers it came from, and she doesn't need to. Eight speakers or one, it's still one part.</p><div class="real"><div class="lab">Real name</div><h4>One port, many antennas</h4><p class="sub">The phone sees the port, not the metal behind it</p><p>That's why one port can sit on many antennas. The phone only sees the port, through its reference signal, and never counts the real antennas behind it.</p></div></div><div class="t-hi"><div class="lab">The story</div><p class="sto">रिया की सीट से पहला हिस्सा एक साफ़ आवाज़ जैसा सुनाई देता है। उसे पता नहीं चलता कि वो किन स्पीकरों से आई, और उसे जानने की ज़रूरत भी नहीं। आठ स्पीकर हों या एक, वो फिर भी एक ही हिस्सा है।</p><div class="real"><div class="lab">Real name</div><h4>एक पोर्ट, कई एंटीना</h4><p class="sub">फोन को पोर्ट दिखता है, उसके पीछे की धातु नहीं</p><p>इसीलिए एक पोर्ट कई एंटीना पर बैठ सकता है। फोन सिर्फ़ पोर्ट देखता है, उसके रेफ़रेंस सिग्नल के ज़रिए, और पीछे के असली एंटीना कभी नहीं गिनता।</p></div></div></div></section><section class="part" id="p6"><div class="pn">6</div><div class="pb"><div class="t-en"><div class="lab">The story</div><p class="sto">Now the choir sings two different songs at once, song A and song B, so Riya gets more music in the same time. The desk decides how the two songs are shared out over the four parts.</p><div class="real"><div class="lab">Real name</div><h4>Layers and precoding</h4><p class="sub">Parallel streams, mapped onto the ports</p><p>The songs are layers, the parallel data streams of spatial multiplexing. Precoding maps the layers onto the ports. The number of layers can't be higher than the number of ports.</p></div></div><div class="t-hi"><div class="lab">The story</div><p class="sto">अब कोरस एक साथ दो अलग गाने गाता है, गाना A और गाना B, ताकि रिया को उतने ही वक़्त में ज़्यादा संगीत मिले। डेस्क तय करता है कि दोनों गाने चार हिस्सों में कैसे बाँटे जाएँ।</p><div class="real"><div class="lab">Real name</div><h4>लेयर और प्रीकोडिंग</h4><p class="sub">पैरेलल स्ट्रीम, जो पोर्ट पर मैप होती हैं</p><p>गाने हैं लेयर, यानी स्पेशियल मल्टीप्लेक्सिंग की पैरेलल डेटा स्ट्रीम। प्रीकोडिंग लेयर को पोर्ट पर मैप करती है। लेयर की गिनती पोर्ट की गिनती से ज़्यादा नहीं हो सकती।</p></div></div></div></section><section class="part" id="p7"><div class="pn">7</div><div class="pb"><div class="t-en"><div class="lab">The story</div><p class="sto">After the first song, Riya whispers back what she heard. How many songs she could follow, and which mix sounded best. The desk uses the whisper for the next song.</p><div class="real"><div class="lab">Real name</div><h4>CSI feedback</h4><p class="sub">RI, PMI and CQI: the phone's advice to the tower</p><p>This is CSI feedback. The phone reports a rank indicator, a precoding matrix indicator and a channel quality indicator. The tower uses them to choose layers, precoding and modulation.</p></div></div><div class="t-hi"><div class="lab">The story</div><p class="sto">पहले गाने के बाद रिया फुसफुसाकर बताती है कि उसने क्या सुना। कितने गाने वो एक साथ समझ पाई, और कौन सा मिक्स सबसे अच्छा लगा। डेस्क उसी फुसफुसाहट से अगला गाना सेट करता है।</p><div class="real"><div class="lab">Real name</div><h4>CSI फ़ीडबैक</h4><p class="sub">RI, PMI और CQI: फोन की सलाह टावर को</p><p>ये है CSI फ़ीडबैक। फोन रैंक इंडिकेटर, प्रीकोडिंग मैट्रिक्स इंडिकेटर और चैनल क्वालिटी इंडिकेटर बताता है। टावर इनसे लेयर, प्रीकोडिंग और मॉड्यूलेशन चुनता है।</p></div></div></div></section><section class="part" id="p8"><div class="pn">8</div><div class="pb"><div class="t-en"><div class="lab">The story</div><p class="sto">So there are three different counts. The songs, the parts, and the speakers. For example two songs, four parts and thirty-two speakers. They don't have to match.</p><div class="real"><div class="lab">Real name</div><h4>Three different counts</h4><p class="sub">Layers, ports and antennas rarely match</p><p>Layers, antenna ports and physical antennas are three different numbers. A cell can send two layers over four ports, on an antenna panel of 32 elements.</p></div></div><div class="t-hi"><div class="lab">The story</div><p class="sto">तो यहाँ तीन अलग गिनतियाँ हैं। गाने, हिस्से, और स्पीकर। जैसे दो गाने, चार हिस्से और बत्तीस स्पीकर। इनका बराबर होना ज़रूरी नहीं है।</p><div class="real"><div class="lab">Real name</div><h4>तीन अलग गिनतियाँ</h4><p class="sub">लेयर, पोर्ट और एंटीना शायद ही बराबर होते हैं</p><p>लेयर, एंटीना पोर्ट और फ़िज़िकल एंटीना तीन अलग संख्याएँ हैं। एक सेल 32 एलिमेंट वाले एंटीना पैनल पर चार पोर्ट के ज़रिए दो लेयर भेज सकता है।</p></div></div></div></section><section class="part" id="p9"><div class="pn">9</div><div class="pb"><div class="t-en"><div class="lab">The story</div><p class="sto">One last detail. The parts have numbers, and the numbers depend on what the part is for.</p><div class="real"><div class="lab">Real name</div><h4>Port numbers</h4><p class="sub">LTE CRS: 0 to 3. NR DM-RS: 1000+. NR CSI-RS: 3000+</p><p>In the specifications, port numbers sit in ranges. In LTE, cell reference signals use ports 0 to 3. In 5G NR, demodulation reference signals for the data channel use ports starting at 1000, and CSI reference signals start at 3000.</p></div></div><div class="t-hi"><div class="lab">The story</div><p class="sto">आख़िरी एक बात। हिस्सों के नंबर होते हैं, और वो नंबर इस पर निर्भर करते हैं कि हिस्सा किस काम के लिए है।</p><div class="real"><div class="lab">Real name</div><h4>पोर्ट नंबर</h4><p class="sub">LTE CRS: 0 से 3। NR DM-RS: 1000+। NR CSI-RS: 3000+</p><p>स्पेसिफिकेशन में पोर्ट के नंबर अलग-अलग रेंज में आते हैं। LTE में सेल रेफ़रेंस सिग्नल पोर्ट 0 से 3 इस्तेमाल करते हैं। 5G NR में डेटा चैनल के डिमॉड्यूलेशन रेफ़रेंस सिग्नल पोर्ट 1000 से शुरू होते हैं, और CSI रेफ़रेंस सिग्नल 3000 से।</p></div></div></div></section>
+  
+  
+  <nav class="pn2"><a class="nx p" href="mac.html"><small>Previous stop &middot; 3</small>How does your phone pack data before sending it?</a><a class="nx n" href="events.html"><small>Next stop &middot; 5</small>When does your phone ask for a better tower?</a></nav></div>
+<script>
+(function(){var h=document.documentElement,k='tj-lang',s=null;try{s=localStorage.getItem(k)}catch(e){}
+function set(l){h.setAttribute('data-lang',l);h.lang=l==='hi'?'hi':'en';try{localStorage.setItem(k,l)}catch(e){}document.querySelectorAll('[data-vid]').forEach(function(a){var id=a.getAttribute('data-'+l);if(id){var f=a.querySelector('iframe');if(f){f.src='https://www.youtube-nocookie.com/embed/'+id}}});}
+document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){set(b.dataset.l)})});if(s==='hi')set('hi');})();
+</script>
+</body></html>
