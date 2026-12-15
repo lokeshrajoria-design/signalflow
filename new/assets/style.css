@@ -116,8 +116,8 @@ h1{font-size:clamp(34px,5vw,56px)}h2{font-size:28px;margin:52px 0 4px}.fig{color
 
 /* Hand-drawn style: wobbly diagram lines, handwritten labels and notes, printed body text */
 .rp svg rect,.rp svg line,.rp svg path,.rp svg circle,.rp svg polyline,.rp svg ellipse{filter:url(#wob)}
-.hw{font-family:Caveat,cursive;font-weight:700;font-size:22px;fill:var(--acc)}
-.sticky{display:inline-block;background:#FFD27A;color:#0F3B66;padding:10px 14px;font:700 21px/1.1 Caveat,cursive;transform:rotate(2deg);box-shadow:0 3px 8px rgba(0,0,0,.25)}
+.hw{font-family:Caveat,cursive;font-weight:700;font-size:27px;fill:var(--acc)}
+.sticky{display:inline-block;background:#FFD27A;color:#0F3B66;padding:10px 14px;font:700 25px/1.1 Caveat,cursive;transform:rotate(2deg);box-shadow:0 3px 8px rgba(0,0,0,.25)}
 .mk{background:linear-gradient(transparent 62%,rgba(255,210,122,.45) 62%)}
 
 /* ===== Dark / Light / System theme ===== */
@@ -273,3 +273,34 @@ svg .lang-hi{display:none}[data-lang=hi] svg .lang-hi{display:inline}[data-lang=
 .gcard .gbtn{font-size:17px;padding:12px 20px}
 .gcard .gbtn[hidden]{display:none}
 .gcard .gmsg{margin:16px 0 0;font-size:15px;opacity:.8}
+/* Sign-in gate: email link */
+.gotp{margin-top:26px;padding-top:20px;border-top:1px dashed currentColor}
+.gotp .gor{margin:0 0 12px;font-size:15px;opacity:.8}
+.gform .glab{display:block;margin:0 0 6px;font-size:15px}
+.gform .ginp{display:block;width:100%;box-sizing:border-box;font:inherit;font-size:17px;padding:11px 12px;margin:0 0 12px;border:2px solid var(--acc);border-radius:8px;background:transparent;color:inherit}
+.gform .gsend{font-size:16px;padding:10px 18px}
+.gmsg2{margin:12px 0 0;font-size:15px;min-height:1.2em}
+.ginp:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+
+/* Stronger hand-drawn feel: rounder pencil strokes, slightly heavier lines, loose label tilt */
+.rp svg rect,.rp svg line,.rp svg path,.rp svg circle,.rp svg polyline,.rp svg ellipse{stroke-linecap:round;stroke-linejoin:round}
+.rp svg text.hw{transform-box:fill-box;transform-origin:center;transform:rotate(-1.5deg)}
+.rp svg text.hw:nth-of-type(even){transform:rotate(1.2deg)}
+
+/* Smooth replay: arrows grow with a travelling dot, other players fade between steps */
+.trav{fill:var(--acc)}
+.rp svg line.arr.moving{filter:none}
+@media (prefers-reduced-motion:no-preference){
+.pl [data-s]{transition:opacity .45s ease}
+.pl [data-s] rect,.pl [data-s] circle{transition:stroke .45s ease,fill .45s ease,stroke-width .45s ease}
+.pl line[data-s]{transition:stroke .45s ease,stroke-width .45s ease}
+.pl g[data-s] text{transition:fill .45s ease}
+.head-lbl{transition:fill .35s ease}
+.dots button,.rp .dots button{transition:background-color .3s ease,border-color .3s ease,color .3s ease}
+}
+
+/* Handwritten flow labels (message names in the replay) */
+.head-lbl{font-family:Caveat,cursive;font-weight:700;font-size:19px;letter-spacing:.2px}
+#arrows-m .head-lbl{font-size:16px}
+[data-lang=hi] .head-lbl{font-family:Kalam,Caveat,cursive;font-weight:400;font-size:14px}
+[data-lang=hi] #arrows-m .head-lbl{font-size:12px}
