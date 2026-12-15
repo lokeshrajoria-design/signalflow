@@ -304,3 +304,29 @@ svg .lang-hi{display:none}[data-lang=hi] svg .lang-hi{display:inline}[data-lang=
 #arrows-m .head-lbl{font-size:16px}
 [data-lang=hi] .head-lbl{font-family:Kalam,Caveat,cursive;font-weight:400;font-size:14px}
 [data-lang=hi] #arrows-m .head-lbl{font-size:12px}
+
+/* Signals and channels box and term links (topic 6) */
+.sigbox .sig{margin-top:12px;padding-top:10px;border-top:1px solid var(--line2)}
+.sigbox .sig:first-of-type{border-top:0;padding-top:0}
+.co.sigbox b{display:block;margin:0 0 4px}
+.co.sigbox h4{font:700 14px Archivo,sans-serif;color:var(--ink);margin:0 0 3px}
+.co.sigbox .sig p{display:block;font-size:15px;line-height:1.5;color:var(--txt);margin:0}
+.co.sigbox .sig p.sigcl{font:12px/1.4 "Space Mono",monospace;color:var(--tech);margin-top:4px}
+.sig:target{animation:sigflash 2.4s ease-out 1;background:rgba(255,210,122,.16);outline:2px solid var(--acc);outline-offset:4px}
+:root[data-theme=light] .sig:target{background:rgba(178,107,0,.12)}
+@keyframes sigflash{from{background:rgba(255,210,122,.45)}to{background:rgba(255,210,122,.16)}}
+:root[data-theme=light] .sig:target{animation-name:sigflashl}
+@keyframes sigflashl{from{background:rgba(178,107,0,.35)}to{background:rgba(178,107,0,.12)}}
+a.term{color:inherit;text-decoration:underline dotted;text-decoration-thickness:1.5px;text-underline-offset:3px}
+a.term:hover,a.term:focus-visible{color:var(--acc)}
+a.term::after{content:attr(data-tip-en);display:none;position:fixed;left:50%;bottom:76px;transform:translateX(-50%);width:max-content;max-width:min(420px,calc(100vw - 32px));box-sizing:border-box;padding:8px 12px;background:var(--barbg);color:var(--ink);border:1px solid var(--acc);font:400 14px/1.4 "Source Serif 4",Georgia,serif;text-align:left;text-decoration:none;white-space:normal;z-index:50;pointer-events:none;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+[data-lang=hi] a.term::after{content:attr(data-tip-hi)}
+a.term:hover::after,a.term:focus-visible::after{display:block}
+@media(prefers-reduced-motion:reduce){.sig:target{animation:none}}
+
+/* Term chips under a replay step (optional "terms" on a flow step) */
+.chips{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px}
+.chips-l{font:700 11px/1 "Space Mono",monospace;letter-spacing:.8px;text-transform:uppercase;color:var(--tech)}
+a.term.chip{display:inline-block;padding:3px 9px;border:1px solid var(--line2);border-radius:999px;font:600 13px/1.3 Archivo,sans-serif;color:var(--ink);text-decoration:none}
+a.term.chip:hover,a.term.chip:focus-visible{color:var(--acc);border-color:var(--acc)}
+a.term.chip:focus-visible{outline:2px solid var(--acc);outline-offset:2px}

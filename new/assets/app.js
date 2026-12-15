@@ -60,12 +60,18 @@ var t0=performance.now();
 raf=requestAnimationFrame(function f2(now){var p=Math.min(1,(now-t0)/GROW),q=ease(p);act.forEach(function(e){place(e,q)});
 if(p<1)raf=requestAnimationFrame(f2);else act.forEach(function(e){e.l.classList.remove("moving");place(e,1)})});}
 function fade(){if(RM||!document.getElementById("rp-title").animate)return;["rp-step","rp-title","rp-body"].forEach(function(id){document.getElementById(id).animate([{opacity:0,transform:"translateY(4px)"},{opacity:1,transform:"none"}],{duration:380,easing:"ease-out"})})}
+function chips(s){var ids=s.terms;if(!ids||!ids.length)return;var hl=document.documentElement.dataset.lang==="hi",out=[];
+ids.forEach(function(id){var e=document.getElementById(id),h=e&&e.querySelector("h4");if(!h)return;
+var en=h.querySelector(".lang-en"),hn=h.querySelector(".lang-hi"),te=(en||h).textContent.trim(),th=(hn||en||h).textContent.trim(),tx=hl?th:te;
+var a=document.createElement("a");a.className="term chip";a.href="#"+id;a.textContent=tx.split(":")[0].trim();a.setAttribute("data-tip-en",te);a.setAttribute("data-tip-hi",th);out.push(a)});
+if(!out.length)return;var r=document.createElement("span");r.className="chips";var l=document.createElement("span");l.className="chips-l";l.textContent=hl?"\u0936\u092c\u094d\u0926":"Terms";r.appendChild(l);out.forEach(function(a){r.appendChild(a)});document.getElementById("rp-body").appendChild(r)}
 function draw(){els.forEach(function(e,i){var n=i%N+1,c=n===cur?"on":(n<cur?"dn":"");
 e.l.setAttribute("class","arr "+c);e.t.setAttribute("class","head-lbl "+c);e.h.style.color=n===cur?"#FFD27A":(n<cur?"#EAF4FF":"#5E86B5");e.h.style.opacity=n>cur?.45:1;});
 var s=steps[cur-1],hi=document.documentElement.dataset.lang==="hi"&&s.hi?s.hi:s;
 document.getElementById("rp-step").textContent=sfT("step")(cur,N)+(F?"":sfT("ref")(cur));
 document.getElementById("rp-title").textContent=F?hi.title:"Step "+cur+" title";
 if(F)document.getElementById("rp-body").innerHTML=hi.body+(s.spec?'<span class="specref mono">'+s.spec+'</span>':"");
+if(F)chips(s);
 document.querySelectorAll("#rp-dots button").forEach(function(b){var n=+b.dataset.s;b.className=n===cur?"on":(n<cur?"dn":"");});
 document.getElementById("rp-play").innerHTML=timer?sfT("pause"):sfT("play");}
 document.addEventListener("sflang",function(){draw()});
